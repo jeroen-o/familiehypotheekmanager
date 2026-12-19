@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familiefinanciën Manager — Ouder & Kind</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #F4F7F9;
+  color: #333333;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 24px 20px 48px; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #003057 0%, #004a8a 100%);
+  color: white;
+  padding: 28px 32px 24px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0,48,87,0.25);
+}
+.header-left h1 { color: white; font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.header-left p  { color: rgba(255,255,255,0.75); font-size: 13px; }
+.header-badge {
+  background: rgba(229,161,56,0.2);
+  border: 1.5px solid #E5A138;
+  color: #E5A138;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* PARTIJEN CARD */
+.partijen-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #E0E6ED;
+  box-shadow: 0 2px 8px rgba(0,48,87,0.08);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.partijen-card .card-header {
+  background: #003057;
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.partijen-card .card-header h2 { font-size: 16px; font-weight: 700; color: white; }
+.partijen-card .card-header .chevron { margin-left: auto; transition: transform 0.25s; font-size: 12px; }
+.partijen-card .card-header .chevron.open { transform: rotate(180deg); }
+.partijen-card .card-body { padding: 24px; display: none; }
+.partijen-card .card-body.open { display: block; }
+
+.partijen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.partij-sectie h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #003057;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 2px solid #E5A138;
+  padding-bottom: 6px;
+  margin-bottom: 16px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: white;
+  border-radius: 12px 12px 0 0;
+  padding: 8px 8px 0;
+  border: 1px solid #E0E6ED;
+  border-bottom: none;
+  overflow-x: auto;
+}
+.tab-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  background: #F4F7F9;
+  color: #4A4A4A;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.2s;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  min-width: 140px;
+}
+.tab-btn:hover { background: #e8edf2; color: #003057; }
+.tab-btn.active {
+  background: white;
+  color: #003057;
+  border-bottom: 3px solid #E5A138;
+}
+.tab-btn .tab-icon { font-size: 16px; margin-right: 6px; }
+
+.tab-panel {
+  background: white;
+  border-radius: 0 0 12px 12px;
+  border: 1px solid #E0E6ED;
+  padding: 28px 28px 32px;
+  display: none;
+}
+.tab-panel.active { display: block; }
+
+/* FORMS */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #003057;
+  margin-bottom: 5px;
+}
+.form-group label .required { color: #E74C3C; margin-left: 2px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 9px 13px;
+  border: 1.5px solid #E0E6ED;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #F4F7F9;
+  color: #333333;
+  transition: border-color 0.2s, background 0.2s;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #003057;
+  outline: none;
+  background: white;
+}
+.form-group textarea { resize: vertical; min-height: 70px; }
+
+.section-divider {
+  border: none;
+  border-top: 1.5px solid #E0E6ED;
+  margin: 22px 0 20px;
+}
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #003057;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1.5px;
+  background: #E5A138;
+  border-radius: 2px;
+}
+
+/* CHECKBOX OPTIES */
+.check-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid #E0E6ED;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.check-option:hover { border-color: #003057; background: #f8fbff; }
+.check-option input[type="radio"],
+.check-option input[type="checkbox"] {
+  width: auto;
+  margin-top: 2px;
+  accent-color: #003057;
+  flex-shrink: 0;
+}
+.check-option label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  cursor: pointer;
+  margin: 0;
+}
+.check-option label small { display: block; color: #4A4A4A; font-weight: 400; font-size: 12px; margin-top: 1px; }
+.check-option.selected { border-color: #003057; background: #f0f6ff; }
+
+/* INFO BOXES */
+.info-box {
+  background: linear-gradient(135deg, #EBF5FF 0%, #f0f8ff 100%);
+  border: 1px solid #b3d9ff;
+  border-left: 4px solid #003057;
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+}
+.info-box strong { color: #003057; }
+.warning-box {
+  background: #FFF9EC;
+  border: 1px solid #f0d080;
+  border-left: 4px solid #E5A138;
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+}
+.vrijstelling-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #E5A138;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* KNOPPEN */
+.btn-row { display: flex; gap: 12px; margin-top: 24px; align-items: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.btn-primary { background: #003057; color: white; }
+.btn-primary:hover { background: #004a8a; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,48,87,0.2); }
+.btn-cta { background: #E5A138; color: white; font-size: 16px; font-weight: 700; padding: 13px 28px; }
+.btn-cta:hover { background: #d4922e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(229,161,56,0.3); }
+.btn-outline { background: white; color: #003057; border: 2px solid #003057; }
+.btn-outline:hover { background: #003057; color: white; }
+
+/* DISCLAIMER */
+.disclaimer {
+  font-size: 12px;
+  color: #4A4A4A;
+  background: #F4F7F9;
+  border-left: 3px solid #E5A138;
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+
+/* INFO TAB */
+.info-section {
+  border: 1px solid #E0E6ED;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.info-section-header {
+  background: #F4F7F9;
+  padding: 14px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.2s;
+}
+.info-section-header:hover { background: #e8edf2; }
+.info-section-header.open { background: #003057; color: white; border-bottom: 1px solid #003057; }
+.info-section-header h3 { font-size: 15px; font-weight: 700; margin: 0; }
+.info-section-header.open h3 { color: white; }
+.info-section-header .badge {
+  margin-left: auto;
+  background: #E5A138;
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.info-section-body { padding: 18px; display: none; }
+.info-section-body.open { display: block; }
+.info-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+.info-table th { background: #003057; color: white; padding: 9px 12px; text-align: left; font-size: 13px; }
+.info-table td { padding: 8px 12px; border-bottom: 1px solid #E0E6ED; }
+.info-table tr:last-child td { border-bottom: none; }
+.info-table tr:nth-child(even) td { background: #F4F7F9; }
+.info-table .highlight-td { font-weight: 700; color: #003057; }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .partijen-grid, .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: wrap; border-radius: 12px; }
+  .tab-btn { flex: none; min-width: auto; }
+  .tab-panel { border-radius: 12px; margin-top: 8px; }
+  .header { flex-direction: column; gap: 12px; }
+  .header-badge { align-self: flex-start; }
+  .btn-row { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+}
+
+/* PRINT STYLES */
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+}
+</style>
+<style>
+.fhm-nav{background:#001d38;display:flex;align-items:center;gap:6px;padding:0 24px;height:52px;font-family:'DM Sans','Segoe UI',Arial,sans-serif;position:sticky;top:0;z-index:900;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.fhm-nav .fhm-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700;color:#f4bb62;text-decoration:none;margin-right:auto;white-space:nowrap}
+.fhm-nav a.fhm-link{color:rgba(255,255,255,.75);text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:8px 12px;border-radius:7px;white-space:nowrap;transition:background .2s,color .2s}
+.fhm-nav a.fhm-link:hover{background:rgba(255,255,255,.1);color:#fff}
+.fhm-nav a.fhm-link.fhm-active{background:#E5A138;color:#003057}
+@media(max-width:760px){.fhm-nav{height:auto;flex-wrap:wrap;padding:8px 12px}.fhm-nav .fhm-brand{width:100%;margin-bottom:4px}.fhm-nav a.fhm-link{font-size:11px;padding:6px 8px}}
+@media print{.fhm-nav{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="fhm-nav no-print"><a class="fhm-brand" href="index.html">Familiehypotheekmanager.nl</a><a class="fhm-link" href="index.html">Home</a><a class="fhm-link" href="berekenen.html">Berekenen</a><a class="fhm-link fhm-active" href="overeenkomsten.html">Overeenkomsten maken</a><a class="fhm-link" href="kosten-uitlener.html">Kosten uitlener</a></nav>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header no-print">
+    <div class="header-left">
+      <h1>🏠 Familiefinanciën Manager</h1>
+      <p>Lening & schenkingsovereenkomsten ouder–kind — Tarieven 2026</p>
+    </div>
+    <div class="header-badge">📋 2026 Actueel</div>
+  </div>
+
+  <!-- PARTIJEN -->
+  <div class="partijen-card no-print">
+    <div class="card-header" id="partijen-toggle">
+      <span>👥</span>
+      <h2>Stap 1 — Partijgegevens (gelden voor alle documenten)</h2>
+      <span class="chevron open" id="partijen-chevron">▼</span>
+    </div>
+    <div class="card-body open" id="partijen-body">
+      <div class="partijen-grid">
+        <!-- OUDER -->
+        <div class="partij-sectie">
+          <h3>Ouder (Schenker / Geldgever)</h3>
+          <div class="form-group">
+            <label>Naam <span class="required">*</span></label>
+            <input type="text" id="ouder-naam" placeholder="Voornaam Achternaam">
+          </div>
+          <div class="form-group">
+            <label>Geboortedatum</label>
+            <input type="date" id="ouder-gbd">
+          </div>
+          <div class="form-group">
+            <label>Adres</label>
+            <input type="text" id="ouder-adres" placeholder="Straat en huisnummer">
+          </div>
+          <div class="form-group">
+            <label>Postcode &amp; Woonplaats</label>
+            <input type="text" id="ouder-woonplaats" placeholder="1234 AB Plaatsnaam">
+          </div>
+          <div class="form-group">
+            <label>BSN</label>
+            <input type="text" id="ouder-bsn" placeholder="123456789" maxlength="9">
+          </div>
+          <div class="form-group">
+            <label>Legitimatiebewijs (soort)</label>
+            <select id="ouder-legsoort">
+              <option value="">Selecteer...</option>
+              <option>Paspoort</option>
+              <option>Identiteitskaart</option>
+              <option>Rijbewijs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Documentnummer</label>
+            <input type="text" id="ouder-legnr" placeholder="Documentnummer">
+          </div>
+          <div class="form-group">
+            <label>Geldig tot</label>
+            <input type="date" id="ouder-leggeldig">
+          </div>
+        </div>
+        <!-- KIND -->
+        <div class="partij-sectie">
+          <h3>Kind (Begiftigde / Geldnemer)</h3>
+          <div class="form-group">
+            <label>Naam <span class="required">*</span></label>
+            <input type="text" id="kind-naam" placeholder="Voornaam Achternaam">
+          </div>
+          <div class="form-group">
+            <label>Geboortedatum</label>
+            <input type="date" id="kind-gbd">
+          </div>
+          <div class="form-group">
+            <label>Adres</label>
+            <input type="text" id="kind-adres" placeholder="Straat en huisnummer">
+          </div>
+          <div class="form-group">
+            <label>Postcode &amp; Woonplaats</label>
+            <input type="text" id="kind-woonplaats" placeholder="1234 AB Plaatsnaam">
+          </div>
+          <div class="form-group">
+            <label>BSN</label>
+            <input type="text" id="kind-bsn" placeholder="123456789" maxlength="9">
+          </div>
+          <div class="form-group">
+            <label>Legitimatiebewijs (soort)</label>
+            <select id="kind-legsoort">
+              <option value="">Selecteer...</option>
+              <option>Paspoort</option>
+              <option>Identiteitskaart</option>
+              <option>Rijbewijs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Documentnummer</label>
+            <input type="text" id="kind-legnr" placeholder="Documentnummer">
+          </div>
+          <div class="form-group">
+            <label>Geldig tot</label>
+            <input type="date" id="kind-leggeldig">
+          </div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:8px;">
+        <label>Opgemaakt te</label>
+        <input type="text" id="opgemaakt-te" placeholder="Plaatsnaam" style="max-width:300px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="no-print">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="lening"><span class="tab-icon">🏦</span>Leningsovereenkomst</button>
+      <button class="tab-btn" data-tab="eenmalig"><span class="tab-icon">🎁</span>Eenmalige schenking</button>
+      <button class="tab-btn" data-tab="periodiek"><span class="tab-icon">🔁</span>Periodieke schenking</button>
+      <button class="tab-btn" data-tab="info"><span class="tab-icon">📚</span>Informatiebijlage</button>
+    </div>
+
+    <!-- ===== TAB 1: LENING ===== -->
+    <div class="tab-panel active" id="tab-lening">
+
+      <div class="info-box">
+        <strong>ℹ️ Familielening</strong> — Een familielening tussen ouder en kind moet zakelijk zijn (marktconforme rente, schriftelijke overeenkomst en aflossingsschema). De rente is <strong>alleen aftrekbaar in Box 1</strong> indien sprake is van een eigenwoningschuld die voldoet aan de fiscale voorwaarden. In Box 3 bestaat <strong>geen renteaftrek</strong>. Bij de ouder valt de vordering in beginsel in Box 3, waarbij belasting plaatsvindt via het forfaitaire rendement (tenzij de terbeschikkingstellingsregeling van toepassing is).
+      </div>
+
+      <div class="section-label">Leningbedrag &amp; Uitkering</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Hoofdsom (€) <span class="required">*</span></label>
+          <input type="number" id="l-bedrag" placeholder="bijv. 75000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Datum van uitkering</label>
+          <input type="date" id="l-uitkeringsdatum">
+        </div>
+        <div class="form-group">
+          <label>IBAN geldnemer</label>
+          <input type="text" id="l-iban" placeholder="NL00 XXXX 0000 0000 00">
+        </div>
+        <div class="form-group">
+          <label>Op naam van</label>
+          <input type="text" id="l-iban-naam" placeholder="Naam rekeninghouder">
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Rente</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Rentepercentage (% per jaar) <span class="required">*</span></label>
+          <input type="number" id="l-rente" placeholder="bijv. 3.5" step="0.01" min="0" max="20">
+        </div>
+        <div class="form-group">
+          <label>Rentesoort</label>
+          <select id="l-rentesoort">
+            <option value="vast">Vast</option>
+            <option value="variabel">Variabel</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Rentevaste periode (jaren)</label>
+          <input type="number" id="l-rvp" placeholder="bijv. 10" min="1" max="30">
+        </div>
+        <div class="form-group">
+          <label>Rente-ingangsdatum</label>
+          <input type="date" id="l-rente-datum">
+        </div>
+        <div class="form-group">
+          <label>Rentebetaling</label>
+          <select id="l-rentebet">
+            <option value="maandelijks">Maandelijks</option>
+            <option value="kwartaal">Kwartaal</option>
+            <option value="jaarlijks">Jaarlijks</option>
+          </select>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Looptijd &amp; Aflossing</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Ingangsdatum lening</label>
+          <input type="date" id="l-ingangsdatum">
+        </div>
+        <div class="form-group">
+          <label>Einddatum lening</label>
+          <input type="date" id="l-einddatum">
+        </div>
+        <div class="form-group">
+          <label>Looptijd (maanden)</label>
+          <input type="number" id="l-looptijd" placeholder="bijv. 360" min="1" max="600">
+        </div>
+        <div class="form-group">
+          <label>Aflossingswijze</label>
+          <select id="l-aflossing">
+            <option value="annuïteit">Annuïtair</option>
+            <option value="lineair">Lineair</option>
+            <option value="aflossingsvrij">Aflossingsvrij</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Vervaldatum (dag v.d. maand)</label>
+          <input type="number" id="l-vervaldag" placeholder="bijv. 1" min="1" max="28">
+        </div>
+        <div class="form-group">
+          <label>Eerste betaling</label>
+          <input type="date" id="l-eerstebet">
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Onderpand &amp; Hypotheek</div>
+      <div class="check-group">
+        <div class="check-option" id="co-nhg-ja">
+          <input type="radio" name="l-nhg" id="l-nhg-ja" value="ja">
+          <label for="l-nhg-ja">Met hypotheekrecht op onroerend goed (notariële hypotheekakte vereist) <small>De lening wordt gedekt door een recht van hypotheek</small></label>
+        </div>
+        <div class="check-option" id="co-nhg-nee">
+          <input type="radio" name="l-nhg" id="l-nhg-nee" value="nee" checked>
+          <label for="l-nhg-nee">Zonder hypotheekrecht (onderhandse lening) <small>Geen formeel onderpand — geschikt voor kleinere bedragen</small></label>
+        </div>
+      </div>
+      <div id="onderpand-velden" style="display:none;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Adres onderpand</label>
+            <input type="text" id="l-onderpand-adres" placeholder="Volledig adres">
+          </div>
+          <div class="form-group">
+            <label>Kadastraal (gemeente, sectie, nr)</label>
+            <input type="text" id="l-kadaster" placeholder="bijv. Amsterdam A 1234">
+          </div>
+          <div class="form-group">
+            <label>Waarde onderpand (taxatie, €)</label>
+            <input type="number" id="l-onderpand-waarde" placeholder="bijv. 350000">
+          </div>
+          <div class="form-group">
+            <label>Hypotheeksom (€)</label>
+            <input type="number" id="l-hypotheeksom" placeholder="bijv. 100000">
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Fiscale bestemming</div>
+      <div class="check-group">
+        <div class="check-option" id="co-box1">
+          <input type="radio" name="l-fiscaal" id="l-box1" value="box1">
+          <label for="l-box1">Box 1 — Eigenwoningschuld <small>Rente is aftrekbaar (max. 35,75% in 2026) mits annuïtair of lineair afgelost</small></label>
+        </div>
+        <div class="check-option" id="co-box3">
+          <input type="radio" name="l-fiscaal" id="l-box3" value="box3" checked>
+          <label for="l-box3">Box 3 — Overige schuld <small>Schuld verlaagt het forfaitair rendement in Box 3 (drempel: € 3.700 per persoon)</small></label>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Estate Planning Clausules</div>
+      <div class="check-group">
+        <div class="check-option" id="co-kwijtschelding">
+          <input type="checkbox" id="l-kwijtschelding">
+          <label for="l-kwijtschelding">Kwijtscheldingsclausule <small>Ouder kan rente en/of aflossing geheel of gedeeltelijk kwijtschelden — kwijtschelding geldt dan als schenking (vrijstelling van toepassing)</small></label>
+        </div>
+        <div class="check-option" id="co-l-inbreng">
+          <input type="checkbox" id="l-inbreng">
+          <label for="l-inbreng">Inbrengclausule <small>De vordering van de geldgever wordt ingebracht in de nalatenschap bij overlijden — zorgt voor gelijke behandeling van kinderen (estate planning)</small></label>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Boetevrije ruimte per jaar (%)</label>
+          <input type="number" id="l-boetevrij" placeholder="bijv. 10" min="0" max="100">
+        </div>
+        <div class="form-group">
+          <label>Vertragingsrente bij verzuim (% boven contractrente)</label>
+          <input type="number" id="l-vertragingsrente" placeholder="bijv. 2" step="0.01">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Bijzondere afspraken (optioneel)</label>
+        <textarea id="l-bijzonder" placeholder="Aanvullende afspraken..."></textarea>
+      </div>
+
+      <div id="l-bereken-result" style="display:none;" class="result-preview"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-cta" id="l-print-btn">📄 Genereer Leningsovereenkomst</button>
+      </div>
+
+      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> Dit is een modelovereenkomst met uitsluitend informatief karakter. Voor leningen boven €10.000 of met hypotheekrecht is notarieel advies vereist. De rente dient zakelijk te zijn. Controleer de fiscale classificatie (Box 1 / Box 3) met een belastingadviseur.</div>
+    </div>
+
+    <!-- ===== TAB 2: EENMALIGE SCHENKING ===== -->
+    <div class="tab-panel" id="tab-eenmalig">
+
+      <div class="vrijstelling-badge">🎁 Vrijstellingen 2026</div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+        <div style="background:#F4F7F9; border:1px solid #E0E6ED; border-radius:8px; padding:10px 16px; flex:1; min-width:160px;">
+          <div style="font-size:11px; color:#4A4A4A; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Jaarlijkse vrijstelling</div>
+          <div style="font-size:20px; font-weight:700; color:#003057;">€ 6.908</div>
+          <div style="font-size:11px; color:#4A4A4A;">Ouder → kind (altijd)</div>
+        </div>
+        <div style="background:#F4F7F9; border:1px solid #E0E6ED; border-radius:8px; padding:10px 16px; flex:1; min-width:160px;">
+          <div style="font-size:11px; color:#4A4A4A; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Eenmalig verhoogd</div>
+          <div style="font-size:20px; font-weight:700; color:#003057;">€ 33.129</div>
+          <div style="font-size:11px; color:#4A4A4A;">Kind 18–40 jaar (vrije besteding)</div>
+        </div>
+        <div style="background:#F4F7F9; border:1px solid #E0E6ED; border-radius:8px; padding:10px 16px; flex:1; min-width:160px;">
+          <div style="font-size:11px; color:#4A4A4A; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Eenmalig verhoogd (studie)</div>
+          <div style="font-size:20px; font-weight:700; color:#003057;">€ 69.009</div>
+          <div style="font-size:11px; color:#4A4A4A;">Kind 18–40 jr, notarieel, dure studie</div>
+        </div>
+      </div>
+
+      <div class="section-label">Schenkingsbedrag</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Geschonken bedrag (€) <span class="required">*</span></label>
+          <input type="number" id="e-bedrag" placeholder="bijv. 25000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Betaaldatum</label>
+          <input type="date" id="e-betaaldatum">
+        </div>
+        <div class="form-group">
+          <label>IBAN begiftigde</label>
+          <input type="text" id="e-iban" placeholder="NL00 XXXX 0000 0000 00">
+        </div>
+        <div class="form-group">
+          <label>Op naam van</label>
+          <input type="text" id="e-iban-naam" placeholder="Naam rekeninghouder">
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Bestedingsdoel</div>
+      <div class="check-group">
+        <div class="check-option" id="co-e-vrij">
+          <input type="radio" name="e-doel" id="e-doel-vrij" value="vrij">
+          <label for="e-doel-vrij">Vrije besteding (geen beperking) <small>Eenmalige verhoogde vrijstelling: € 33.129 (kind 18–40 jr)</small></label>
+        </div>
+        <div class="check-option" id="co-e-woning">
+          <input type="radio" name="e-doel" id="e-doel-woning" value="woning">
+          <label for="e-doel-woning">Eigen woning <small>Aankoop, aflossing eigenwoningschuld of onderhoud — gebruik reguliere vrijstelling € 6.908 / € 33.129</small></label>
+        </div>
+        <div class="check-option" id="co-e-studie">
+          <input type="radio" name="e-doel" id="e-doel-studie" value="studie">
+          <label for="e-doel-studie">Studie of opleiding <small>Dure studie: speciale vrijstelling tot € 69.009 (notarieel, kind 18–40 jr)</small></label>
+        </div>
+        <div class="check-option" id="co-e-overig">
+          <input type="radio" name="e-doel" id="e-doel-overig" value="overig">
+          <label for="e-doel-overig">Overig / nader te omschrijven</label>
+        </div>
+      </div>
+      <div class="form-group" id="e-doel-omschrijving-group" style="display:none;">
+        <label>Omschrijving bestedingsdoel</label>
+        <input type="text" id="e-doel-omschrijving" placeholder="Omschrijf het bestedingsdoel">
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Clausules</div>
+      <div class="check-group">
+        <div class="check-option" id="co-e-koude">
+          <input type="checkbox" id="e-koude" checked>
+          <label for="e-koude">Clausule koude uitsluiting <small>Geschonken bedrag valt buiten elke gemeenschap van goederen (huidig en toekomstig)</small></label>
+        </div>
+        <div class="check-option" id="co-e-inbreng">
+          <input type="checkbox" id="e-inbreng">
+          <label for="e-inbreng">Inbrengverplichting <small>Begiftigde is verplicht het bedrag in te brengen in de nalatenschap (art. 4:229 BW)</small></label>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Schenkbelasting</div>
+      <div class="check-group">
+        <div class="check-option" id="co-e-bel-beg">
+          <input type="radio" name="e-belasting" id="e-bel-beg" value="begiftigde" checked>
+          <label for="e-bel-beg">Schenkbelasting voor rekening van begiftigde <small>Standaard situatie</small></label>
+        </div>
+        <div class="check-option" id="co-e-bel-sch">
+          <input type="radio" name="e-belasting" id="e-bel-sch" value="schenker">
+          <label for="e-bel-sch">Schenkbelasting voor rekening van schenker <small>Let op: wordt dan ook als schenking aangemerkt</small></label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Bijzondere afspraken (optioneel)</label>
+        <textarea id="e-bijzonder" placeholder="Aanvullende afspraken..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-cta" id="e-print-btn">📄 Genereer Schenkingsovereenkomst</button>
+      </div>
+
+      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> Modelovereenkomst — geen notarieel verleden akte. Vrijstellingsbedragen zijn indicatief (2026). Raadpleeg een notaris of belastingadviseur bij twijfel over de van toepassing zijnde vrijstelling.</div>
+    </div>
+
+    <!-- ===== TAB 3: PERIODIEKE SCHENKING ===== -->
+    <div class="tab-panel" id="tab-periodiek">
+
+      <div class="info-box">
+        <strong>🔁 Periodieke schenking (≥ 5 jaar)</strong> — Een vaste jaarlijkse uitkering voor minimaal 5 jaar, die eindigt bij overlijden van de schenker, is <strong>vrijgesteld van schenkbelasting</strong> op grond van art. 33 sub 12 Successiewet 1956. Maximum vrijstelling: <strong>€ 250.000 totaal</strong> over de gehele looptijd (per 2023). Notariële akte is niet verplicht, maar wél aanbevolen.
+      </div>
+      <div class="warning-box">
+        <strong>⚠️ Juridisch advies aanbevolen:</strong> De constructie van een periodieke schenking in combinatie met een familielening kent fiscale en juridische nuances, met name in de toepassing van de Successiewet (SW) versus de Wet IB. Laat de overeenkomst altijd controleren door een notaris of fiscalist.
+      </div>
+
+      <div class="section-label">Periodieke schenking</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Jaarlijks bedrag (€) <span class="required">*</span></label>
+          <input type="number" id="p-bedrag" placeholder="bijv. 6000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Ingangsdatum overeenkomst</label>
+          <input type="date" id="p-ingangsdatum">
+        </div>
+        <div class="form-group">
+          <label>Datum eerste termijn</label>
+          <input type="date" id="p-eerste-termijn">
+        </div>
+        <div class="form-group">
+          <label>Vaste jaarlijkse betaaldatum (dag/maand)</label>
+          <input type="text" id="p-jaarlijkse-datum" placeholder="bijv. 1 januari">
+        </div>
+        <div class="form-group">
+          <label>Einddatum (min. 5 jaar na ingangsdatum)</label>
+          <input type="date" id="p-einddatum">
+        </div>
+        <div class="form-group">
+          <label>Looptijd (jaren)</label>
+          <input type="number" id="p-looptijd" placeholder="bijv. 5" min="5">
+        </div>
+        <div class="form-group">
+          <label>IBAN begiftigde</label>
+          <input type="text" id="p-iban" placeholder="NL00 XXXX 0000 0000 00">
+        </div>
+        <div class="form-group">
+          <label>Op naam van</label>
+          <input type="text" id="p-iban-naam" placeholder="Naam rekeninghouder">
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Indexatie</div>
+      <div class="check-group">
+        <div class="check-option" id="co-p-geen-idx">
+          <input type="radio" name="p-indexatie" id="p-geen-idx" value="geen" checked>
+          <label for="p-geen-idx">Geen indexatie — bedrag blijft gelijk <small>Meest veilig voor fiscale vrijstelling (vaste som vereiste)</small></label>
+        </div>
+        <div class="check-option" id="co-p-cpi">
+          <input type="radio" name="p-indexatie" id="p-cpi" value="cpi">
+          <label for="p-cpi">Jaarlijkse indexatie op basis van CPI (CBS) <small>⚠️ Kan de 'vaste som'-eis ter discussie stellen — overleg met notaris/fiscalist</small></label>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Clausules</div>
+      <div class="check-group">
+        <div class="check-option" id="co-p-koude">
+          <input type="checkbox" id="p-koude" checked>
+          <label for="p-koude">Clausule koude uitsluiting <small>Alle ontvangen bedragen vallen buiten elke gemeenschap van goederen</small></label>
+        </div>
+        <div class="check-option" id="co-p-inbreng">
+          <input type="checkbox" id="p-inbreng">
+          <label for="p-inbreng">Inbrengverplichting <small>Ontvangen bedragen in te brengen in de nalatenschap (art. 4:229 BW)</small></label>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+      <div class="section-label">Schenkbelasting</div>
+      <div class="check-group">
+        <div class="check-option">
+          <input type="radio" name="p-belasting" id="p-bel-beg" value="begiftigde" checked>
+          <label for="p-bel-beg">Schenkbelasting (indien toch verschuldigd) voor rekening van begiftigde</label>
+        </div>
+        <div class="check-option">
+          <input type="radio" name="p-belasting" id="p-bel-sch" value="schenker">
+          <label for="p-bel-sch">Schenkbelasting voor rekening van schenker</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Bijzondere afspraken (optioneel)</label>
+        <textarea id="p-bijzonder" placeholder="Aanvullende afspraken..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-cta" id="p-print-btn">📄 Genereer Periodieke Schenkingsovereenkomst</button>
+      </div>
+
+      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> De vrijstelling periodieke gift vereist een vaste looptijd van minimaal 5 jaar en beëindiging bij overlijden schenker. Maximum vrijstelling: € 250.000 totaal. Bij overlijden vóór verstrijken 5 jaar: reeds betaalde termijnen zijn vrijgesteld. Overleg met notaris aanbevolen.</div>
+    </div>
+
+    <!-- ===== TAB 4: INFORMATIEBIJLAGE ===== -->
+    <div class="tab-panel" id="tab-info">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+        <div style="font-size:32px;">📚</div>
+        <div>
+          <h2 style="font-size:20px; color:#003057; font-weight:700;">Informatiebijlage — Schenken &amp; Lenen tussen Ouder en Kind</h2>
+          <p style="color:#4A4A4A; font-size:14px;">Actuele fiscale informatie 2026 — ter informatie, geen advies</p>
+        </div>
+        <button class="btn btn-primary no-print" id="info-print-btn" style="margin-left:auto;">📄 Genereer Informatiebijlage</button>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-header open" data-info="schenken">
+          <span>🎁</span><h3>Schenkbelasting &amp; Vrijstellingen 2026</h3>
+          <span class="badge">Ouder → Kind</span>
+        </div>
+        <div class="info-section-body open" id="info-schenken">
+          <table class="info-table">
+            <thead><tr><th>Vrijstelling</th><th>Bedrag 2026</th><th>Voorwaarden</th></tr></thead>
+            <tbody>
+              <tr><td>Jaarlijkse vrijstelling ouder → kind</td><td class="highlight-td">€ 6.908</td><td>Altijd, elk jaar opnieuw</td></tr>
+              <tr><td>Eenmalig verhoogde vrijstelling (vrij)</td><td class="highlight-td">€ 33.129</td><td>Kind 18–40 jaar, eenmalig in leven</td></tr>
+              <tr><td>Eenmalig verhoogde vrijstelling (studie)</td><td class="highlight-td">€ 69.009</td><td>Kind 18–40 jr, notarieel, dure studie</td></tr>
+              <tr><td>Periodieke gift (≥ 5 jaar)</td><td class="highlight-td">Vrijgesteld SW*</td><td>Max. € 250.000 totaal, vast bedrag, eindigt bij overlijden</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12px; color:#4A4A4A; margin-top:8px;">* Vrijgesteld op grond van art. 33 sub 12 Successiewet 1956. Raadpleeg een notaris of fiscalist voor de exacte toepassingsvereisten.</p>
+
+          <div class="warning-box" style="margin-top:16px;">
+            <strong>📋 Samentelregel:</strong> Schenkingen van beide ouders worden samengeteld voor de vrijstelling. Heeft uw partner in hetzelfde kalenderjaar ook geschonken? Dan geldt de vrijstelling gezamenlijk.
+          </div>
+
+          <h4 style="color:#003057; margin:16px 0 8px; font-size:14px;">Tarieven schenkbelasting (bij overschrijding vrijstelling)</h4>
+          <table class="info-table">
+            <thead><tr><th>Schijf belast bedrag</th><th>Tarief kind</th><th>Tarief overige verkrijgers</th></tr></thead>
+            <tbody>
+              <tr><td>€ 0 – € 158.669</td><td class="highlight-td">10%</td><td>30%</td></tr>
+              <tr><td>Boven € 158.669</td><td class="highlight-td">20%</td><td>40%</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12px; color:#4A4A4A; margin-top:6px;">Aangifte schenkbelasting uiterlijk 1 maart van het jaar volgend op het schenkingsjaar via de Belastingdienst.</p>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-header" data-info="lening">
+          <span>🏦</span><h3>Familielening — Zakelijkheid &amp; Fiscaliteit</h3>
+          <span class="badge">Lening</span>
+        </div>
+        <div class="info-section-body" id="info-lening">
+          <div class="info-box">
+            <strong>Gouden regel:</strong> Een familielening tussen ouder en kind moet <strong>zakelijk</strong> zijn: marktconforme rente, schriftelijke overeenkomst, aflossingsschema en daadwerkelijke naleving.
+          </div>
+          <table class="info-table">
+            <thead><tr><th>Aspect</th><th>Toelichting</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Rentepercentage</strong></td><td>Moet marktconform zijn. De Belastingdienst kan een te lage rente als (verkapte) schenking aanmerken.</td></tr>
+              <tr><td><strong>Box 1 eigenwoningschuld</strong></td><td>Rente <strong>alleen</strong> aftrekbaar bij eigenwoningschuld die voldoet aan fiscale voorwaarden: annuïtair of lineair afgelost, max. 30 jaar looptijd. Aftrekpercentage 2026: <strong>35,75%</strong></td></tr>
+              <tr><td><strong>Box 3 — geen renteaftrek</strong></td><td>In Box 3 bestaat <strong>geen renteaftrek</strong>. De schuld verlaagt wél de Box 3-grondslag van het kind (na drempel van € 3.700 per persoon).</td></tr>
+              <tr><td><strong>Vordering bij de ouder</strong></td><td>De ouder heeft een vordering die als <strong>bezitting</strong> telt in Box 3. Het vermogen van de ouder daalt dus <strong>niet</strong> door het verstrekken van de lening. Belasting via forfaitair rendement (tenzij terbeschikkingstellingsregeling van toepassing is).</td></tr>
+              <tr><td><strong>Kwijtschelding</strong></td><td>Kwijtschelding van rente of aflossing = schenking → vrijstelling van toepassing.</td></tr>
+              <tr><td><strong>Hypotheekrecht</strong></td><td>Bij vestiging hypotheekrecht: notariële akte vereist, kosten voor rekening geldnemer (ca. € 500–1.500).</td></tr>
+            </tbody>
+          </table>
+          <div class="warning-box" style="margin-top:16px;">
+            <strong>⚠️ Opgaveformulier IB-overeenkomsten:</strong> Voor Box 1 eigenwoningschuld bij familieleningen moet de geldnemer de leninggegevens doorgeven via het <em>Opgaaf lening eigen woning</em> formulier bij de aangifte IB.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-header" data-info="periodiek">
+          <span>🔁</span><h3>Periodieke Schenking — Spelregels</h3>
+          <span class="badge">SW Vrijgesteld</span>
+        </div>
+        <div class="info-section-body" id="info-periodiek">
+          <table class="info-table">
+            <thead><tr><th>Vereiste</th><th>Uitleg</th></tr></thead>
+            <tbody>
+              <tr><td>Minimale looptijd</td><td><strong>5 aaneengesloten jaren</strong></td></tr>
+              <tr><td>Vaste periodieke uitkering</td><td>Elk jaar hetzelfde bedrag (indexatie mogelijk maar riskant)</td></tr>
+              <tr><td>Eindiging bij overlijden</td><td>Overeenkomst <strong>moet</strong> eindigen bij overlijden schenker (wettelijk vereiste)</td></tr>
+              <tr><td>Schriftelijke overeenkomst</td><td>Onderhands mag (notarieel niet verplicht, wel aanbevolen)</td></tr>
+              <tr><td>Wettelijke grondslag (SW)</td><td>Art. 33 sub 12 Successiewet 1956 — vrijstelling schenkbelasting</td></tr>
+              <tr><td>Maximum vrijstelling</td><td><strong>€ 250.000 totaal</strong> per schenker per begiftigde (over gehele looptijd)</td></tr>
+              <tr><td>Overlijden vóór 5 jaar</td><td>Betaalde termijnen: vrijgesteld. Resterende termijnen: schuld nalatenschap in aangifte erfbelasting.</td></tr>
+            </tbody>
+          </table>
+          <div class="warning-box" style="margin-top:16px;">
+            <strong>⚠️ Juridisch advies aanbevolen:</strong> De toepassing van de periodieke schenkingsvrijstelling kent fiscale nuances, met name in combinatie met een familielening. Laat overeenkomsten altijd controleren door een notaris of fiscalist.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-header" data-info="koude">
+          <span>🔒</span><h3>Clausule Koude Uitsluiting</h3>
+        </div>
+        <div class="info-section-body" id="info-koude">
+          <p style="margin-bottom:12px;">De <strong>clausule koude uitsluiting</strong> (art. 1:94 lid 2 sub a BW) bepaalt dat het geschonken of nagelaten vermogen buiten elke gemeenschap van goederen valt — ook als het kind later trouwt of een geregistreerd partnerschap aangaat.</p>
+          <table class="info-table">
+            <thead><tr><th>Situatie</th><th>Zonder clausule</th><th>Met clausule</th></tr></thead>
+            <tbody>
+              <tr><td>Huwelijk in gemeenschap</td><td>Schenking valt in gemeenschap</td><td class="highlight-td">Privévermogen kind</td></tr>
+              <tr><td>Echtscheiding</td><td>Partner deelt in schenking</td><td class="highlight-td">Schenking blijft bij kind</td></tr>
+              <tr><td>Vruchten/beleggingen</td><td>Worden gemeenschappelijk</td><td class="highlight-td">Blijven privé (zaaksvervanging)</td></tr>
+            </tbody>
+          </table>
+          <div class="info-box" style="margin-top:12px;"><strong>Tip:</strong> De clausule geldt voor zowel bestaande als toekomstige huwelijken/partnerschappen, ook bij huwelijkse voorwaarden.</div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-header" data-info="inbreng">
+          <span>⚖️</span><h3>Inbreng &amp; Legitieme Portie</h3>
+        </div>
+        <div class="info-section-body" id="info-inbreng">
+          <p style="margin-bottom:12px;"><strong>Inbrengverplichting (art. 4:229 BW):</strong> Als de ouder dit bepaalt, moet het kind de schenking inbrengen in de nalatenschap. Dit zorgt voor gelijkheid met andere kinderen bij verdeling.</p>
+          <p style="margin-bottom:12px;"><strong>Legitieme portie (art. 4:63 BW):</strong> Kinderen hebben recht op minimaal de helft van het wettelijke erfdeel. Grote schenkingen tijdens het leven kunnen deze portie verminderen. Een legitimaris kan inkorten als de legitieme portie wordt geschonden.</p>
+          <div class="warning-box"><strong>⚠️ Let op bij meerdere kinderen:</strong> Schenk je aan één kind maar niet aan anderen? Overweeg dan de impact op de legitieme portie en communiceer dit tijdig.</div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-header" data-info="box3">
+          <span>📊</span><h3>Box 3 Impact — Lening &amp; Schenking</h3>
+        </div>
+        <div class="info-section-body" id="info-box3">
+          <table class="info-table">
+            <thead><tr><th>Vermogenscategorie 2026</th><th>Forfaitair rendement</th></tr></thead>
+            <tbody>
+              <tr><td>Spaargeld / banktegoeden</td><td class="highlight-td">0,182%</td></tr>
+              <tr><td>Overig vermogen (aandelen, etc.)</td><td class="highlight-td">6,03%</td></tr>
+              <tr><td>Schulden (drempel: € 3.700/pp)</td><td class="highlight-td">2,80%</td></tr>
+            </tbody>
+          </table>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
+            <div style="background:#F4F7F9; border:1px solid #E0E6ED; border-radius:8px; padding:12px;">
+              <div style="font-size:11px; color:#4A4A4A; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Heffingsvrij vermogen</div>
+              <div style="font-size:20px; font-weight:700; color:#003057;">€ 57.000</div>
+              <div style="font-size:12px; color:#4A4A4A;">Per persoon | € 114.000 fiscaal partners</div>
+            </div>
+            <div style="background:#F4F7F9; border:1px solid #E0E6ED; border-radius:8px; padding:12px;">
+              <div style="font-size:11px; color:#4A4A4A; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Box 3 belastingtarief</div>
+              <div style="font-size:20px; font-weight:700; color:#003057;">36%</div>
+              <div style="font-size:12px; color:#4A4A4A;">Over fictief rendement boven vrijstelling</div>
+            </div>
+          </div>
+          <div class="info-box" style="margin-top:12px;">
+            <strong>Lening in Box 3:</strong> De <em>vordering</em> (het uitgeleende bedrag) telt als bezitting bij de ouder in Box 3 — het vermogen van de ouder daalt dus <strong>niet</strong>. Bij het kind verlaagt de schuld het Box 3-vermogen (na aftrek drempel € 3.700 per persoon). Ontvangen schenkingen die als spaargeld worden aangehouden vallen onder het lage spaartarief (0,182%), wat resulteert in een zeer lage Box 3-last.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-section-header" data-info="checklist">
+          <span>✅</span><h3>Praktische Checklist — Wat moet je regelen?</h3>
+        </div>
+        <div class="info-section-body" id="info-checklist">
+          <table class="info-table">
+            <thead><tr><th>Actie</th><th>Wanneer</th><th>Door wie</th></tr></thead>
+            <tbody>
+              <tr><td>✅ Schriftelijke overeenkomst opmaken</td><td>Vóór de betaling</td><td>Beide partijen</td></tr>
+              <tr><td>✅ Legitimatie vastleggen (BSN, ID-bewijs)</td><td>Bij ondertekening</td><td>Beide partijen</td></tr>
+              <tr><td>✅ Aangifte schenkbelasting (indien >vrijstelling)</td><td>Vóór 1 maart volgend jaar</td><td>Begiftigde</td></tr>
+              <tr><td>✅ Opgaaf lening eigen woning (Box 1)</td><td>Bij aangifte IB</td><td>Geldnemer (kind)</td></tr>
+              <tr><td>✅ Notariële hypotheekakte (bij onderpand)</td><td>Vóór uitkering</td><td>Notaris + beide partijen</td></tr>
+              <tr><td>✅ Box 3-aangifte (vordering ouder / schenking kind)</td><td>Jaarlijks bij aangifte IB</td><td>Beide partijen</td></tr>
+              <tr><td>✅ Administratief scheiden privévermogen (koude uitsluiting)</td><td>Direct na ontvangst</td><td>Begiftigde</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="disclaimer" style="margin-top:20px;">⚠️ <strong>Disclaimer:</strong> Deze informatiebijlage heeft uitsluitend informatief karakter en is geen belasting- of juridisch advies. Bedragen zijn indicatief voor 2026. Raadpleeg altijd een erkende belastingadviseur of notaris voor uw persoonlijke situatie.</div>
+    </div>
+  </div><!-- end no-print -->
+
+</div><!-- end container -->
+
+<script>
+// =====================
+// HELPERS
+// =====================
+const fmt = (n) => '€\u00a0' + Math.round(n).toLocaleString('nl-NL');
+const fmtD = (n, d=0) => n.toLocaleString('nl-NL', {minimumFractionDigits:d, maximumFractionDigits:d});
+const val = (id) => (document.getElementById(id)||{}).value || '';
+const checked = (id) => !!(document.getElementById(id)||{}).checked;
+const formatDate = (ds) => { if(!ds) return '____'; const d=new Date(ds); return d.toLocaleDateString('nl-NL', {day:'2-digit',month:'long',year:'numeric'}); };
+const nf = (n) => n ? parseFloat(n) : 0;
+
+// =====================
+// TABS
+// =====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// =====================
+// PARTIJEN TOGGLE
+// =====================
+document.getElementById('partijen-toggle').addEventListener('click', () => {
+  const body = document.getElementById('partijen-body');
+  const chev = document.getElementById('partijen-chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+});
+
+// =====================
+// INFO SECTIONS TOGGLE
+// =====================
+document.querySelectorAll('.info-section-header').forEach(h => {
+  h.addEventListener('click', () => {
+    const id = h.dataset.info;
+    const body = document.getElementById('info-' + id);
+    h.classList.toggle('open');
+    body.classList.toggle('open');
+  });
+});
+
+// =====================
+// RADIO / CHECKBOX STYLING
+// =====================
+function wireCheckStyles(name, containerId) {
+  const el = document.querySelector(`[name="${name}"]`);
+  if (!el) return;
+  document.querySelectorAll(`[name="${name}"]`).forEach(r => {
+    r.addEventListener('change', () => {
+      document.querySelectorAll(`[name="${name}"]`).forEach(x => {
+        x.closest('.check-option').classList.remove('selected');
+      });
+      r.closest('.check-option').classList.add('selected');
+    });
+  });
+}
+['l-nhg','l-fiscaal','e-belasting','p-indexatie','p-belasting'].forEach(n => wireCheckStyles(n));
+
+// Checkboxes
+['e-koude','e-inbreng','p-koude','p-inbreng','l-kwijtschelding','l-inbreng'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('change', () => el.closest('.check-option').classList.toggle('selected', el.checked));
+  if(el && el.checked) el.closest('.check-option').classList.add('selected');
+});
+
+// Onderpand toggle
+document.querySelectorAll('[name="l-nhg"]').forEach(r => {
+  r.addEventListener('change', () => {
+    document.getElementById('onderpand-velden').style.display = r.value === 'ja' && r.checked ? 'block' : (document.querySelector('[name="l-nhg"]:checked').value === 'ja' ? 'block' : 'none');
+  });
+});
+
+// Doel omschrijving toggle
+document.querySelectorAll('[name="e-doel"]').forEach(r => {
+  r.addEventListener('change', () => {
+    document.getElementById('e-doel-omschrijving-group').style.display = r.value === 'overig' && r.checked ? 'block' : (document.querySelector('[name="e-doel"]:checked').value === 'overig' ? 'block' : 'none');
+  });
+});
+
+// Maandlastberekening verwijderd — focus op documentgeneratie
+
+// Schenkbelastingberekening verwijderd — focus op documentgeneratie
+
+// Periodieke berekening verwijderd — focus op documentgeneratie
+
+// =====================
+// PARTIJEN HELPER
+// =====================
+function getPartijen() {
+  return {
+    ouder: { naam: val('ouder-naam'), gbd: val('ouder-gbd'), adres: val('ouder-adres'), woonplaats: val('ouder-woonplaats'), bsn: val('ouder-bsn'), legsoort: val('ouder-legsoort'), legnr: val('ouder-legnr'), leggeldig: val('ouder-leggeldig') },
+    kind: { naam: val('kind-naam'), gbd: val('kind-gbd'), adres: val('kind-adres'), woonplaats: val('kind-woonplaats'), bsn: val('kind-bsn'), legsoort: val('kind-legsoort'), legnr: val('kind-legnr'), leggeldig: val('kind-leggeldig') },
+    plaats: val('opgemaakt-te') || '_____',
+    datum: new Date().toLocaleDateString('nl-NL', {day:'2-digit',month:'long',year:'numeric'})
+  };
+}
+
+function partijBlock(p, rol) {
+  return `<table style="width:100%;border-collapse:collapse;font-size:11pt;">
+    <tr><td style="padding:4px 0;width:45%;color:#4A4A4A;">Naam</td><td style="padding:4px 0;font-weight:600;">${p.naam||'_________________________'}</td></tr>
+    <tr><td style="padding:4px 0;color:#4A4A4A;">Geboortedatum</td><td style="padding:4px 0;">${p.gbd ? formatDate(p.gbd) : '____'}</td></tr>
+    <tr><td style="padding:4px 0;color:#4A4A4A;">Adres</td><td style="padding:4px 0;">${p.adres||'____'}</td></tr>
+    <tr><td style="padding:4px 0;color:#4A4A4A;">Postcode / Woonplaats</td><td style="padding:4px 0;">${p.woonplaats||'____'}</td></tr>
+    <tr><td style="padding:4px 0;color:#4A4A4A;">BSN</td><td style="padding:4px 0;">${p.bsn||'____'}</td></tr>
+    <tr><td style="padding:4px 0;color:#4A4A4A;">Legitimatiebewijs</td><td style="padding:4px 0;">${p.legsoort||'____'} | nr. ${p.legnr||'____'} | geldig t/m ${p.leggeldig ? formatDate(p.leggeldig) : '____'}</td></tr>
+  </table>`;
+}
+
+const printCSS = `
+  body{font-family:Arial,sans-serif;margin:0;padding:0;color:#333;font-size:11pt;line-height:1.5;}
+  .pg{width:210mm;min-height:297mm;padding:20mm 20mm 25mm 20mm;background:white;page-break-after:always;}
+  h1{font-size:20pt;color:#003057;margin-bottom:4px;}
+  h2{font-size:14pt;color:#003057;margin:20px 0 8px;border-left:4px solid #E5A138;padding-left:10px;}
+  h3{font-size:12pt;color:#003057;margin:14px 0 6px;}
+  .rapport-header{border-bottom:3px solid #003057;padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .meta{font-size:9pt;color:#4A4A4A;text-align:right;}
+  table{width:100%;border-collapse:collapse;margin:8px 0;}
+  th{background:#003057;color:white;padding:7px 10px;text-align:left;font-size:10pt;}
+  td{padding:6px 10px;border-bottom:1px solid #E0E6ED;font-size:10pt;}
+  tr:nth-child(even) td{background:#F4F7F9;}
+  .art{margin-bottom:14px;}
+  .art-titel{font-weight:700;color:#003057;margin-bottom:6px;}
+  .badge{display:inline-block;background:#003057;color:white;padding:3px 10px;border-radius:4px;font-size:9pt;margin-bottom:6px;}
+  .disclaimer{font-size:8pt;color:#4A4A4A;border-top:1px solid #E0E6ED;padding-top:8px;margin-top:20px;}
+  .sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px;}
+  .sign-box{border:1px solid #E0E6ED;border-radius:6px;padding:16px;}
+  .sign-line{border-bottom:1.5px solid #333;margin:28px 0 8px;}
+  .footer{position:fixed;bottom:15mm;left:20mm;right:20mm;border-top:1px solid #E0E6ED;padding-top:5px;font-size:8pt;color:#4A4A4A;display:flex;justify-content:space-between;}
+  .clausule{background:#f0f6ff;border:1px solid #b3d9ff;border-left:3px solid #003057;border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;font-size:10pt;}
+  @page{margin:0;}
+  @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+`;
+
+function openPrint(html) {
+  const w = window.open('', '_blank');
+  w.document.write('<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>Overeenkomst</title><style>' + printCSS + '</style></head><body>' + html + '</body></html>');
+  w.document.close();
+  w.focus();
+  setTimeout(() => { w.print(); }, 400);
+}
+
+// =====================
+// PRINT LENING
+// =====================
+document.getElementById('l-print-btn').addEventListener('click', () => {
+  const pt = getPartijen();
+  const bedrag = nf(val('l-bedrag'));
+  const rente = nf(val('l-rente'));
+  const aflossing = val('l-aflossing');
+  const looptijd = nf(val('l-looptijd')); // maanden
+  const nhg = document.querySelector('[name="l-nhg"]:checked')?.value;
+  const fiscaal = document.querySelector('[name="l-fiscaal"]:checked')?.value;
+  const rentebet = val('l-rentebet');
+  const bijzonder = val('l-bijzonder');
+  const boetevrij = val('l-boetevrij');
+  const vertraging = val('l-vertragingsrente');
+  const kwijtschelding = checked('l-kwijtschelding');
+  const lInbreng = checked('l-inbreng');
+
+  let maandlast = '';
+  if (bedrag && rente && looptijd) {
+    const r = rente / 100 / 12;
+    const n = looptijd; // al in maanden
+    if (aflossing === 'annuïteit' && r > 0) {
+      const m = bedrag * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
+      maandlast = fmt(m) + '/mnd (annuïteit)';
+    } else if (aflossing === 'lineair') {
+      const m = bedrag/n + bedrag*r;
+      maandlast = fmt(m) + '/mnd (maand 1, lineair)';
+    } else if (aflossing === 'aflossingsvrij') {
+      maandlast = fmt(bedrag * rente/100/12) + '/mnd (rente only)';
+    }
+  }
+
+  const html = `<div class="pg">
+  <div class="rapport-header">
+    <div><div class="badge">LENINGSOVEREENKOMST</div><h1>Familielening</h1><div style="font-size:10pt;color:#4A4A4A;">Geldgever (ouder) en Geldnemer (kind)</div></div>
+    <div class="meta">Opgemaakt te ${pt.plaats}<br>d.d. ${pt.datum}</div>
+  </div>
+  <h2>Partijen</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px;">
+    <div><h3>Geldgever (Ouder)</h3>${partijBlock(pt.ouder,'Geldgever')}</div>
+    <div><h3>Geldnemer (Kind)</h3>${partijBlock(pt.kind,'Geldnemer')}</div>
+  </div>
+  <h2>Artikel 1 — Leningbedrag &amp; Uitkering</h2>
+  <div class="art"><table><tr><th>Omschrijving</th><th>Waarde</th></tr>
+    <tr><td>Hoofdsom</td><td><strong>${bedrag ? fmt(bedrag) : '____'}</strong></td></tr>
+    <tr><td>Uitkeringsdatum</td><td>${formatDate(val('l-uitkeringsdatum'))}</td></tr>
+    <tr><td>IBAN geldnemer</td><td>${val('l-iban')||'____'}</td></tr>
+    <tr><td>Ten name van</td><td>${val('l-iban-naam')||'____'}</td></tr>
+    <tr><td>Fiscale bestemming</td><td>${fiscaal === 'box1' ? 'Box 1 — Eigenwoningschuld (rente aftrekbaar mits aan fiscale voorwaarden voldaan, max. 35,75% in 2026)' : 'Box 3 — Overige schuld (geen renteaftrek; schuld verlaagt Box 3-grondslag kind; vordering belast bij ouder via forfaitair rendement)'}</td></tr>
+  </table></div>
+  <h2>Artikel 2 — Rente</h2>
+  <div class="art"><table><tr><th>Omschrijving</th><th>Waarde</th></tr>
+    <tr><td>Rentepercentage</td><td><strong>${rente ? fmtD(rente,2)+'%' : '____'} per jaar (${val('l-rentesoort')||'vast'})</strong></td></tr>
+    <tr><td>Rentevaste periode</td><td>${val('l-rvp') ? val('l-rvp')+' jaar' : '____'}</td></tr>
+    <tr><td>Rente-ingangsdatum</td><td>${formatDate(val('l-rente-datum'))}</td></tr>
+    <tr><td>Wijze van rentebetaling</td><td>${rentebet}</td></tr>
+  </table></div>
+  <h2>Artikel 3 — Looptijd &amp; Aflossing</h2>
+  <div class="art"><table><tr><th>Omschrijving</th><th>Waarde</th></tr>
+    <tr><td>Ingangsdatum</td><td>${formatDate(val('l-ingangsdatum'))}</td></tr>
+    <tr><td>Einddatum</td><td>${formatDate(val('l-einddatum'))}</td></tr>
+    <tr><td>Looptijd</td><td>${looptijd ? looptijd+' maanden ('+Math.round(looptijd/12*10)/10+' jaar)' : '____'}</td></tr>
+    <tr><td>Aflossingswijze</td><td>${aflossing}</td></tr>
+    <tr><td>Indicatieve maandtermijn</td><td>${maandlast || '____'}</td></tr>
+    <tr><td>Vervaldatum (dag)</td><td>${val('l-vervaldag') ? 'Elke '+val('l-vervaldag')+'e van de maand' : '____'}</td></tr>
+    <tr><td>Eerste betaling</td><td>${formatDate(val('l-eerstebet'))}</td></tr>
+  </table></div>
+  ${nhg === 'ja' ? `<h2>Artikel 4 — Hypotheekrecht</h2><div class="art"><table>
+    <tr><td>Adres onderpand</td><td>${val('l-onderpand-adres')||'____'}</td></tr>
+    <tr><td>Kadastraal</td><td>${val('l-kadaster')||'____'}</td></tr>
+    <tr><td>Waarde onderpand</td><td>${val('l-onderpand-waarde') ? fmt(nf(val('l-onderpand-waarde'))) : '____'}</td></tr>
+    <tr><td>Hypotheeksom</td><td>${val('l-hypotheeksom') ? fmt(nf(val('l-hypotheeksom'))) : '____'}</td></tr>
+  </table><p style="margin-top:8px;font-size:10pt;">De vestiging van het hypotheekrecht geschiedt bij notariële akte. Kosten voor rekening geldnemer.</p></div>` : ''}
+  <h2>Artikel ${nhg==='ja'?5:4} — Verplichtingen Geldnemer</h2>
+  <div class="art" style="font-size:10pt;">De Geldnemer verplicht zich gedurende de looptijd: (a) de termijnen tijdig en volledig te voldoen; (b) de Geldgever onmiddellijk te informeren bij financiële problemen; (c) het onderpand${nhg==='ja'?' afdoende te verzekeren en':''} niet zonder toestemming te vervreemden.</div>
+  ${(kwijtschelding || lInbreng) ? `<h2>Artikel — Estate Planning Clausules</h2>
+  <div class="art" style="font-size:10pt;">
+    ${kwijtschelding ? '<p style="margin-bottom:8px;"><strong>Kwijtscheldingsclausule:</strong> De Geldgever heeft het recht om de rente en/of de aflossing geheel of gedeeltelijk kwijt te schelden. Kwijtschelding wordt aangemerkt als een schenking en is onderworpen aan de gebruikelijke vrijstellingen schenkbelasting.</p>' : ''}
+    ${lInbreng ? '<p><strong>Inbrengclausule:</strong> De openstaande vordering van de Geldgever wordt bij overlijden van de Geldgever ingebracht in de nalatenschap, teneinde gelijke behandeling van alle erfgenamen te waarborgen (estate planning).</p>' : ''}
+  </div>` : ''}
+  <h2>Artikel — Vervroegde Aflossing &amp; Verzuim</h2>
+  <div class="art"><table>
+    <tr><td>Boetevrije ruimte per jaar</td><td>${boetevrij ? boetevrij+'%' : '____'}% van oorspronkelijke hoofdsom</td></tr>
+    <tr><td>Vertragingsrente bij verzuim</td><td>${vertraging ? vertraging+'%' : '____'}% boven contractrente (bij achterstand > 30 dagen)</td></tr>
+  </table></div>
+  ${bijzonder ? `<h2>Bijzondere afspraken</h2><div class="art" style="font-size:10pt;">${bijzonder}</div>` : ''}
+  <h2>Slotbepaling</h2>
+  <div class="art" style="font-size:10pt;">Op deze overeenkomst is Nederlands recht van toepassing. Partijen hebben deze overeenkomst in tweevoud opgemaakt en ondertekend. Aldus overeengekomen te ${pt.plaats}, op ${pt.datum}.</div>
+  <div class="sign-grid">
+    <div class="sign-box"><strong>Geldgever (Ouder)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.ouder.naam||'_________________________'}</span></div>
+    <div class="sign-box"><strong>Geldnemer (Kind)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.kind.naam||'_________________________'}</span></div>
+  </div>
+  <div class="disclaimer">Dit document is een modelovereenkomst met uitsluitend informatief karakter. Voor leningen met hypotheekrecht is een notaris vereist. Raadpleeg bij fiscale twijfel een belastingadviseur.</div>
+  <div class="footer"><span>Leningsovereenkomst — ${pt.ouder.naam||'Geldgever'} / ${pt.kind.naam||'Geldnemer'}</span><span>${pt.datum}</span></div>
+</div>`;
+  openPrint(html);
+});
+
+// =====================
+// PRINT EENMALIGE SCHENKING
+// =====================
+document.getElementById('e-print-btn').addEventListener('click', () => {
+  const pt = getPartijen();
+  const bedrag = nf(val('e-bedrag'));
+  const doel = document.querySelector('[name="e-doel"]:checked')?.value || 'vrij';
+  const doelLabel = { vrij: 'Vrije besteding', woning: 'Eigen woning', studie: 'Studie of opleiding', overig: val('e-doel-omschrijving')||'Overig' }[doel];
+  const koude = checked('e-koude');
+  const inbreng = checked('e-inbreng');
+  const belasting = document.querySelector('[name="e-belasting"]:checked')?.value || 'begiftigde';
+  const bijzonder = val('e-bijzonder');
+  const vrijstelling = doel === 'studie' ? 69009 : 33129;
+  const belastbaar = Math.max(0, bedrag - vrijstelling);
+  const belastingBedrag = belastbaar > 0 ? Math.min(belastbaar,158669)*0.10 + Math.max(0,belastbaar-158669)*0.20 : 0;
+
+  const html = `<div class="pg">
+  <div class="rapport-header">
+    <div><div class="badge">SCHENKINGSOVEREENKOMST</div><h1>Eenmalige Schenking</h1><div style="font-size:10pt;color:#4A4A4A;">Met clausule koude uitsluiting — 2026</div></div>
+    <div class="meta">Opgemaakt te ${pt.plaats}<br>d.d. ${pt.datum}</div>
+  </div>
+  <h2>Partijen</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px;">
+    <div><h3>Schenker (Ouder)</h3>${partijBlock(pt.ouder)}</div>
+    <div><h3>Begiftigde (Kind)</h3>${partijBlock(pt.kind)}</div>
+  </div>
+  <h2>Artikel 1 — Schenking</h2>
+  <div class="art"><table>
+    <tr><td>Geschonken bedrag</td><td><strong>${bedrag ? fmt(bedrag) : '____'}</strong></td></tr>
+    <tr><td>Betaaldatum</td><td>${formatDate(val('e-betaaldatum'))}</td></tr>
+    <tr><td>IBAN begiftigde</td><td>${val('e-iban')||'____'}</td></tr>
+    <tr><td>Ten name van</td><td>${val('e-iban-naam')||'____'}</td></tr>
+    <tr><td>Bestedingsdoel</td><td>${doelLabel}</td></tr>
+    <tr><td>Van toepassing zijnde vrijstelling</td><td>${doel==='studie' ? 'Eenmalig verhoogde vrijstelling studie: € 69.009 (kind 18–40 jr, notarieel)' : doel==='woning' ? 'Reguliere vrijstelling eigen woning: jaarlijks € 6.908 of eenmalig verhoogd € 33.129 (kind 18–40 jr) — de voormalige verhoogde eigenwoningvrijstelling (jubelton) is per 1 januari 2024 volledig afgeschaft' : 'Eenmalig verhoogde vrijstelling vrije besteding: € 33.129 (kind 18–40 jr)'}</td></tr>
+  </table></div>
+  <h2>Artikel 2 — Wilsbekwaamheid &amp; Solvabiliteit</h2>
+  <div class="art" style="font-size:10pt;">De Schenker verklaart: (a) handelingsbekwaam te zijn (art. 1 BW); (b) geheel vrijwillig te handelen, zonder dwang of misbruik van omstandigheden; (c) dat zijn/haar geestelijke en lichamelijke toestand de overeenkomst niet in de weg staat; (d) volledig op de hoogte te zijn van de gevolgen. De Schenker verklaart tevens dat na de schenking zijn/haar opeisbare schulden voldaan kunnen worden (solvabiliteitsverklaring, art. 3:45 BW).</div>
+  ${koude ? `<h2>Artikel 3 — Clausule Koude Uitsluiting</h2>
+  <div class="clausule">De Schenker bepaalt uitdrukkelijk dat het Geschonken Bedrag, alsmede alle vruchten en beleggingen daarvan (zaaksvervanging), buiten iedere gemeenschap van goederen valt. Deze uitsluiting geldt voor bestaande en toekomstige huwelijken of geregistreerde partnerschappen en is van toepassing op het wettelijk stelsel (art. 1:94 lid 2 sub a BW).</div>` : ''}
+  <h2>Artikel 4 — Schenkbelasting (Successiewet 1956)</h2>
+  <div class="art"><table>
+    <tr><td>Jaarlijkse vrijstelling ouder → kind (2026)</td><td>€ 6.908 — altijd van toepassing, elk jaar opnieuw</td></tr>
+    <tr><td>Eenmalig verhoogde vrijstelling (2026)</td><td>${doel==='studie' ? '€ 69.009 — dure studie, kind 18–40 jaar, notarieel vereist' : '€ 33.129 — vrije besteding, kind 18–40 jaar, eenmalig in leven'}</td></tr>
+    <tr><td>Gehanteerde vrijstelling voor deze schenking</td><td><strong>${fmt(vrijstelling)}</strong> (op basis van gekozen bestedingsdoel)</td></tr>
+    <tr><td>Indicatief belastbaar bedrag</td><td>${belastbaar > 0 ? fmt(belastbaar)+' (boven de vrijstelling)' : fmt(0)+' — volledig binnen de vrijstelling'}</td></tr>
+    <tr><td>Indicatieve schenkbelasting</td><td>${belastingBedrag > 0 ? fmt(belastingBedrag)+' (10% t/m €158.669 | 20% daarboven)' : '€ 0 — geen schenkbelasting verschuldigd'}</td></tr>
+    <tr><td>Schenkbelasting voor rekening van</td><td>${belasting === 'schenker' ? 'Schenker (wordt aangemerkt als aanvullende schenking)' : 'Begiftigde (standaard)'}</td></tr>
+    <tr><td>Aangifte schenkbelasting uiterlijk</td><td>1 maart ${new Date().getFullYear()+1} via de Belastingdienst (alleen indien belasting verschuldigd)</td></tr>
+    <tr><td>Samentelregel</td><td>Schenkingen van beide ouders worden samengeteld. Eerder geschonken in ${new Date().getFullYear()}? Dan beïnvloedt dit de vrijstelling.</td></tr>
+  </table></div>
+  ${doel==='woning' ? `<h2>Artikel 5 — Besteding aan eigen woning</h2>
+  <div class="art" style="font-size:10pt;">
+    <p style="margin-bottom:8px;">De Begiftigde verklaart het Geschonken Bedrag aan te wenden voor de eigen woning (aankoop, aflossing eigenwoningschuld of verbetering/onderhoud).</p>
+    <p style="margin-bottom:8px;"><strong>Vrijstelling eigen woning (2026):</strong> De eenmalig verhoogde vrijstelling voor eigen woning (de voormalige 'jubelton', art. 33a SW) is per 1 januari 2024 volledig afgeschaft. Er bestaat geen specifieke verhoogde vrijstelling meer voor schenkingen ten behoeve van de eigen woning. De Begiftigde kan gebruikmaken van de reguliere eenmalig verhoogde vrijstelling voor vrije besteding (€ 33.129, kind 18–40 jaar) — dit bedrag mag ook voor een eigen woning worden aangewend.</p>
+    <p>De Begiftigde is verplicht de Schenker schriftelijk aan te tonen dat het bedrag conform het bestedingsdoel is aangewend (kopieën van akte, facturen of bankafschriften). Bij niet-nakoming heeft de Schenker het recht de schenking te herroepen of terugbetaling te vorderen.</p>
+  </div>` : ''}
+  ${inbreng ? `<h2>Artikel ${doel==='woning'?6:5} — Inbrengverplichting</h2><div class="art" style="font-size:10pt;">De Begiftigde is verplicht het Geschonken Bedrag in te brengen in de nalatenschap van de Schenker conform art. 4:229 BW.</div>` : ''}
+  <h2>Artikel ${doel==='woning' && inbreng ? 7 : doel==='woning' || inbreng ? 6 : 5} — Herroeping</h2>
+  <div class="art" style="font-size:10pt;">De schenking is onherroepelijk, behoudens gevallen art. 7:177 BW en indien: (a) de Begiftigde aantoonbaar handelt in strijd met het bestedingsdoel; (b) de Begiftigde zijn/haar onderhoudsverplichting jegens de Schenker niet nakomt; (c) de Begiftigde de Schenker opzettelijk schade berokkent.</div>
+  <h2>Overige bepalingen</h2>
+  <div class="art" style="font-size:10pt;">Op deze overeenkomst is Nederlands recht van toepassing. Geschillen worden voorgelegd aan de bevoegde rechter in het arrondissement van de woonplaats van de Schenker. Partiële nietigheid laat de overige bepalingen onverlet. Wijzigingen zijn uitsluitend geldig indien schriftelijk overeengekomen.${bijzonder?'<br><strong>Bijzondere afspraken:</strong> '+bijzonder:''}</div>
+  <h2>Ondertekening</h2>
+  <p style="font-size:10pt;">Aldus overeengekomen en in tweevoud ondertekend te ${pt.plaats}, op ${pt.datum}.</p>
+  <div class="sign-grid">
+    <div class="sign-box"><strong>Schenker (Ouder)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.ouder.naam||'_________________________'}</span></div>
+    <div class="sign-box"><strong>Begiftigde (Kind)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.kind.naam||'_________________________'}</span></div>
+  </div>
+  <div class="disclaimer">Modelovereenkomst — geen notarieel verleden akte. Vrijstellingsbedragen indicatief (2026). Raadpleeg een notaris of belastingadviseur. Aangifte schenkbelasting door begiftigde vóór 1 maart volgend jaar. Samentelregel: schenkingen beide ouders worden gecombineerd.</div>
+  <div class="footer"><span>Schenkingsovereenkomst (eenmalig) — ${pt.ouder.naam||'Schenker'} / ${pt.kind.naam||'Begiftigde'}</span><span>${pt.datum}</span></div>
+</div>`;
+  openPrint(html);
+});
+
+// =====================
+// PRINT PERIODIEKE SCHENKING
+// =====================
+document.getElementById('p-print-btn').addEventListener('click', () => {
+  const pt = getPartijen();
+  const bedrag = nf(val('p-bedrag'));
+  const looptijd = nf(val('p-looptijd')) || 5;
+  const indexatie = document.querySelector('[name="p-indexatie"]:checked')?.value || 'geen';
+  const koude = checked('p-koude');
+  const inbreng = checked('p-inbreng');
+  const belasting = document.querySelector('[name="p-belasting"]:checked')?.value || 'begiftigde';
+  const bijzonder = val('p-bijzonder');
+  const totaal = bedrag * looptijd;
+
+  const html = `<div class="pg">
+  <div class="rapport-header">
+    <div><div class="badge">SCHENKINGSOVEREENKOMST</div><h1>Periodieke Schenking (≥ 5 jaar)</h1><div style="font-size:10pt;color:#4A4A4A;">Vrijgesteld van schenkbelasting — 2026</div></div>
+    <div class="meta">Opgemaakt te ${pt.plaats}<br>d.d. ${pt.datum}</div>
+  </div>
+  <div style="background:#EBF5FF;border:1px solid #b3d9ff;border-left:4px solid #003057;border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:16px;font-size:10pt;">
+    <strong>Fiscale toelichting (art. 33 sub 12 Successiewet 1956):</strong> Een periodieke schenking is een vaste jaarlijkse uitkering voor minimaal 5 jaar die eindigt bij overlijden van de Schenker. Vrijgesteld van schenkbelasting mits voldaan aan alle wettelijke vereisten. Maximum vrijstelling: <strong>€ 250.000 totaal</strong> per schenker per begiftigde (over de gehele looptijd). <em>Raadpleeg een notaris of fiscalist voor toetsing van de exacte vereisten.</em>
+  </div>
+  <h2>Partijen</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px;">
+    <div><h3>Schenker (Ouder)</h3>${partijBlock(pt.ouder)}</div>
+    <div><h3>Begiftigde (Kind)</h3>${partijBlock(pt.kind)}</div>
+  </div>
+  <h2>Artikel 1 — Periodieke Schenking</h2>
+  <div class="art"><table>
+    <tr><td>Jaarlijks bedrag</td><td><strong>${bedrag ? fmt(bedrag) : '____'} per jaar</strong></td></tr>
+    <tr><td>Totaal over gehele looptijd</td><td>${totaal ? fmt(totaal) + (totaal>250000?' ⚠️ overschrijdt max. vrijstelling':' ✅ binnen vrijstelling €250.000') : '____'}</td></tr>
+    <tr><td>IBAN begiftigde</td><td>${val('p-iban')||'____'}</td></tr>
+    <tr><td>Ten name van</td><td>${val('p-iban-naam')||'____'}</td></tr>
+    <tr><td>Datum eerste termijn</td><td>${formatDate(val('p-eerste-termijn'))}</td></tr>
+    <tr><td>Jaarlijkse betaaldatum</td><td>${val('p-jaarlijkse-datum')||'____'}</td></tr>
+    <tr><td>Indexatie</td><td>${indexatie === 'cpi' ? 'Jaarlijkse indexatie o.b.v. CPI (CBS) — ⚠️ overleg met fiscalist' : 'Geen indexatie — bedrag gelijkblijvend'}</td></tr>
+  </table></div>
+  <h2>Artikel 2 — Looptijd &amp; Beëindiging</h2>
+  <div class="art"><table>
+    <tr><td>Ingangsdatum</td><td>${formatDate(val('p-ingangsdatum'))}</td></tr>
+    <tr><td>Einddatum</td><td>${formatDate(val('p-einddatum'))}</td></tr>
+    <tr><td>Looptijd</td><td>${looptijd} jaar</td></tr>
+  </table>
+  <p style="font-size:10pt;margin-top:8px;">De overeenkomst eindigt van rechtswege bij: (a) <strong>overlijden van de Schenker</strong> (wettelijk vereiste); (b) het verstrijken van de overeengekomen looptijd; (c) faillissement of schuldsanering van de Schenker. Bij overlijden vóór verstrijken 5 jaar: reeds betaalde termijnen zijn vrijgesteld; resterende termijnen vormen een schuld van de nalatenschap.</p></div>
+  <h2>Artikel 3 — Wilsbekwaamheid &amp; Solvabiliteit</h2>
+  <div class="art" style="font-size:10pt;">De Schenker verklaart handelingsbekwaam te zijn, vrijwillig te handelen en in staat te zijn de jaarlijkse termijnen te voldoen zonder zijn/haar opeisbare schulden in gevaar te brengen (solvabiliteitsverklaring, art. 3:45 BW).</div>
+  ${koude ? `<h2>Artikel 4 — Clausule Koude Uitsluiting</h2>
+  <div class="clausule">De Schenker bepaalt uitdrukkelijk dat alle periodieke schenkingen, alsmede vruchten en beleggingen daarvan (zaaksvervanging), buiten iedere gemeenschap van goederen van de Begiftigde vallen — voor bestaande en toekomstige huwelijken of partnerschappen (art. 1:94 lid 2 sub a BW).</div>` : ''}
+  <h2>Artikel 5 — Fiscale Bepalingen</h2>
+  <div class="art" style="font-size:10pt;">Partijen beogen gebruik te maken van de vrijstelling periodieke gift (art. 33 sub 12 Successiewet 1956). Voldaan aan: vaste periodieke uitkering; looptijd ≥ 5 jaar; beëindiging bij overlijden Schenker; schriftelijke overeenkomst. Maximum vrijstelling: <strong>€ 250.000</strong> per Schenker per Begiftigde over de gehele looptijd. Schenkbelasting (indien verschuldigd) voor rekening van ${belasting === 'schenker' ? 'de Schenker' : 'de Begiftigde'}.</div>
+  <h2>Artikel 6 — Opschorting &amp; Ontbinding</h2>
+  <div class="art" style="font-size:10pt;">Schenker kan opschorten bij overmacht of niet-nakoming onderhoudsverplichting door Begiftigde. Ontbinding mogelijk bij opzettelijke schade aan Schenker of faillissement Begiftigde. Ontbinding heeft geen terugwerkende kracht.</div>
+  ${inbreng ? `<h2>Artikel 7 — Inbrengverplichting</h2><div class="art" style="font-size:10pt;">De Begiftigde is verplicht de ontvangen periodieke schenkingen in te brengen in de nalatenschap van de Schenker conform art. 4:229 BW.</div>` : ''}
+  ${bijzonder ? `<h2>Bijzondere afspraken</h2><div class="art" style="font-size:10pt;">${bijzonder}</div>` : ''}
+  <h2>Overige bepalingen</h2>
+  <div class="art" style="font-size:10pt;">Nederlands recht van toepassing. Geschillen: bevoegde rechter arrondissement woonplaats Schenker. Partiële nietigheid. Wijzigingen uitsluitend schriftelijk geldig.</div>
+  <h2>Ondertekening</h2>
+  <p style="font-size:10pt;">Aldus overeengekomen en in tweevoud ondertekend te ${pt.plaats}, op ${pt.datum}.</p>
+  <div class="sign-grid">
+    <div class="sign-box"><strong>Schenker (Ouder)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.ouder.naam||'_________________________'}</span></div>
+    <div class="sign-box"><strong>Begiftigde (Kind)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.kind.naam||'_________________________'}</span></div>
+  </div>
+  <div class="disclaimer">Modelovereenkomst — geen notarieel verleden akte. Notariële akte niet verplicht maar aanbevolen. Maximum vrijstelling periodieke gift: €250.000 totaal (2023). Looptijdvereiste: minimaal 5 jaar. Beëindiging bij overlijden schenker is wettelijk vereiste. Raadpleeg een notaris of belastingadviseur.</div>
+  <div class="footer"><span>Schenkingsovereenkomst (periodiek) — ${pt.ouder.naam||'Schenker'} / ${pt.kind.naam||'Begiftigde'}</span><span>${pt.datum}</span></div>
+</div>`;
+  openPrint(html);
+});
+
+// =====================
+// PRINT INFORMATIEBIJLAGE
+// =====================
+document.getElementById('info-print-btn').addEventListener('click', () => {
+  const datum = new Date().toLocaleDateString('nl-NL', {day:'2-digit',month:'long',year:'numeric'});
+  const html = `<div class="pg">
+  <div class="rapport-header">
+    <div><div class="badge">INFORMATIEBIJLAGE</div><h1>Schenken &amp; Lenen tussen Ouder en Kind</h1><div style="font-size:10pt;color:#4A4A4A;">Actuele fiscale informatie 2026</div></div>
+    <div class="meta">d.d. ${datum}</div>
+  </div>
+  <h2>1. Schenkbelasting &amp; Vrijstellingen 2026</h2>
+  <table><thead><tr><th>Vrijstelling</th><th>Bedrag</th><th>Voorwaarden</th></tr></thead><tbody>
+    <tr><td>Jaarlijkse vrijstelling ouder → kind</td><td><strong>€ 6.908</strong></td><td>Altijd, elk jaar opnieuw</td></tr>
+    <tr><td>Eenmalig verhoogd (vrije besteding)</td><td><strong>€ 33.129</strong></td><td>Kind 18–40 jaar, eenmalig in leven</td></tr>
+    <tr><td>Eenmalig verhoogd (dure studie)</td><td><strong>€ 69.009</strong></td><td>Kind 18–40 jr, notarieel, dure studie</td></tr>
+    <tr><td>Periodieke gift (≥ 5 jaar)</td><td><strong>Vrijgesteld SW*</strong></td><td>Max. € 250.000 totaal, vast bedrag, eindigt bij overlijden</td></tr>
+  </tbody></table>
+  <p style="font-size:9pt;color:#4A4A4A;margin:6px 0 0;">* Art. 33 sub 12 Successiewet 1956. Raadpleeg een notaris of fiscalist voor exacte toepassingsvereisten.</p>
+  <table style="margin-top:12px;"><thead><tr><th>Tarief schenkbelasting (kind, bij overschrijding)</th><th>Tarief</th></tr></thead><tbody>
+    <tr><td>€ 0 – € 158.669</td><td><strong>10%</strong></td></tr>
+    <tr><td>Boven € 158.669</td><td><strong>20%</strong></td></tr>
+  </tbody></table>
+  <h2>2. Familielening — Zakelijkheid &amp; Fiscaliteit</h2>
+  <table><thead><tr><th>Aspect</th><th>Toelichting</th></tr></thead><tbody>
+    <tr><td>Marktconformiteit</td><td>Rente moet marktconform zijn. Te lage rente = verkapte schenking</td></tr>
+    <tr><td>Box 1 (eigenwoningschuld)</td><td>Rente <strong>alleen</strong> aftrekbaar bij eigenwoningschuld die voldoet aan fiscale voorwaarden (annuïtair/lineair, max 30 jaar). Aftrekpercentage 2026: <strong>35,75%</strong></td></tr>
+    <tr><td>Box 3 — geen renteaftrek</td><td>In Box 3 bestaat <strong>geen renteaftrek</strong>. De schuld verlaagt wel de Box 3-grondslag van het kind (na aftrek drempel € 3.700 per persoon).</td></tr>
+    <tr><td>Vordering bij ouder (Box 3)</td><td>De ouder heeft een vordering die als <strong>bezitting</strong> telt in Box 3. Het vermogen van de ouder daalt dus <strong>niet</strong> door de lening.</td></tr>
+    <tr><td>Terbeschikkingstellingsregeling</td><td>Indien van toepassing: rente-ontvangst belast in Box 1 bij ouder — overleg met fiscalist.</td></tr>
+    <tr><td>Kwijtschelding</td><td>Kwijtschelding rente/aflossing = schenking. Vrijstelling van toepassing.</td></tr>
+    <tr><td>Opgaaf lening eigen woning</td><td>Verplicht bij Box 1 — via Belastingdienst bij aangifte IB.</td></tr>
+  </tbody></table>
+  <h2>3. Periodieke Schenking — Spelregels (art. 33 sub 12 SW)</h2>
+  <table><thead><tr><th>Vereiste</th><th>Uitleg</th></tr></thead><tbody>
+    <tr><td>Minimale looptijd</td><td><strong>5 aaneengesloten jaren</strong></td></tr>
+    <tr><td>Vaste uitkering</td><td>Elk jaar hetzelfde bedrag (indexatie is riskant)</td></tr>
+    <tr><td>Eindigt bij overlijden schenker</td><td><strong>Wettelijk vereiste</strong> (art. 33 sub 12 Successiewet 1956)</td></tr>
+    <tr><td>Schriftelijke overeenkomst</td><td>Onderhands mag; notarieel aanbevolen</td></tr>
+    <tr><td>Maximum vrijstelling</td><td><strong>€ 250.000 totaal</strong> per schenker per begiftigde (over gehele looptijd)</td></tr>
+    <tr><td>Overlijden vóór 5 jaar</td><td>Betaald = vrijgesteld. Onbetaald = schuld nalatenschap</td></tr>
+  </tbody></table>
+  <p style="font-size:9pt;color:#E74C3C;margin:6px 0 0;">⚠️ De toepassing in combinatie met een familielening kent fiscale nuances. Laat altijd controleren door een notaris of fiscalist.</p>
+  <h2>4. Clausule Koude Uitsluiting</h2>
+  <table><thead><tr><th>Situatie</th><th>Zonder clausule</th><th>Met clausule</th></tr></thead><tbody>
+    <tr><td>Huwelijk in gemeenschap</td><td>Schenking valt in gemeenschap</td><td><strong>Privévermogen kind</strong></td></tr>
+    <tr><td>Echtscheiding</td><td>Partner deelt in schenking</td><td><strong>Schenking blijft bij kind</strong></td></tr>
+    <tr><td>Vruchten/beleggingen</td><td>Worden gemeenschappelijk</td><td><strong>Blijven privé (zaaksvervanging)</strong></td></tr>
+  </tbody></table>
+  <h2>5. Box 3 &amp; Heffingsvrij Vermogen 2026</h2>
+  <table><thead><tr><th>Categorie</th><th>Forfaitair rendement</th></tr></thead><tbody>
+    <tr><td>Spaargeld / banktegoeden</td><td><strong>0,182%</strong></td></tr>
+    <tr><td>Overig vermogen</td><td><strong>6,03%</strong></td></tr>
+    <tr><td>Schulden (drempel: €3.700/pp)</td><td><strong>2,80%</strong></td></tr>
+    <tr><td>Heffingsvrij vermogen</td><td><strong>€ 57.000 pp | € 114.000 fiscaal partners</strong></td></tr>
+    <tr><td>Belastingtarief Box 3</td><td><strong>36%</strong> over fictief rendement</td></tr>
+  </tbody></table>
+  <p style="font-size:9pt;color:#4A4A4A;margin:6px 0 0;">Let op: De vordering (uitgeleend bedrag) telt als bezitting bij de ouder in Box 3 — het vermogen van de ouder daalt dus <strong>niet</strong> door het verstrekken van een familielening. Bij het kind verlaagt de schuld het Box 3-vermogen (na aftrek drempel € 3.700 per persoon).</p>
+  <h2>6. Praktische Checklist</h2>
+  <table><thead><tr><th>Actie</th><th>Wanneer</th><th>Door wie</th></tr></thead><tbody>
+    <tr><td>✅ Schriftelijke overeenkomst opmaken</td><td>Vóór betaling</td><td>Beide partijen</td></tr>
+    <tr><td>✅ Legitimatie vastleggen</td><td>Bij ondertekening</td><td>Beide partijen</td></tr>
+    <tr><td>✅ Aangifte schenkbelasting (&gt;vrijstelling)</td><td>Vóór 1 maart volgend jaar</td><td>Begiftigde</td></tr>
+    <tr><td>✅ Opgaaf lening eigen woning (Box 1)</td><td>Bij aangifte IB</td><td>Geldnemer</td></tr>
+    <tr><td>✅ Notariële hypotheekakte (bij onderpand)</td><td>Vóór uitkering</td><td>Notaris + partijen</td></tr>
+    <tr><td>✅ Box 3-aangifte (vordering/schenking)</td><td>Jaarlijks bij aangifte IB</td><td>Beide partijen</td></tr>
+  </tbody></table>
+  <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> Deze informatiebijlage heeft uitsluitend informatief karakter en is geen belasting- of juridisch advies. Bedragen zijn indicatief voor 2026 en kunnen jaarlijks worden aangepast. Raadpleeg altijd een erkende belastingadviseur of notaris voor uw persoonlijke situatie.</div>
+  <div class="footer"><span>Informatiebijlage Schenken &amp; Lenen — Ouder en Kind</span><span>${datum} | 2026</span></div>
+</div>`;
+  openPrint(html);
+});
+
+// Init: check pre-selected radio styling
+document.querySelectorAll('.check-option input:checked').forEach(r => {
+  r.closest('.check-option').classList.add('selected');
+});
+</script>
+</body>
+</html>

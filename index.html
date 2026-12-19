@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familiehypotheekmanager.nl — Familiehypotheek berekenen en vastleggen</title>
+<meta name="description" content="Bereken indicatief de maandlasten van een familiehypotheek en stel modelovereenkomsten op voor lening en schenking tussen ouder en kind.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#003057;--navy-l:#004a85;--navy-d:#001d38;
+  --amber:#E5A138;--amber-l:#f4bb62;--amber-p:#fef6e7;
+  --g50:#f8f9fa;--g100:#f0f2f5;--g200:#e2e6ea;--g400:#8a9ab0;--g600:#4a5568;
+  --green:#1a7f5a;--green-l:#e6f6f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:#eef1f5;color:var(--navy);line-height:1.6}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-l) 100%);color:#fff;border-bottom:3px solid var(--amber)}
+.hero .wrap{padding:64px 20px 68px;display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--amber-l);background:rgba(229,161,56,.15);border:1px solid rgba(229,161,56,.4);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--amber-l)}
+.hero p.lead{font-size:16.5px;font-weight:300;color:rgba(255,255,255,.82);margin:18px 0 28px;max-width:54ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-amber{background:var(--amber);color:var(--navy)}
+.btn-amber:hover{background:var(--amber-l);box-shadow:0 6px 18px rgba(229,161,56,.35)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+
+.hero-card{background:#fff;color:var(--navy);border-radius:16px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.hero-card .hc-t{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--g400);margin-bottom:10px}
+.hc-row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--g100);font-variant-numeric:tabular-nums}
+.hc-row span:first-child{color:var(--g600)}
+.hc-row span:last-child{font-weight:600}
+.hc-row.ded span:last-child{color:var(--green)}
+.hc-row.gft span:last-child{color:#b45309}
+.hc-net{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;margin-top:4px}
+.hc-net span:first-child{font-weight:700;font-size:13.5px}
+.hc-net span:last-child{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700;color:var(--amber)}
+.hc-note{font-size:11px;color:var(--g400);margin-top:8px}
+
+/* SECTIONS */
+section{padding:52px 0}
+.sec-h{font-size:32px;font-weight:700;margin-bottom:6px}
+.sec-sub{color:var(--g600);font-size:15px;margin-bottom:26px;max-width:70ch}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool{background:#fff;border:1px solid var(--g200);border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,48,87,.06);display:flex;flex-direction:column;text-decoration:none;transition:transform .18s,box-shadow .2s}
+.tool:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,48,87,.14)}
+.tool-top{padding:16px 20px;color:#fff;display:flex;align-items:center;gap:10px}
+.tool-top.bank{background:linear-gradient(135deg,#003057,#004a85)}
+.tool-top.family{background:linear-gradient(135deg,#b47a1e,#E5A138)}
+.tool-top.gift{background:linear-gradient(135deg,#1a7f5a,#27a97a)}
+.tool-top .ico{font-size:22px}
+.tool-top h3{font-size:20px;font-weight:700}
+.tool-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.tool-body p{font-size:13.5px;color:var(--g600);margin-bottom:12px}
+.tool-body ul{list-style:none;font-size:13px;color:var(--navy);margin-bottom:16px}
+.tool-body li{padding:3px 0 3px 20px;position:relative}
+.tool-body li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+.tool-go{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px}
+.tool:hover .tool-go{color:#b47a1e}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px 20px 20px 62px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:20px;width:30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:19px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--g600)}
+
+.note{background:var(--amber-p);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:12px 16px;font-size:12.5px;line-height:1.65;margin-top:22px}
+
+/* FOOTER / DISCLAIMER */
+.footer-disclaimer{background:var(--navy);color:rgba(255,255,255,.75);padding:40px 0}
+.fd-site{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:700;color:var(--amber-l);margin-bottom:14px}
+.fd-alert{background:rgba(229,161,56,.15);border:1.5px solid rgba(229,161,56,.35);border-radius:10px;padding:14px 18px;margin-bottom:22px;font-size:13px;line-height:1.65;color:rgba(255,255,255,.9)}
+.fd-alert strong{color:var(--amber-l)}
+.fd-alert ul{margin:8px 0 0 18px}
+.fd-alert li{margin-bottom:5px}
+.fd-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--amber);margin-bottom:12px}
+.fd-intro{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.65);margin-bottom:16px}
+.fd-sections{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fd-sec{background:rgba(255,255,255,.05);border-radius:8px;padding:14px 16px;border:1px solid rgba(255,255,255,.08)}
+.fd-sec h4{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:7px}
+.fd-sec p{font-size:12px;line-height:1.65;color:rgba(255,255,255,.65)}
+.footer-copy{text-align:center;padding:14px;background:var(--navy-d);font-size:11px;color:rgba(255,255,255,.4)}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding:44px 20px 48px}
+  .tools,.steps,.fd-sections{grid-template-columns:1fr}
+}
+</style>
+<style>
+.fhm-nav{background:#001d38;display:flex;align-items:center;gap:6px;padding:0 24px;height:52px;font-family:'DM Sans','Segoe UI',Arial,sans-serif;position:sticky;top:0;z-index:900;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.fhm-nav .fhm-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700;color:#f4bb62;text-decoration:none;margin-right:auto;white-space:nowrap}
+.fhm-nav a.fhm-link{color:rgba(255,255,255,.75);text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:8px 12px;border-radius:7px;white-space:nowrap;transition:background .2s,color .2s}
+.fhm-nav a.fhm-link:hover{background:rgba(255,255,255,.1);color:#fff}
+.fhm-nav a.fhm-link.fhm-active{background:#E5A138;color:#003057}
+@media(max-width:760px){.fhm-nav{height:auto;flex-wrap:wrap;padding:8px 12px}.fhm-nav .fhm-brand{width:100%;margin-bottom:4px}.fhm-nav a.fhm-link{font-size:11px;padding:6px 8px}}
+@media print{.fhm-nav{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="fhm-nav no-print"><a class="fhm-brand" href="index.html">Familiehypotheekmanager.nl</a><a class="fhm-link fhm-active" href="index.html">Home</a><a class="fhm-link" href="berekenen.html">Berekenen</a><a class="fhm-link" href="overeenkomsten.html">Overeenkomsten maken</a><a class="fhm-link" href="kosten-uitlener.html">Kosten uitlener</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Tarieven &amp; vrijstellingen 2026</span>
+      <h1>De familiehypotheek <em>doorgerekend</em> en <em>vastgelegd</em></h1>
+      <p class="lead">Combineer een banklening met een lening van familie. Bereken indicatief de netto maandlast inclusief hypotheekrenteaftrek en terugschenking, en stel daarna de bijbehorende modelovereenkomsten op.</p>
+      <div class="cta-row">
+        <a class="btn btn-amber" href="berekenen.html">Start de berekening →</a>
+        <a class="btn btn-ghost" href="overeenkomsten.html">Overeenkomst maken</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Rekenvoorbeeld">
+      <div class="hc-t">Rekenvoorbeeld · maand 1 · indicatief</div>
+      <div class="hc-row"><span>Banklening € 250.000 · 4,10%</span><span>€ 1.208,00</span></div>
+      <div class="hc-row"><span>Familielening € 50.000 · 3,50%</span><span>€ 289,98</span></div>
+      <div class="hc-row ded"><span>− Hypotheekrenteaftrek (35,75%)</span><span>− € 357,50</span></div>
+      <div class="hc-row gft"><span>− Terugschenking familie</span><span>− € 40,00</span></div>
+      <div class="hc-net"><span>Netto maandlast</span><span>€ 1.100,48</span></div>
+      <div class="hc-note">Standaardwaarden van de rekentool (annuïtair, 30 en 20 jaar, Box 1). Geen aanbod of advies.</div>
+    </aside>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2 class="sec-h">Drie tools, één dossier</h2>
+    <p class="sec-sub">Alles draait in uw browser: er worden geen gegevens verstuurd of opgeslagen.</p>
+    <div class="tools">
+      <a class="tool" href="berekenen.html">
+        <div class="tool-top bank"><span class="ico">🏠</span><h3>Berekenen</h3></div>
+        <div class="tool-body">
+          <p>Familie Hypotheek Calculator: bank- en familielening naast elkaar, per leningdeel.</p>
+          <ul>
+            <li>Meerdere leningdelen, annuïtair, lineair of aflossingsvrij</li>
+            <li>Box 1 / Box 3 en resterende jaren renteaftrek</li>
+            <li>Terugschenking en extra aflossing</li>
+            <li>Grafieken en afdrukbaar rapport</li>
+          </ul>
+          <span class="tool-go">Naar de rekentool →</span>
+        </div>
+      </a>
+      <a class="tool" href="overeenkomsten.html">
+        <div class="tool-top family"><span class="ico">📄</span><h3>Overeenkomsten maken</h3></div>
+        <div class="tool-body">
+          <p>Familiefinanciën Manager: modelovereenkomsten tussen ouder en kind.</p>
+          <ul>
+            <li>Leningsovereenkomst familielening</li>
+            <li>Eenmalige en periodieke schenking</li>
+            <li>Clausules: koude uitsluiting, inbreng, kwijtschelding</li>
+            <li>Informatiebijlage met fiscale regels 2026</li>
+          </ul>
+          <span class="tool-go">Naar de overeenkomstenmaker →</span>
+        </div>
+      </a>
+      <a class="tool" href="kosten-uitlener.html">
+        <div class="tool-top gift"><span class="ico">💰</span><h3>Kosten voor de uitlener</h3></div>
+        <div class="tool-body">
+          <p>Wat betekent de familielening voor het familielid dat het geld uitleent?</p>
+          <ul>
+            <li>Renteopbrengsten over de looptijd</li>
+            <li>Box 3: heffingsvrij vermogen en fictief rendement</li>
+            <li>Vergelijking met een alternatief</li>
+            <li>Effect van terugschenking</li>
+          </ul>
+          <span class="tool-go">Naar de uitlener-tool →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sec-h">Zo werkt het</h2>
+    <p class="sec-sub">Van eerste indruk tot een concept dat u met uw adviseur of notaris kunt bespreken.</p>
+    <div class="steps">
+      <div class="step"><h3>Reken door</h3><p>Vul de banklening en de familielening in en bekijk de bruto en netto maandlast per leningdeel en in totaal.</p></div>
+      <div class="step"><h3>Leg vast</h3><p>Zet de afspraken om in een modelovereenkomst voor de lening en eventuele schenkingen, klaar om af te drukken.</p></div>
+      <div class="step"><h3>Laat controleren</h3><p>Leg de uitkomsten en concepten voor aan een erkend financieel adviseur, fiscalist of notaris voordat u iets besluit.</p></div>
+    </div>
+    <div class="note"><strong>Let op:</strong> een familielening moet zakelijk zijn: een marktconforme rente, een schriftelijke overeenkomst en daadwerkelijke naleving. Alle uitkomsten op deze site zijn indicatief; er kunnen geen rechten aan worden ontleend.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-disclaimer">
+    <div class="wrap">
+      <div class="fd-site">Familiehypotheekmanager.nl</div>
+      <div class="fd-alert">
+        <strong>⚠ Belangrijke mededeling over onze AI-tools</strong><br>
+        Je maakt gebruik van een experimentele AI-tool voor het berekenen van familiehypotheken. AI kan patronen herkennen, maar begrijpt de specifieke Nederlandse wetgeving niet altijd foutloos.
+        <ul>
+          <li><strong>Let op:</strong> De berekening kan onjuistheden bevatten.</li>
+          <li><strong>Controle:</strong> Gebruik deze tool alleen om een eerste indruk te krijgen.</li>
+          <li><strong>Advies:</strong> Een familiehypotheek heeft grote fiscale gevolgen. Neem nooit een besluit zonder overleg met een professioneel adviseur.</li>
+        </ul>
+      </div>
+      <div class="fd-title">Disclaimer — Familiehypotheekmanager.nl</div>
+      <p class="fd-intro">De informatie en berekeningen op deze website (Familiehypotheekmanager.nl) zijn met de grootst mogelijke zorgvuldigheid samengesteld. Wij maken hierbij gebruik van kunstmatige intelligentie (AI) om simulaties en berekeningen uit te voeren.</p>
+      <div class="fd-sections">
+        <div class="fd-sec">
+          <h4>Geen financieel advies</h4>
+          <p>De verstrekte informatie is uitsluitend bedoeld voor indicatieve doeleinden. De uitkomsten van de berekeningen zijn geen aanbod, financieel advies of juridisch bindend document. De complexe aard van hypotheekwetgeving en fiscale regels betekent dat elke situatie uniek is.</p>
+        </div>
+        <div class="fd-sec">
+          <h4>Fouten en aansprakelijkheid</h4>
+          <p>Omdat de berekeningen door AI worden gegenereerd, kunnen wij de foutloosheid, volledigheid of actualiteit van de resultaten niet garanderen. Familiehypotheekmanager.nl aanvaardt geen enkele aansprakelijkheid voor directe of indirecte schade die ontstaat door het gebruik van de website of de daarop gepresenteerde berekeningen.</p>
+        </div>
+        <div class="fd-sec" style="grid-column:1/-1">
+          <h4>Raadpleeg een deskundige</h4>
+          <p>Wij adviseren gebruikers nadrukkelijk om de uitkomsten van de AI-berekeningen altijd te laten verifiëren door een erkend financieel adviseur, fiscalist of notaris voordat er beslissingen worden genomen met financiële gevolgen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Familiehypotheekmanager.nl · Alle rechten voorbehouden</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familielening — Kosten voor de Uitlener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="assets/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy:#003057; --navy-l:#004a85;
+  --amber:#E5A138; --amber-l:#f4bb62; --amber-p:#fef6e7;
+  --g50:#f8f9fa; --g100:#f0f2f5; --g200:#e2e6ea; --g400:#8a9ab0; --g600:#4a5568;
+  --green:#1a7f5a; --green-l:#e6f6f0;
+  --red:#c53030; --red-l:#fff0f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#eef1f5;color:var(--navy);min-height:100vh}
+
+.hdr{background:var(--navy);padding:20px 36px;display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--amber)}
+.hdr-icon{width:42px;height:42px;background:var(--amber);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hdr h1{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff}
+.hdr p{font-size:12px;color:var(--amber-l);margin-top:2px;font-weight:300}
+.hdr-actions{margin-left:auto;flex-shrink:0}
+.btn-print{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-print:hover{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.main{max-width:1020px;margin:0 auto;padding:26px 20px 60px}
+
+.card{background:#fff;border-radius:16px;border:1px solid var(--g200);overflow:hidden;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,48,87,.06)}
+.card-hdr{padding:15px 22px;display:flex;align-items:center;gap:12px}
+.card-hdr.loan  {background:linear-gradient(135deg,#b47a1e,#E5A138)}
+.card-hdr.box3  {background:linear-gradient(135deg,#312e81,#4338ca)}
+.card-hdr.lender{background:linear-gradient(135deg,#003057,#004a85)}
+.card-hdr.gift  {background:linear-gradient(135deg,#1a7f5a,#27a97a)}
+.card-hdr.result{background:linear-gradient(135deg,#1e2d40,#2c3e50)}
+.card-hdr.chart {background:linear-gradient(135deg,#1a3a5c,#2a5f8f)}
+.card-hdr.year  {background:linear-gradient(135deg,#2d1b4e,#4c1d95)}
+.card-hdr h2{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:#fff}
+.badge{margin-left:auto;font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.65);background:rgba(255,255,255,.13);padding:3px 9px;border-radius:20px;white-space:nowrap}
+.card-body{padding:22px}
+
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;align-items:start}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:start}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:720px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+.field{display:grid;grid-template-rows:22px 40px 18px;gap:4px}
+.field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--g600);white-space:nowrap;overflow:hidden}
+.field input{height:40px;padding:0 12px;border:1.5px solid var(--g200);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--navy);background:var(--g50);outline:none;width:100%;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--amber);background:#fff;box-shadow:0 0 0 3px rgba(229,161,56,.12)}
+.field input[readonly]{background:var(--g100);color:var(--g600);cursor:not-allowed;font-weight:600}
+.hint{font-size:11px;color:var(--g400);line-height:18px;align-self:center}
+
+.toggle{display:flex;border:1.5px solid var(--g200);border-radius:8px;overflow:hidden;background:var(--g50);height:40px}
+.toggle button{flex:1;padding:0 5px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;color:var(--g600);cursor:pointer;transition:all .18s;border-right:1px solid var(--g200);line-height:1.2}
+.toggle button:last-child{border-right:none}
+.toggle button.an{background:var(--navy);color:#fff;font-weight:600}
+.toggle button.af{background:var(--amber);color:var(--navy);font-weight:700}
+.toggle button.ap{background:#4338ca;color:#fff;font-weight:600}
+.toggle button.ag{background:var(--green);color:#fff;font-weight:600}
+
+.div-lbl{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--g400);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.div-lbl::before,.div-lbl::after{content:'';flex:1;height:1px;background:var(--g200)}
+
+.preset-row{display:flex;gap:6px;flex-wrap:wrap}
+.preset-btn{padding:5px 11px;border:1.5px solid var(--g200);border-radius:6px;background:var(--g50);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:var(--g600);cursor:pointer;transition:all .2s;white-space:nowrap}
+.preset-btn:hover{border-color:var(--navy);color:var(--navy);background:#e8f0fe}
+.preset-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ── EDITABLE PRESETS ── */
+.preset-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:720px){.preset-tiles{grid-template-columns:1fr 1fr}}
+.preset-tile{border:1.5px solid var(--g200);border-radius:10px;padding:11px 13px;background:var(--g50);cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:7px}
+.preset-tile:hover{border-color:var(--navy-l);background:#f0f4ff}
+.preset-tile.active{border-color:var(--navy);background:var(--navy)}
+.pt-label{font-size:11.5px;font-weight:700;color:var(--g600);display:flex;align-items:center;gap:5px;transition:color .2s}
+.preset-tile.active .pt-label{color:#fff}
+.pt-input-wrap{display:flex;align-items:center;gap:4px}
+.pt-input{width:52px;height:28px;padding:0 6px;border:1.5px solid var(--g200);border-radius:6px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;color:var(--navy);background:#fff;outline:none;text-align:right;transition:border-color .2s}
+.pt-input:focus{border-color:var(--amber);box-shadow:0 0 0 2px rgba(229,161,56,.15)}
+.preset-tile.active .pt-input{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff}
+.preset-tile.active .pt-input::placeholder{color:rgba(255,255,255,.5)}
+.pt-pct{font-size:12px;font-weight:700;color:var(--g400);transition:color .2s}
+.preset-tile.active .pt-pct{color:rgba(255,255,255,.6)}
+
+/* ── BOX 3 STEPS ── */
+.box3-panel{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1.5px solid #c4b5fd;border-radius:12px;padding:16px 18px;margin-top:18px}
+.box3-panel .bp-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#4338ca;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.box3-step{display:flex;align-items:flex-start;gap:11px;margin-bottom:9px}
+.box3-step:last-child{margin-bottom:0}
+.bs-num{width:22px;height:22px;border-radius:50%;background:#4338ca;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.bs-body{flex:1;font-size:13px;line-height:1.6;color:var(--g600)}
+.bs-body strong{color:var(--navy)}
+.bs-val{display:inline-block;background:#fff;border:1px solid #c4b5fd;border-radius:5px;padding:1px 8px;font-weight:700;color:#4338ca;font-variant-numeric:tabular-nums;font-size:12px}
+
+/* ── STATUS ── */
+.status-block{border-radius:12px;padding:16px 20px;margin-bottom:18px;display:flex;align-items:flex-start;gap:16px}
+.status-block.positive{background:var(--green-l);border:1.5px solid #a7f3d0}
+.status-block.negative{background:var(--red-l);border:1.5px solid #fecaca}
+.status-block.neutral {background:var(--amber-p);border:1.5px solid #fcd34d}
+.s-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;margin-bottom:4px}
+.status-block.positive .s-title{color:var(--green)}
+.status-block.negative .s-title{color:var(--red)}
+.status-block.neutral  .s-title{color:#92400e}
+.s-sub{font-size:12.5px;color:var(--g600);line-height:1.6}
+.s-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.s-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.s-tag.green {background:#d1fae5;color:#065f46}
+.s-tag.red   {background:#fee2e2;color:#991b1b}
+.s-tag.blue  {background:#dbeafe;color:#1e40af}
+.s-tag.amber {background:var(--amber-p);color:#92400e}
+.s-tag.purple{background:#ede9fe;color:#4338ca}
+
+/* ── RESULT PANELS ── */
+.result-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:640px){.result-panels{grid-template-columns:1fr}}
+.result-panel{background:var(--g50);border-radius:12px;padding:16px 18px;border:1px solid var(--g200)}
+.panel-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--g400);margin-bottom:12px}
+.rrow{display:flex;justify-content:space-between;align-items:center;min-height:28px;font-size:13px;border-bottom:1px solid var(--g100);padding:4px 0}
+.rrow:last-child{border-bottom:none}
+.rrow.sub .rl{padding-left:14px;color:var(--g400);font-size:11.5px}
+.rrow.sub .rv{color:var(--g400);font-size:11.5px}
+.rrow.sep{min-height:6px;border:none;padding:0}
+.rrow.net{border-top:2px solid var(--navy);border-bottom:none;padding-top:8px;margin-top:4px}
+.rrow.net .rl{font-weight:700}
+.rrow.net .rv{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.rl{color:var(--g600)}
+.rv{font-weight:600;font-variant-numeric:tabular-nums}
+.rv.green{color:var(--green)} .rv.red{color:var(--red)} .rv.purple{color:#4338ca}
+
+/* ── SUM BAR ── */
+.sum-bar{background:var(--navy);border-radius:12px;padding:18px 22px;display:flex;gap:0;align-items:stretch;flex-wrap:wrap}
+.si{display:flex;flex-direction:column;gap:4px;padding:0 16px;flex:1;min-width:80px}
+.si:first-child{padding-left:0}
+.si:last-child{padding-right:0}
+.si .sl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.38);white-space:nowrap}
+.si .sv{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.si .sv.acc{color:var(--amber-l);font-size:24px}
+.si .sv.pos{color:#6ee7b7}
+.si .sv.neg{color:#fca5a5}
+.sdv{width:1px;background:rgba(255,255,255,.1);align-self:stretch;flex-shrink:0}
+
+.insight-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.insight{flex:1;min-width:175px;background:var(--g50);border:1.5px solid var(--g200);border-radius:10px;padding:12px 14px}
+.insight .it{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--g400);margin-bottom:4px}
+.insight .iv{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;line-height:1.1}
+.insight .is{font-size:11.5px;color:var(--g600);margin-top:3px;line-height:1.5}
+
+.year-scroll{overflow-x:auto}
+.year-table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+.year-table th{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--g400);padding:8px 10px;background:var(--g50);border-bottom:1.5px solid var(--g200);text-align:right;white-space:nowrap}
+.year-table th:first-child{text-align:left}
+.year-table td{padding:7px 10px;border-bottom:1px solid var(--g100);text-align:right;font-variant-numeric:tabular-nums}
+.year-table td:first-child{text-align:left;font-weight:700;color:var(--navy)}
+.year-table tr:nth-child(even) td{background:#fafbfc}
+.year-table td.pos{color:var(--green);font-weight:700}
+.year-table td.neg{color:var(--red);font-weight:700}
+.year-table td.muted{color:var(--g400)}
+.year-table td.pur{color:#4338ca}
+.year-table tfoot td{font-weight:700;border-top:2px solid var(--navy);background:var(--navy);color:#fff;padding:9px 10px}
+.year-table tfoot td.pos{color:#6ee7b7}
+.year-table tfoot td.neg{color:#fca5a5}
+.year-table tfoot td:first-child{border-radius:0 0 0 8px}
+.year-table tfoot td:last-child{border-radius:0 0 8px 0}
+
+.chart-wrap{position:relative;height:300px}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--g600)}
+.leg-dot{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+
+.note{background:var(--amber-p);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12px;color:var(--navy);margin-top:16px;line-height:1.65}
+.info-callout{border-radius:10px;padding:13px 15px;margin-bottom:14px;font-size:13px;line-height:1.65}
+.info-callout.purple{background:#f5f3ff;border:1.5px solid #c4b5fd;color:#3730a3}
+.info-callout.blue  {background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e3a8a}
+.ic-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.info-callout.purple .ic-title{color:#4338ca}
+.info-callout.blue   .ic-title{color:#1e40af}
+
+.footer{font-size:11.5px;color:var(--g400)}
+.footer-top{text-align:center;padding:14px 20px;background:var(--g50);border-top:1px solid var(--g200)}
+.footer-disclaimer{background:var(--navy);color:rgba(255,255,255,0.75);padding:32px 40px}
+.fd-site{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--amber-l);margin-bottom:14px}
+.fd-alert{background:rgba(229,161,56,0.15);border:1.5px solid rgba(229,161,56,0.35);border-radius:10px;padding:14px 18px;margin-bottom:22px;font-size:13px;line-height:1.65;color:rgba(255,255,255,0.9)}
+.fd-alert strong{color:var(--amber-l)}
+.fd-alert ul{margin:8px 0 0 18px}
+.fd-alert li{margin-bottom:5px}
+.fd-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--amber);margin-bottom:16px}
+.fd-sections{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:680px){.fd-sections{grid-template-columns:1fr}}
+.fd-sec{background:rgba(255,255,255,0.05);border-radius:8px;padding:14px 16px;border:1px solid rgba(255,255,255,0.08)}
+.fd-sec h4{font-size:12px;font-weight:700;color:#fff;margin-bottom:7px}
+.fd-sec p{font-size:11.5px;line-height:1.65;color:rgba(255,255,255,0.65)}
+.footer-copy{text-align:center;padding:14px;background:#001d38;font-size:11px;color:rgba(255,255,255,.3)}
+
+@media print{body{background:#fff}.hdr-actions{display:none!important}.card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}.main{padding:8px}}
+</style>
+<style>
+.fhm-nav{background:#001d38;display:flex;align-items:center;gap:6px;padding:0 24px;height:52px;font-family:'DM Sans','Segoe UI',Arial,sans-serif;position:sticky;top:0;z-index:900;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.fhm-nav .fhm-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700;color:#f4bb62;text-decoration:none;margin-right:auto;white-space:nowrap}
+.fhm-nav a.fhm-link{color:rgba(255,255,255,.75);text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:8px 12px;border-radius:7px;white-space:nowrap;transition:background .2s,color .2s}
+.fhm-nav a.fhm-link:hover{background:rgba(255,255,255,.1);color:#fff}
+.fhm-nav a.fhm-link.fhm-active{background:#E5A138;color:#003057}
+@media(max-width:760px){.fhm-nav{height:auto;flex-wrap:wrap;padding:8px 12px}.fhm-nav .fhm-brand{width:100%;margin-bottom:4px}.fhm-nav a.fhm-link{font-size:11px;padding:6px 8px}}
+@media print{.fhm-nav{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="fhm-nav no-print"><a class="fhm-brand" href="index.html">Familiehypotheekmanager.nl</a><a class="fhm-link" href="index.html">Home</a><a class="fhm-link" href="berekenen.html">Berekenen</a><a class="fhm-link" href="overeenkomsten.html">Overeenkomsten maken</a><a class="fhm-link fhm-active" href="kosten-uitlener.html">Kosten uitlener</a></nav>
+
+<div class="hdr">
+  <div class="hdr-icon">💰</div>
+  <div>
+    <h1>Familielening — Kosten voor de Uitlener</h1>
+    <p>Renteopbrengsten · Box 3 (heffingsvrij vermogen + fictief rendement 2026) · Alternatief · Terugschenking</p>
+  </div>
+  <div class="hdr-actions">
+    <button class="btn-print" onclick="printReport()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Afdrukken
+    </button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- LENING -->
+<div class="card">
+  <div class="card-hdr loan">
+    <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    <h2>Lening aan de lener</h2>
+    <span class="badge">Leningparameters</span>
+  </div>
+  <div class="card-body">
+    <div class="g4">
+      <div class="field">
+        <label>Leningbedrag (€)</label>
+        <input type="number" id="l-amount" value="50000" step="1000" min="0" oninput="calc()">
+        <span class="hint">Uitgeleend bedrag</span>
+      </div>
+      <div class="field">
+        <label>Rente (% p.j.)</label>
+        <input type="number" id="l-rate" value="3.50" step="0.01" min="0" max="20" oninput="calc()">
+        <span class="hint">Gevraagde rente</span>
+      </div>
+      <div class="field">
+        <label>Looptijd (jaren)</label>
+        <input type="number" id="l-term" value="20" step="1" min="1" max="40" oninput="calc()">
+        <span class="hint">Terugbetalingsperiode</span>
+      </div>
+      <div class="field">
+        <label>Extra aflossing /mnd</label>
+        <input type="number" id="l-extra" value="0" step="50" min="0" oninput="calc()">
+        <span class="hint">Boetevrij extra aflossen</span>
+      </div>
+    </div>
+    <div class="div-lbl">Aflossingstype</div>
+    <div class="toggle" style="max-width:340px">
+      <button id="type-annuity"  class="af" onclick="setType('annuity')">Annuïtair</button>
+      <button id="type-linear"           onclick="setType('linear')">Lineair</button>
+      <button id="type-interest"         onclick="setType('interest')">Aflossvrij</button>
+    </div>
+    <p class="hint" style="margin-top:6px">Gebruik hetzelfde type als in de leningsovereenkomst</p>
+  </div>
+</div>
+
+<!-- BOX 3 -->
+<div class="card">
+  <div class="card-hdr box3">
+    <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    <h2>Box 3 — Belasting voor de Uitlener</h2>
+    <span class="badge">2026 · fictief rendement 6,04%</span>
+  </div>
+  <div class="card-body">
+    <div class="info-callout purple">
+      <div class="ic-title">🏛️ Hoe werkt Box 3 voor een familielening (2026)?</div>
+      De uitstaande lening is voor de uitlener een <strong>vordering</strong> — een Box 3-bezitting.
+      Belasting wordt berekend over het <em>fictieve rendement van 6,04%</em> op het gedeelte van het totale vermogen
+      dat <em>boven</em> het heffingsvrij vermogen uitkomt. Via de <strong>tegenbewijsregeling</strong> mag u
+      het lagere <em>werkelijke</em> rendement (= ontvangen rente) gebruiken als dat voordeliger is.
+    </div>
+    <div class="g3">
+      <div class="field">
+        <label>Totaal Box 3-vermogen (€)</label>
+        <input type="number" id="b3-wealth" value="80000" step="1000" min="0" oninput="calc()">
+        <span class="hint">Incl. de lening · al uw spaargeld, beleggingen &amp; vorderingen</span>
+      </div>
+      <div class="field">
+        <label>Fiscaal partner</label>
+        <div class="toggle">
+          <button id="partner-no"  class="ap" onclick="setPartner(false)">Nee (€ 59.357)</button>
+          <button id="partner-yes"             onclick="setPartner(true)">Ja (€ 118.714)</button>
+        </div>
+        <span class="hint" id="partner-hint">Heffingsvrijstelling 2026: € 59.357</span>
+      </div>
+      <div class="field">
+        <label>Rendementsmethode</label>
+        <div class="toggle">
+          <button id="meth-actual"  class="ap" onclick="setMethod('actual')">Werkelijk (tegenbewijs)</button>
+          <button id="meth-fictive"             onclick="setMethod('fictive')">Fictief (6,04%)</button>
+        </div>
+        <span class="hint" id="meth-hint">Werkelijk = lagere belasting als rente &lt; 6,04%</span>
+      </div>
+    </div>
+    <div class="box3-panel">
+      <div class="bp-title">
+        <svg width="13" height="13" fill="#4338ca" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+        Live Box 3 berekening — jaar 1 (beginstand)
+      </div>
+      <div id="box3-steps"><!-- rendered by JS --></div>
+    </div>
+  </div>
+</div>
+
+<!-- ALTERNATIEF -->
+<div class="card">
+  <div class="card-hdr lender">
+    <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+    <h2>Alternatief Rendement</h2>
+    <span class="badge">Wat mis je door uit te lenen?</span>
+  </div>
+  <div class="card-body">
+    <div class="info-callout blue">
+      <div class="ic-title">💡 Gemist rendement</div>
+      Door het geld uit te lenen in plaats van te beleggen of te sparen, mis je een alternatief rendement.
+      Dit alternatief is ook belastbaar in Box 3 — het netto voordeel of nadeel van de familielening ten opzichte
+      van het alternatief wordt berekend na dezelfde Box 3-belasting op beide opties.
+    </div>
+    <div class="g2">
+      <div class="field">
+        <label>Alternatief rendement (% p.j., bruto)</label>
+        <input type="number" id="alt-rate" value="4.0" step="0.1" min="0" max="15" oninput="calc()">
+        <span class="hint" id="alt-hint">Wat zou je anders verdienen?</span>
+      </div>
+      <div class="field">
+        <label>Netto alternatief rendement (na Box 3)</label>
+        <input type="text" id="net-alt-show" readonly>
+        <span class="hint">Effectief rendement alternatief na Box 3</span>
+      </div>
+    </div>
+    <div class="div-lbl">Snelkeuze — klik om te selecteren, pas % aan naar wens</div>
+    <div class="preset-tiles">
+      <div class="preset-tile" id="pre-sav" onclick="selectPreset('sav')">
+        <div class="pt-label">🏦 Spaarrekening</div>
+        <div class="pt-input-wrap">
+          <input class="pt-input" id="rate-sav" type="number" value="1.5" step="0.1" min="0" max="20"
+            onclick="event.stopPropagation()"
+            oninput="onPresetRateInput('sav',this.value)">
+          <span class="pt-pct">%</span>
+        </div>
+      </div>
+      <div class="preset-tile" id="pre-obl" onclick="selectPreset('obl')">
+        <div class="pt-label">📋 Obligaties</div>
+        <div class="pt-input-wrap">
+          <input class="pt-input" id="rate-obl" type="number" value="2.5" step="0.1" min="0" max="20"
+            onclick="event.stopPropagation()"
+            oninput="onPresetRateInput('obl',this.value)">
+          <span class="pt-pct">%</span>
+        </div>
+      </div>
+      <div class="preset-tile active" id="pre-hip" onclick="selectPreset('hip')">
+        <div class="pt-label">🏠 Gem. bankhyp.</div>
+        <div class="pt-input-wrap">
+          <input class="pt-input" id="rate-hip" type="number" value="4.0" step="0.1" min="0" max="20"
+            onclick="event.stopPropagation()"
+            oninput="onPresetRateInput('hip',this.value)">
+          <span class="pt-pct">%</span>
+        </div>
+      </div>
+      <div class="preset-tile" id="pre-inv" onclick="selectPreset('inv')">
+        <div class="pt-label">📈 Aandelen / ETF</div>
+        <div class="pt-input-wrap">
+          <input class="pt-input" id="rate-inv" type="number" value="6.0" step="0.1" min="0" max="20"
+            onclick="event.stopPropagation()"
+            oninput="onPresetRateInput('inv',this.value)">
+          <span class="pt-pct">%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TERUGSCHENKING -->
+<div class="card">
+  <div class="card-hdr gift">
+    <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+    <h2>Terugschenking</h2>
+    <span class="badge">Optioneel · vrijstelling 2026: € 6.908/jr</span>
+  </div>
+  <div class="card-body">
+    <p style="font-size:13px;color:var(--g600);line-height:1.65;margin-bottom:16px">
+      Schenkt u een deel van de ontvangen rente terug? Dit vergroot de netto kosten voor de uitlener,
+      maar verlaagt de woonlast voor de lener. De jaarlijkse vrijstelling voor schenking aan een kind
+      bedraagt <strong>€ 6.908</strong> (2026). Daarboven geldt schenkbelasting.
+    </p>
+    <div class="g3">
+      <div class="field">
+        <label>Schenking per maand (€)</label>
+        <input type="number" id="gift-amount" value="0" step="50" min="0" oninput="calc()">
+        <span class="hint" id="gift-hint">0 = geen terugschenking</span>
+      </div>
+      <div class="field">
+        <label>Per jaar (indicatief)</label>
+        <input type="text" id="gift-annual" readonly>
+        <span class="hint" id="gift-annual-hint">Vrijstelling 2026: max. € 6.908/jr</span>
+      </div>
+      <div class="field">
+        <label>Snel instellen</label>
+        <div class="preset-row" style="padding-top:4px">
+          <button class="preset-btn" onclick="setGift(0)">Geen</button>
+          <button class="preset-btn" onclick="setGiftPct(0.30)">30% v. rente</button>
+          <button class="preset-btn" onclick="setGift(575)">€ 575/mnd</button>
+        </div>
+        <span class="hint">€ 575/mnd = max. belastingvrij (kind)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTATEN -->
+<div class="card">
+  <div class="card-hdr result">
+    <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <h2>Resultaat voor de Uitlener</h2>
+    <span class="badge">Maand 1 &amp; volledige looptijd</span>
+  </div>
+  <div class="card-body">
+    <div id="status-block"></div>
+    <div class="result-panels" id="result-panels"></div>
+    <div class="sum-bar" id="sum-bar"></div>
+    <div class="insight-row" id="insight-row"></div>
+  </div>
+</div>
+
+<!-- JAARTABEL -->
+<div class="card">
+  <div class="card-hdr year">
+    <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <h2>Jaar-voor-jaar Overzicht</h2>
+    <span class="badge">Volledige looptijd</span>
+  </div>
+  <div class="card-body">
+    <div class="year-scroll"><table class="year-table" id="year-table"></table></div>
+    <p style="font-size:11.5px;color:var(--g400);margin-top:10px;text-align:center">
+      Box 3 belasting daalt elk jaar mee met de aflopende schuld.
+      Cumulatief = opgeteld netto voordeel / nadeel t.o.v. het alternatief.
+    </p>
+  </div>
+</div>
+
+<!-- GRAFIEK -->
+<div class="card">
+  <div class="card-hdr chart">
+    <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <h2>Cumulatief Resultaat over de Looptijd</h2>
+    <span class="badge">Vs. alternatief · na Box 3 &amp; schenking</span>
+  </div>
+  <div class="card-body">
+    <div class="chart-legend" id="chart-legend"></div>
+    <div class="chart-wrap"><canvas id="the-chart"></canvas></div>
+    <p style="font-size:11.5px;color:var(--g400);margin-top:8px;text-align:center">
+      Groen boven nul = uitlener verdient meer dan het alternatief · Rood onder nul = kosten t.o.v. alternatief
+    </p>
+  </div>
+</div>
+
+<div class="note">
+  <strong>Disclaimer:</strong> Alle berekeningen zijn uitsluitend indicatief. Box 3-wetgeving 2026 is gebaseerd op overbruggingswetgeving;
+  werkelijke tarieven en categorisering kunnen afwijken. De tegenbewijsregeling vereist opgave van het werkelijke rendement in de aangifte.
+  Schenkingen boven €6.908/jaar (kind, 2026) zijn belast met schenkbelasting.
+  Een familielening vereist een schriftelijk contract en jaarlijkse opgave bij de Belastingdienst.
+  Raadpleeg altijd een erkend belasting- of hypotheekadviseur.
+</div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-top">© 2026 · Familielening Calculator — Kosten voor de Uitlener · Indicatieve berekeningen — geen financieel advies</div>
+  <div class="footer-disclaimer">
+    <div style="max-width:1000px;margin:0 auto">
+      <div class="fd-site">Familiehypotheekmanager.nl</div>
+
+      <div class="fd-alert">
+        <strong>⚠ Belangrijke mededeling over onze AI-tools</strong><br>
+        Je maakt gebruik van een experimentele AI-tool voor het berekenen van familiehypotheken. AI kan patronen herkennen, maar begrijpt de specifieke Nederlandse wetgeving niet altijd foutloos.
+        <ul>
+          <li><strong>Let op:</strong> De berekening kan onjuistheden bevatten.</li>
+          <li><strong>Controle:</strong> Gebruik deze tool alleen om een eerste indruk te krijgen.</li>
+          <li><strong>Advies:</strong> Een familiehypotheek heeft grote fiscale gevolgen. Neem nooit een besluit zonder overleg met een professioneel adviseur.</li>
+        </ul>
+      </div>
+
+      <div class="fd-title">Disclaimer — Familiehypotheekmanager.nl</div>
+      <p style="font-size:12px;line-height:1.7;color:rgba(255,255,255,0.65);margin-bottom:16px">De informatie en berekeningen op deze website zijn met de grootst mogelijke zorgvuldigheid samengesteld. Wij maken hierbij gebruik van kunstmatige intelligentie (AI) om simulaties en berekeningen uit te voeren.</p>
+
+      <div class="fd-sections">
+        <div class="fd-sec">
+          <h4>Geen financieel advies</h4>
+          <p>De verstrekte informatie is uitsluitend bedoeld voor indicatieve doeleinden. De uitkomsten van de berekeningen zijn geen aanbod, financieel advies of juridisch bindend document. De complexe aard van hypotheekwetgeving en fiscale regels betekent dat elke situatie uniek is.</p>
+        </div>
+        <div class="fd-sec">
+          <h4>Fouten en aansprakelijkheid</h4>
+          <p>Omdat de berekeningen door AI worden gegenereerd, kunnen wij de foutloosheid, volledigheid of actualiteit van de resultaten niet garanderen. Familiehypotheekmanager.nl aanvaardt geen enkele aansprakelijkheid voor directe of indirecte schade die ontstaat door het gebruik van de website of de daarop gepresenteerde berekeningen.</p>
+        </div>
+        <div class="fd-sec" style="grid-column:1/-1">
+          <h4>Raadpleeg een deskundige</h4>
+          <p>Wij adviseren gebruikers nadrukkelijk om de uitkomsten van de AI-berekeningen altijd te laten verifiëren door een erkend financieel adviseur, fiscalist of notaris voordat er beslissingen worden genomen met financiële gevolgen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Familiehypotheekmanager.nl · Alle rechten voorbehouden</div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   CONSTANTEN 2026
+════════════════════════════════════════ */
+const EX_SINGLE  = 59357;    // heffingsvrij vermogen alleenstaand
+const EX_PARTNER = 118714;   // met fiscaal partner
+const FICT_RATE  = 0.0604;   // fictief rendement vorderingen/beleggingen 2026
+const BOX3_TAX   = 0.36;     // 36% belasting over fictief rendement
+const GIFT_LIM   = 6908;     // jaarlijkse vrijstelling schenking kind 2026
+
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+const S = {
+  loan:   { amount:50000, rate:3.50, term:20, type:'annuity', extra:0 },
+  box3:   { wealth:80000, partner:false, method:'actual' },
+  lender: { altRate:3.50 },
+  gift:   { amount:0 }
+};
+
+/* ════════════════════════════════════════
+   FORMATTERS
+════════════════════════════════════════ */
+const fmt  = n => new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const fmtK = n => new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const fmtN = (n,d=2) => new Intl.NumberFormat('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+
+/* ════════════════════════════════════════
+   BOX 3 ENGINE (correct 2026)
+
+  De lening (vordering) = Box 3 bezit van de uitlener.
+
+  Stap 1: Bereken heffingsvrij vermogen (vrijstelling).
+  Stap 2: Belastbaar vermogen = totaalvermogen − vrijstelling (min 0).
+  Stap 3: Proportioneel aandeel van de lening dat belastbaar is:
+          taxFrac = belastbaarVermogen / totaalVermogen   (max 1)
+          → Als 50% van je totale vermogen boven de drempel uitkomt,
+            is ook 50% van de lening (vordering) belastbaar.
+  Stap 4a FICTIEF:   grondslag = taxableLoan × 6,04%
+  Stap 4b WERKELIJK: grondslag = ontvangen rente × taxFrac
+          (tegenbewijsregeling: mag als werkelijk < fictief)
+  Stap 5: Belasting = grondslag × 36%
+
+  Het alternatief (spaargeld/belegging) zou bij de lener dezelfde
+  vrijstelling benutten → netto rendement alternatief is ook na
+  Box 3 belasting berekend op dezelfde proportionele wijze.
+════════════════════════════════════════ */
+function calcBox3(loanBalance, annualLoanInterest, totalWealth) {
+  const ex = S.box3.partner ? EX_PARTNER : EX_SINGLE;
+  const taxableWealth = Math.max(0, totalWealth - ex);
+  if (taxableWealth <= 0 || totalWealth <= 0) return { tax:0, taxFrac:0, taxableWealth:0, taxableLoan:0, grondslag:0 };
+
+  const taxFrac    = Math.min(1, taxableWealth / totalWealth);
+  const taxableLoan = loanBalance * taxFrac;
+
+  let grondslag;
+  if (S.box3.method === 'actual') {
+    // Tegenbewijsregeling: gebruik werkelijk rendement (ontvangen rente op belastbaar deel)
+    grondslag = annualLoanInterest * taxFrac;
+  } else {
+    // Fictief: 6,04% over het belastbare deel van de lening
+    grondslag = taxableLoan * FICT_RATE;
+  }
+
+  return { tax: grondslag * BOX3_TAX, taxFrac, taxableWealth, taxableLoan, grondslag };
+}
+
+/* ════════════════════════════════════════
+   LOAN ENGINE
+════════════════════════════════════════ */
+function loanMonth(m) {
+  const {amount, rate, term, type, extra} = S.loan;
+  if (amount <= 0) return {interest:0, principal:0, total:0, balance:0};
+  const r = rate/100/12, n = term*12;
+  let bal = amount;
+  for (let i = 1; i < m; i++) {
+    if (bal <= 0) break;
+    const int = bal*r;
+    let pri = type==='annuity' ? (r===0 ? amount/n : amount*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)-int)
+            : type==='linear' ? amount/n : 0;
+    pri = Math.max(0, pri);
+    bal = Math.max(0, bal - Math.min(pri + Math.min(extra, Math.max(0,bal-pri)), bal));
+  }
+  if (bal <= 0) return {interest:0, principal:0, total:0, balance:0};
+  const int = bal*r;
+  let pri = type==='annuity' ? (r===0 ? amount/n : amount*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)-int)
+          : type==='linear' ? amount/n : 0;
+  pri = Math.max(0, pri);
+  const ea = Math.min(extra, Math.max(0, bal-pri));
+  return {interest:int, principal:Math.min(pri+ea,bal), total:int+Math.min(pri+ea,bal), balance:bal};
+}
+
+/* ════════════════════════════════════════
+   UI SETTERS
+════════════════════════════════════════ */
+function setType(t) {
+  S.loan.type = t;
+  ['annuity','linear','interest'].forEach(x =>
+    document.getElementById('type-'+x).className = x===t ? 'af' : ''
+  );
+  calc();
+}
+
+function setPartner(yes) {
+  S.box3.partner = yes;
+  document.getElementById('partner-no').className  = !yes ? 'ap' : '';
+  document.getElementById('partner-yes').className =  yes ? 'ap' : '';
+  document.getElementById('partner-hint').textContent =
+    `Heffingsvrijstelling 2026: € ${(yes ? EX_PARTNER : EX_SINGLE).toLocaleString('nl-NL')}`;
+  calc();
+}
+
+function setMethod(m) {
+  S.box3.method = m;
+  document.getElementById('meth-actual').className  = m==='actual'  ? 'ap' : '';
+  document.getElementById('meth-fictive').className = m==='fictive' ? 'ap' : '';
+  document.getElementById('meth-hint').textContent  =
+    m==='actual' ? 'Werkelijk = lagere belasting als rente < 6,04%'
+                 : 'Fictief = 6,04% over belastbaar deel lening';
+  calc();
+}
+
+function selectPreset(key) {
+  const rate = parseFloat(document.getElementById('rate-'+key).value) || 0;
+  S.lender.altRate = rate;
+  document.getElementById('alt-rate').value = rate;
+  ['sav','obl','hip','inv'].forEach(k =>
+    document.getElementById('pre-'+k).classList.toggle('active', k===key)
+  );
+  calc();
+}
+
+function onPresetRateInput(key, val) {
+  // Check if this preset is currently active; if so, update alt-rate live
+  if (document.getElementById('pre-'+key).classList.contains('active')) {
+    S.lender.altRate = parseFloat(val) || 0;
+    document.getElementById('alt-rate').value = S.lender.altRate;
+    calc();
+  }
+}
+
+function setPreset(rate, key) { selectPreset(key); }
+
+function setGift(v) {
+  S.gift.amount = v;
+  document.getElementById('gift-amount').value = v;
+  calc();
+}
+function setGiftPct(pct) {
+  setGift(Math.round(loanMonth(1).interest * pct / 10) * 10);
+}
+
+/* ════════════════════════════════════════
+   BOX3 STEPS PANEL
+════════════════════════════════════════ */
+function renderBox3Steps(b3) {
+  const ex   = S.box3.partner ? EX_PARTNER : EX_SINGLE;
+  const m1   = loanMonth(1);
+  const val  = v => `<span class="bs-val">${v}</span>`;
+
+  if (b3.taxFrac === 0) {
+    document.getElementById('box3-steps').innerHTML = `
+      <div class="box3-step">
+        <div class="bs-num">1</div>
+        <div class="bs-body">Totaalvermogen ${val(fmtK(S.box3.wealth))} − vrijstelling ${val(fmtK(ex))} = ${val('€ 0 belastbaar')}</div>
+      </div>
+      <div class="box3-step">
+        <div class="bs-num" style="background:#1a7f5a">✓</div>
+        <div class="bs-body"><strong style="color:var(--green)">Volledig binnen heffingsvrijstelling — geen Box 3 belasting.</strong>
+          Vergroot het totale vermogen om te zien wanneer belasting van toepassing wordt.</div>
+      </div>`;
+    return;
+  }
+
+  const fictBox3 = m1.balance * b3.taxFrac * FICT_RATE * BOX3_TAX;
+  const saving   = fictBox3 - b3.tax;
+
+  document.getElementById('box3-steps').innerHTML = `
+    <div class="box3-step">
+      <div class="bs-num">1</div>
+      <div class="bs-body">Belastbaar vermogen: ${val(fmtK(S.box3.wealth))} − ${val(fmtK(ex))} (vrijstelling) = ${val(fmtK(b3.taxableWealth))}</div>
+    </div>
+    <div class="box3-step">
+      <div class="bs-num">2</div>
+      <div class="bs-body">Belastbaar aandeel lening: ${val(fmtK(b3.taxableWealth))} ÷ ${val(fmtK(S.box3.wealth))} = ${val(Math.round(b3.taxFrac*100)+'%')}
+        → belastbaar deel lening ${val(fmtK(b3.taxableLoan))}</div>
+    </div>
+    <div class="box3-step">
+      <div class="bs-num">3</div>
+      <div class="bs-body">
+        ${S.box3.method === 'actual'
+          ? `Grondslag <strong>(werkelijk rendement)</strong>: ontvangen rente ${val(fmt(m1.interest))} × ${val(Math.round(b3.taxFrac*100)+'% belastbaar')} = ${val(fmtK(b3.grondslag))}`
+          : `Grondslag <strong>(fictief 6,04%)</strong>: belastbaar deel ${val(fmtK(b3.taxableLoan))} × 6,04% = ${val(fmtK(b3.grondslag))}`
+        }
+      </div>
+    </div>
+    <div class="box3-step">
+      <div class="bs-num">4</div>
+      <div class="bs-body">Box 3 belasting: ${val(fmtK(b3.grondslag))} × 36% = ${val(fmtK(b3.tax))} <strong>per jaar</strong> = ${val(fmt(b3.tax/12))} <strong>per maand</strong></div>
+    </div>
+    ${S.box3.method === 'actual' && saving > 0 ? `
+    <div class="box3-step">
+      <div class="bs-num" style="background:#1a7f5a">💡</div>
+      <div class="bs-body"><strong>Tegenbewijsvoordeel:</strong> bij fictief rendement (6,04%) zou de belasting ${val(fmtK(fictBox3))}/jaar zijn.
+        Door het werkelijke rendement te gebruiken (${fmtN(S.loan.rate)}% &lt; 6,04%) bespaart u ${val(fmtK(saving))}/jaar.</div>
+    </div>` : S.box3.method === 'fictive' && S.loan.rate < FICT_RATE*100 ? `
+    <div class="box3-step">
+      <div class="bs-num" style="background:#b45309">⚠</div>
+      <div class="bs-body"><strong>Tip:</strong> uw leenrente (${fmtN(S.loan.rate)}%) is lager dan 6,04%. Schakel over naar de <em>tegenbewijsregeling</em>
+        om ${val(fmtK(b3.tax - m1.interest * b3.taxFrac * BOX3_TAX))}/jaar belasting te besparen.</div>
+    </div>` : ''}`;
+}
+
+/* ════════════════════════════════════════
+   HOOFD BEREKENING
+════════════════════════════════════════ */
+function calc() {
+  S.loan.amount    = parseFloat(document.getElementById('l-amount').value)   || 0;
+  S.loan.rate      = parseFloat(document.getElementById('l-rate').value)     || 0;
+  S.loan.term      = parseInt  (document.getElementById('l-term').value)     || 1;
+  S.loan.extra     = parseFloat(document.getElementById('l-extra').value)    || 0;
+  S.box3.wealth    = parseFloat(document.getElementById('b3-wealth').value)  || 0;
+  S.lender.altRate = parseFloat(document.getElementById('alt-rate').value)   || 0;
+  S.gift.amount    = parseFloat(document.getElementById('gift-amount').value)|| 0;
+
+  const m1      = loanMonth(1);
+  const annInt1 = m1.interest * 12;
+
+  // Box 3 voor maand 1 (op jaarbasis gedeeld door 12 voor maandcijfer)
+  const b3_1  = calcBox3(m1.balance, annInt1, S.box3.wealth);
+  const b3m1  = b3_1.tax / 12;  // per maand
+  renderBox3Steps(b3_1);
+
+  // Net alt rate: het alternatief (spaargeld/belegging i.p.v. de lening) heeft dezelfde
+  // taxFrac van toepassing — zelfde vrijstelling, zelfde vermogenspositie.
+  // Netto alt rendement = altRate × (1 - taxFrac × 36%)  [per proportie]
+  const netAltRatePct = S.lender.altRate * (1 - b3_1.taxFrac * BOX3_TAX);
+  const netLoanRatePct= S.loan.rate * (1 - b3_1.taxFrac * BOX3_TAX);
+  document.getElementById('net-alt-show').value = fmtN(netAltRatePct) + '% netto';
+
+  const altHint = document.getElementById('alt-hint');
+  if (S.loan.rate > S.lender.altRate)
+    altHint.innerHTML = `<span style="color:var(--green);font-weight:700">↑ Hogere rente dan alternatief — voordeel uitlener</span>`;
+  else if (S.loan.rate < S.lender.altRate)
+    altHint.innerHTML = `<span style="color:var(--red);font-weight:700">↓ Lagere rente dan alternatief — nadeel uitlener</span>`;
+  else
+    altHint.textContent = 'Gelijk aan de leenrente — neutraal';
+
+  // Alt gross month 1
+  const altGrM1  = m1.balance * (S.lender.altRate / 100 / 12);
+  const altB3M1  = altGrM1 * b3_1.taxFrac * BOX3_TAX;  // Box 3 op het alternatief
+  const altNetM1 = altGrM1 - altB3M1;
+  const loanNetM1= m1.interest - b3m1;
+  const netM1    = loanNetM1 - altNetM1 - S.gift.amount;
+
+  // Gift UI
+  const gAnn = S.gift.amount * 12;
+  document.getElementById('gift-annual').value = '€ ' + fmtN(gAnn, 0);
+  const gHintEl = document.getElementById('gift-annual-hint');
+  if (gAnn > GIFT_LIM)
+    gHintEl.innerHTML = `<span style="color:var(--red);font-weight:700">⚠ ${fmtK(gAnn)} > vrijstelling ${fmtK(GIFT_LIM)} — schenkbelasting mogelijk</span>`;
+  else if (gAnn > 0)
+    gHintEl.innerHTML = `Vrijstelling 2026: ${fmtK(GIFT_LIM)}/jr · <strong style="color:var(--green)">${Math.round(gAnn/GIFT_LIM*100)}% benut</strong>`;
+  else
+    gHintEl.textContent = 'Vrijstelling 2026: max. € 6.908/jr (kind)';
+
+  const gHint2 = document.getElementById('gift-hint');
+  gHint2.textContent = S.gift.amount > 0 && m1.interest > 0
+    ? `${Math.round(S.gift.amount / m1.interest * 100)}% van de maandrente`
+    : '0 = geen terugschenking';
+
+  // ── Jaar-voor-jaar ──────────────────────────────────────
+  const yearData = [];
+  let totGross=0, totB3=0, totNetInt=0, totAltGross=0, totAltB3=0, totAltNet=0, totGifts=0, totNet=0, totPrincipal=0;
+
+  for (let yr = 1; yr <= S.loan.term; yr++) {
+    let yGross=0, yB3=0, yAltGross=0, yAltB3=0, yGift=0, yPrincipal=0;
+    const startM = (yr-1)*12 + 1;
+    const balStart = loanMonth(startM).balance;
+
+    for (let mo = startM; mo < startM+12; mo++) {
+      const lm    = loanMonth(mo);
+      if (lm.balance===0 && lm.interest===0) break;
+
+      // Huidig totaalvermogen: andere assets + huidige lening
+      const curWealth = S.box3.wealth - S.loan.amount + lm.balance;
+      const b3mo      = calcBox3(lm.balance, lm.interest*12, curWealth);
+      const b3moMo    = b3mo.tax / 12;
+
+      const altGr = lm.balance * (S.lender.altRate / 100 / 12);
+      const altB3 = altGr * b3mo.taxFrac * BOX3_TAX;
+
+      yGross    += lm.interest;
+      yB3       += b3moMo;
+      yAltGross += altGr;
+      yAltB3    += altB3;
+      yGift     += S.gift.amount;
+      yPrincipal+= lm.principal;
+    }
+
+    const yNetInt = yGross - yB3;
+    const yNetAlt = yAltGross - yAltB3;
+    const yNet    = yNetInt - yNetAlt - yGift;
+
+    totGross += yGross; totB3 += yB3; totNetInt += yNetInt;
+    totAltGross += yAltGross; totAltB3 += yAltB3; totAltNet += yNetAlt;
+    totGifts += yGift; totNet += yNet; totPrincipal += yPrincipal;
+
+    yearData.push({yr, balStart, yGross, yB3, yNetInt, yAltGross, yAltB3, yNetAlt, yGift, yNet});
+  }
+
+  // ── STATUS ─────────────────────────────────────────────
+  let cls, icon, title, sub;
+  if (totNet > 200) {
+    cls='positive'; icon='✅';
+    title=`De uitlener verdient netto ${fmtK(totNet)} aan de lening`;
+    sub=`Netto rente (na Box 3) overtreft het gemiste alternatieve rendement${totGifts>0?' en de terugschenking':''}.`;
+  } else if (totNet < -200) {
+    cls='negative'; icon='⚠️';
+    title=`De uitlener heeft netto kosten van ${fmtK(Math.abs(totNet))}`;
+    sub=`De lening kost de uitlener meer dan het alternatief. Dit is bewuste financiële steun aan de lener.`;
+  } else {
+    cls='neutral'; icon='⚖️';
+    title=`Vrijwel kostenneutraal voor de uitlener (${fmtK(totNet)})`;
+    sub=`De lening kost de uitlener nauwelijks meer of minder dan het alternatief.`;
+  }
+
+  const tags = [];
+  if (S.loan.rate > S.lender.altRate) tags.push(`<span class="s-tag green">Hogere rente dan alternatief</span>`);
+  if (S.loan.rate < S.lender.altRate) tags.push(`<span class="s-tag red">Lagere rente dan alternatief</span>`);
+  if (S.loan.rate === S.lender.altRate) tags.push(`<span class="s-tag blue">Gelijke rente</span>`);
+  if (totGifts > 0) tags.push(`<span class="s-tag amber">Totaal ${fmtK(totGifts)} geschonken</span>`);
+  if (totB3 === 0) tags.push(`<span class="s-tag green">Volledig vrijgesteld van Box 3</span>`);
+  else tags.push(`<span class="s-tag purple">Box 3 totaal: ${fmtK(totB3)}</span>`);
+
+  document.getElementById('status-block').innerHTML = `
+    <div class="status-block ${cls}">
+      <div class="s-icon">${icon}</div>
+      <div>
+        <div class="s-title">${title}</div>
+        <div class="s-sub">${sub}</div>
+        <div class="s-tags">${tags.join('')}</div>
+      </div>
+    </div>`;
+
+  // ── RESULT PANELS ─────────────────────────────────────
+  const rr = (lbl, val, cls='', vCls='') =>
+    `<div class="rrow ${cls}"><span class="rl">${lbl}</span><span class="rv ${vCls}">${val}</span></div>`;
+
+  document.getElementById('result-panels').innerHTML = `
+    <div class="result-panel">
+      <div class="panel-title">📅 Maand 1 — uitgesplitst</div>
+      ${rr('Rente ontvangen (bruto)', fmt(m1.interest), '', 'green')}
+      ${b3m1 > 0 ? rr('↳ Box 3 belasting (/mnd)', '− '+fmt(b3m1), 'sub', 'purple') : rr('↳ Box 3 belasting', 'vrijgesteld', 'sub', 'green')}
+      ${rr('Netto rente ontvangen', fmt(loanNetM1), '', 'green')}
+      <div class="rrow sep"></div>
+      ${rr(`Alternatief rendement bruto (${fmtN(S.lender.altRate)}%)`, '− '+fmt(altGrM1), '', 'red')}
+      ${altB3M1 > 0 ? rr('↳ Box 3 op alternatief (ook belast)', '+ '+fmt(altB3M1), 'sub', 'green') : ''}
+      ${rr('Netto gemist rendement', '− '+fmt(altNetM1), '', 'red')}
+      <div class="rrow sep"></div>
+      ${S.gift.amount > 0 ? rr('Terugschenking', '− '+fmt(S.gift.amount), '', 'red') : ''}
+      <div class="rrow net">
+        <span class="rl">Netto resultaat mnd 1</span>
+        <span class="rv ${netM1>=0?'green':'red'}">${netM1>=0?'+':''}${fmt(netM1)}</span>
+      </div>
+    </div>
+    <div class="result-panel">
+      <div class="panel-title">📊 Totaal over ${S.loan.term} jaar</div>
+      ${rr('Totale rente ontvangen (bruto)', fmtK(totGross), '', 'green')}
+      ${totB3 > 0 ? rr('↳ Box 3 belasting (totaal)', '− '+fmtK(totB3), 'sub', 'purple') : rr('↳ Box 3 belasting', 'volledig vrijgesteld', 'sub', 'green')}
+      ${rr('Netto rente ontvangen', fmtK(totNetInt), '', 'green')}
+      <div class="rrow sep"></div>
+      ${rr('Netto gemist rendement', '− '+fmtK(totAltNet), '', 'red')}
+      <div class="rrow sep"></div>
+      ${totGifts > 0 ? rr('Totale terugschenking', '− '+fmtK(totGifts), '', 'red') : ''}
+      <div class="rrow net">
+        <span class="rl">Netto resultaat totaal</span>
+        <span class="rv ${totNet>=0?'green':'red'}">${totNet>=0?'+':''}${fmtK(totNet)}</span>
+      </div>
+    </div>`;
+
+  // ── SUM BAR ────────────────────────────────────────────
+  document.getElementById('sum-bar').innerHTML = `
+    <div class="si"><div class="sl">Leningbedrag</div><div class="sv">${fmtK(S.loan.amount)}</div></div>
+    <div class="sdv"></div>
+    <div class="si"><div class="sl">Rente ontvangen</div><div class="sv">${fmtK(totGross)}</div></div>
+    <div class="sdv"></div>
+    <div class="si"><div class="sl">Box 3 belasting</div><div class="sv neg">−${fmtK(totB3)}</div></div>
+    <div class="sdv"></div>
+    <div class="si"><div class="sl">Gemist rend. (netto)</div><div class="sv neg">−${fmtK(totAltNet)}</div></div>
+    ${totGifts>0?`<div class="sdv"></div><div class="si"><div class="sl">Schenking totaal</div><div class="sv neg">−${fmtK(totGifts)}</div></div>`:''}
+    <div class="sdv"></div>
+    <div class="si"><div class="sl">${totNet>=0?'✓':'△'} Netto resultaat</div><div class="sv acc ${totNet>=0?'pos':'neg'}">${totNet>=0?'+':'−'}${fmtK(Math.abs(totNet))}</div></div>`;
+
+  // ── INSIGHTS ───────────────────────────────────────────
+  const beFactor = 1 - b3_1.taxFrac * BOX3_TAX;
+  const beRate   = S.lender.altRate + (S.gift.amount*12*100) / (S.loan.amount * (beFactor||1));
+
+  document.getElementById('insight-row').innerHTML = `
+    <div class="insight">
+      <div class="it">Netto leenrente (na Box 3)</div>
+      <div class="iv" style="color:var(--green)">${fmtN(netLoanRatePct)}%</div>
+      <div class="is">Effectief rendement voor de uitlener na Box 3</div>
+    </div>
+    <div class="insight">
+      <div class="it">Netto alternatief (na Box 3)</div>
+      <div class="iv" style="color:${netLoanRatePct>=netAltRatePct?'var(--green)':'var(--red)'}">${fmtN(netAltRatePct)}%</div>
+      <div class="is">Rendement alternatief na Box 3 belasting</div>
+    </div>
+    <div class="insight">
+      <div class="it">Break-even leenrente</div>
+      <div class="iv" style="color:${S.loan.rate>=beRate?'var(--green)':'var(--red)'}">
+        ${beRate<=20?fmtN(beRate)+'%':'> 20%'}
+      </div>
+      <div class="is">Rente waarbij lening kostenneutraal is voor de uitlener.
+        ${S.loan.rate>=beRate?'✅ Huidige rente erboven.':'⚠️ Huidige rente eronder.'}</div>
+    </div>
+    <div class="insight">
+      <div class="it">Gem. netto resultaat / jaar</div>
+      <div class="iv" style="color:${totNet/S.loan.term>=0?'var(--green)':'var(--red)'}">
+        ${totNet/S.loan.term>=0?'+':''}${fmtK(totNet/S.loan.term)}/jr
+      </div>
+      <div class="is">Gemiddeld netto resultaat per jaar over de looptijd</div>
+    </div>`;
+
+  // ── JAAR TABEL ─────────────────────────────────────────
+  const hasGifts = totGifts > 0;
+  let cumNet=0, tGr=0, tB3=0, tNI=0, tAN=0, tGi=0, tNt=0;
+  let th = `<thead><tr>
+    <th>Jaar</th><th>Schuld begin</th>
+    <th>Rente (bruto)</th><th>Box 3 belasting</th><th>Netto rente</th>
+    <th>Gemist (netto)</th>
+    ${hasGifts?'<th>Schenking</th>':''}
+    <th>Jaarresultaat</th><th>Cumulatief</th>
+  </tr></thead><tbody>`;
+
+  yearData.forEach(d => {
+    cumNet += d.yNet;
+    tGr+=d.yGross; tB3+=d.yB3; tNI+=d.yNetInt;
+    tAN+=d.yNetAlt; tGi+=d.yGift; tNt+=d.yNet;
+    th += `<tr>
+      <td>${d.yr}</td>
+      <td>${fmtK(d.balStart)}</td>
+      <td class="pos">${fmtK(d.yGross)}</td>
+      <td class="pur">${d.yB3>0 ? '−'+fmtK(d.yB3) : '<span class="muted">vrij</span>'}</td>
+      <td class="pos">${fmtK(d.yNetInt)}</td>
+      <td class="neg">−${fmtK(d.yNetAlt)}</td>
+      ${hasGifts?`<td ${d.yGift>0?'class="neg"':''}>${d.yGift>0?'−'+fmtK(d.yGift):'<span class="muted">—</span>'}</td>`:''}
+      <td class="${d.yNet>=0?'pos':'neg'}">${d.yNet>=0?'+':'−'}${fmtK(Math.abs(d.yNet))}</td>
+      <td class="${cumNet>=0?'pos':'neg'}">${cumNet>=0?'+':'−'}${fmtK(Math.abs(cumNet))}</td>
+    </tr>`;
+  });
+
+  th += `</tbody><tfoot><tr>
+    <td>Totaal</td><td>—</td>
+    <td>${fmtK(tGr)}</td>
+    <td>${tB3>0?'−'+fmtK(tB3):'vrij'}</td>
+    <td>${fmtK(tNI)}</td>
+    <td>−${fmtK(tAN)}</td>
+    ${hasGifts?`<td>−${fmtK(tGi)}</td>`:''}
+    <td class="${tNt>=0?'pos':'neg'}">${tNt>=0?'+':'−'}${fmtK(Math.abs(tNt))}</td>
+    <td class="${tNt>=0?'pos':'neg'}">${tNt>=0?'+':'−'}${fmtK(Math.abs(tNt))}</td>
+  </tr></tfoot>`;
+  document.getElementById('year-table').innerHTML = th;
+
+  clearTimeout(window._ct);
+  window._ct = setTimeout(() => renderChart(yearData), 80);
+}
+
+/* ════════════════════════════════════════
+   GRAFIEK
+════════════════════════════════════════ */
+let theChart = null;
+function renderChart(yearData) {
+  const labels  = yearData.map(d => `J${d.yr}`);
+  const annual  = yearData.map(d => d.yNet);
+  const cumData = []; let cum=0;
+  yearData.forEach(d => { cum += d.yNet; cumData.push(cum); });
+
+  document.getElementById('chart-legend').innerHTML = `
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(26,127,90,.7)"></div>Jaarlijks voordeel</div>
+    <div class="leg-item"><div class="leg-dot" style="background:rgba(197,48,48,.7)"></div>Jaarlijks nadeel</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#003057;border-radius:50%"></div>Cumulatief resultaat</div>`;
+
+  if (theChart) theChart.destroy();
+  theChart = new Chart(document.getElementById('the-chart').getContext('2d'), {
+    data: {
+      labels,
+      datasets: [
+        { type:'bar', label:'Jaarresultaat', data:annual, order:2,
+          backgroundColor:annual.map(v=>v>=0?'rgba(26,127,90,.72)':'rgba(197,48,48,.72)'), borderRadius:3 },
+        { type:'line', label:'Cumulatief', data:cumData, order:1,
+          borderColor:'#003057', backgroundColor:'rgba(0,48,87,.07)',
+          borderWidth:2.5, pointRadius:2.5, pointBackgroundColor:'#003057', fill:true, tension:.35 }
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:'#1e2d40',titleColor:'#E5A138',bodyColor:'rgba(255,255,255,.85)',
+          padding:11,cornerRadius:10,
+          callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y>=0?'+':''}${new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(c.parsed.y)}`}
+        }
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{size:10,family:'DM Sans'},color:'#8a9ab0'}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:10,family:'DM Sans'},color:'#8a9ab0',
+          callback:v=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v)}}
+      }
+    }
+  });
+}
+
+/* ════════════════════════════════════════
+   PRINT — volledig A4-rapport
+════════════════════════════════════════ */
+function printReport() {
+  const today = new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'long',year:'numeric'});
+  const ex    = S.box3.partner ? EX_PARTNER : EX_SINGLE;
+  const typeLabel = {annuity:'Annuïtair',linear:'Lineair',interest:'Aflossvrij'};
+
+  // ── Herbereken alles ───────────────────────────────────────
+  const m1       = loanMonth(1);
+  const annInt1  = m1.interest * 12;
+  const b3_1     = calcBox3(m1.balance, annInt1, S.box3.wealth);
+  const b3m1     = b3_1.tax / 12;
+  const altGrM1  = m1.balance * (S.lender.altRate / 100 / 12);
+  const altB3M1  = altGrM1 * b3_1.taxFrac * BOX3_TAX;
+  const altNetM1 = altGrM1 - altB3M1;
+  const loanNetM1= m1.interest - b3m1;
+  const netM1    = loanNetM1 - altNetM1 - S.gift.amount;
+  const netLoanRatePct = S.loan.rate * (1 - b3_1.taxFrac * BOX3_TAX);
+  const netAltRatePct  = S.lender.altRate * (1 - b3_1.taxFrac * BOX3_TAX);
+  const fictBox3Annual = m1.balance * b3_1.taxFrac * FICT_RATE * BOX3_TAX;
+
+  // ── Jaar-voor-jaar data ────────────────────────────────────
+  const yearData = [];
+  let totGross=0,totB3=0,totNetInt=0,totAltGross=0,totAltNet=0,totGifts=0,totNet=0,totPrincipal=0;
+  for (let yr=1; yr<=S.loan.term; yr++) {
+    let yGross=0,yB3=0,yAltGross=0,yAltB3=0,yGift=0,yPrincipal=0;
+    const startM=(yr-1)*12+1;
+    const balStart=loanMonth(startM).balance;
+    for (let mo=startM; mo<startM+12; mo++) {
+      const lm=loanMonth(mo);
+      if(lm.balance===0&&lm.interest===0) break;
+      const curW=S.box3.wealth-S.loan.amount+lm.balance;
+      const b3mo=calcBox3(lm.balance,lm.interest*12,curW);
+      const altGr=lm.balance*(S.lender.altRate/100/12);
+      const altB3=altGr*b3mo.taxFrac*BOX3_TAX;
+      yGross+=lm.interest; yB3+=b3mo.tax/12; yAltGross+=altGr; yAltB3+=altB3;
+      yGift+=S.gift.amount; yPrincipal+=lm.principal;
+    }
+    const yNetInt=yGross-yB3, yNetAlt=yAltGross-yAltB3, yNet=yNetInt-yNetAlt-yGift;
+    totGross+=yGross; totB3+=yB3; totNetInt+=yNetInt;
+    totAltGross+=yAltGross; totAltNet+=yNetAlt;
+    totGifts+=yGift; totNet+=yNet; totPrincipal+=yPrincipal;
+    yearData.push({yr,balStart,yGross,yB3,yNetInt,yAltGross,yNetAlt,yGift,yNet});
+  }
+  const hasGifts = totGifts > 0;
+  const beFactor = 1 - b3_1.taxFrac * BOX3_TAX;
+  const beRate   = S.lender.altRate + (S.gift.amount*12*100)/(S.loan.amount*(beFactor||1));
+  const presetName = {'sav':'Spaarrekening','obl':'Obligaties','hip':'Gem. bankhyp.','inv':'Aandelen/ETF'};
+  const activePresetEl = ['sav','obl','hip','inv'].find(k=>document.getElementById('pre-'+k).classList.contains('active'));
+  const altLabel = (activePresetEl ? presetName[activePresetEl] : 'Alternatief') + ' ' + fmtN(S.lender.altRate) + '%';
+
+  // ── Chart data voor print ──────────────────────────────────
+  const chartLabels = yearData.map(d=>`J${d.yr}`);
+  const chartAnnual = yearData.map(d=>d.yNet);
+  const chartCum=[]; let cum=0;
+  yearData.forEach(d=>{cum+=d.yNet;chartCum.push(cum);});
+
+  // ── Jaar tabel rijen ───────────────────────────────────────
+  let cumNet=0, tGr=0,tB3t=0,tNI=0,tAN=0,tGi=0,tNt=0;
+  const yearRows = yearData.map(d=>{
+    cumNet+=d.yNet; tGr+=d.yGross; tB3t+=d.yB3; tNI+=d.yNetInt;
+    tAN+=d.yNetAlt; tGi+=d.yGift; tNt+=d.yNet;
+    return `<tr>
+      <td>${d.yr}</td>
+      <td>${fmtK(d.balStart)}</td>
+      <td class="pos">${fmtK(d.yGross)}</td>
+      <td class="pur">${d.yB3>0?'−'+fmtK(d.yB3):'vrij'}</td>
+      <td class="pos">${fmtK(d.yNetInt)}</td>
+      <td class="neg">−${fmtK(d.yNetAlt)}</td>
+      ${hasGifts?`<td class="neg">${d.yGift>0?'−'+fmtK(d.yGift):'—'}</td>`:''}
+      <td class="${d.yNet>=0?'pos':'neg'}">${d.yNet>=0?'+':'−'}${fmtK(Math.abs(d.yNet))}</td>
+      <td class="${cumNet>=0?'pos':'neg'}">${cumNet>=0?'+':'−'}${fmtK(Math.abs(cumNet))}</td>
+    </tr>`;
+  }).join('');
+  const yearFoot = `<tr class="foot">
+    <td>Totaal</td><td>—</td>
+    <td>${fmtK(tGr)}</td>
+    <td>${tB3t>0?'−'+fmtK(tB3t):'vrij'}</td>
+    <td>${fmtK(tNI)}</td>
+    <td>−${fmtK(tAN)}</td>
+    ${hasGifts?`<td>−${fmtK(tGi)}</td>`:''}
+    <td class="${tNt>=0?'pos':'neg'}">${tNt>=0?'+':'−'}${fmtK(Math.abs(tNt))}</td>
+    <td class="${tNt>=0?'pos':'neg'}">${tNt>=0?'+':'−'}${fmtK(Math.abs(tNt))}</td>
+  </tr>`;
+
+  // ── Statuskleur ───────────────────────────────────────────
+  const statusColor = totNet > 200 ? '#1a7f5a' : totNet < -200 ? '#c53030' : '#92400e';
+  const statusBg    = totNet > 200 ? '#e6f6f0' : totNet < -200 ? '#fff0f0' : '#fef6e7';
+  const statusIcon  = totNet > 200 ? '✅' : totNet < -200 ? '⚠️' : '⚖️';
+  const statusText  = totNet > 200
+    ? `De uitlener verdient netto <strong>${fmtK(totNet)}</strong> aan de lening over de volledige looptijd`
+    : totNet < -200
+    ? `De uitlener heeft netto kosten van <strong>${fmtK(Math.abs(totNet))}</strong> t.o.v. het alternatief`
+    : `Vrijwel kostenneutraal: netto resultaat <strong>${fmtK(totNet)}</strong>`;
+
+  const css = `
+@page{size:A4 portrait;margin:12mm 14mm}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;font-family:'DM Sans',sans-serif;color:#1e293b;background:#fff;font-size:10px}
+
+/* ── HEADER ── */
+.rh{background:#003057;padding:14px 18px 12px;display:flex;justify-content:space-between;align-items:flex-end;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rh-left h1{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fff;line-height:1.1}
+.rh-left .sub{font-size:9px;color:rgba(255,255,255,.45);margin-top:3px}
+.rh-right{text-align:right;font-size:9px;color:rgba(255,255,255,.45)}
+.rh-right strong{display:block;font-size:11px;color:#f4bb62;font-weight:700;margin-bottom:2px}
+.amber-bar{height:3px;background:#E5A138;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{padding:10px 0 0}
+
+/* ── SECTIONS ── */
+.sec{margin:10px 0}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:#003057;border-bottom:2px solid #E5A138;padding-bottom:3px;margin-bottom:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ── SUMMARY BAR ── */
+.sum-bar{background:#003057;border-radius:7px;padding:10px 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sb-item .sb-l{font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.35)}
+.sb-item .sb-v{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.sb-item .sb-v.acc{color:#f4bb62;font-size:18px}
+.sb-item .sb-v.pos{color:#6ee7b7}
+.sb-item .sb-v.neg{color:#fca5a5}
+
+/* ── STATUS BOX ── */
+.status{border-radius:7px;padding:9px 12px;margin:8px 0;display:flex;align-items:flex-start;gap:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.status .st-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.status .st-title{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;margin-bottom:3px}
+.status .st-sub{font-size:10px;line-height:1.5;color:#4a5568}
+
+/* ── TWO COLUMN ── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+
+/* ── MINI CARDS ── */
+.card{background:#f8fafc;border-radius:6px;padding:8px 10px;border:1px solid #e2e8f0}
+.card-lbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;margin-bottom:6px}
+
+/* ── METRIC TILES ── */
+.metric{background:#f8fafc;border-radius:6px;padding:8px 10px;border:1px solid #e2e8f0;text-align:center}
+.metric .ml{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#94a3b8;margin-bottom:4px}
+.metric .mv{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.metric .ms{font-size:9px;color:#64748b;margin-top:3px;line-height:1.4}
+
+/* ── BOX3 STEPS ── */
+.b3-panel{background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:6px;padding:8px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.b3-step{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;font-size:9.5px;line-height:1.5}
+.b3-step:last-child{margin-bottom:0}
+.b3-num{width:16px;height:16px;border-radius:50%;background:#4338ca;color:#fff;font-size:8px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.b3-val{display:inline-block;background:#fff;border:1px solid #c4b5fd;border-radius:3px;padding:0 5px;font-weight:700;color:#4338ca;font-size:9px}
+
+/* ── BREAKDOWN TABLE ── */
+.br-table{width:100%;border-collapse:collapse}
+.br-table td{padding:3.5px 7px;border-bottom:1px solid #f1f5f9;font-size:10px}
+.br-table td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.br-table .lbl{color:#64748b}
+.br-table .sub td{padding-left:16px;color:#94a3b8;font-size:9px}
+.br-table .sub td:last-child{color:#94a3b8}
+.br-table .net td{font-weight:700;border-top:1.5px solid #003057;padding-top:6px}
+.br-table .net td:last-child{font-size:12px}
+
+/* ── YEAR TABLE ── */
+table.yt{width:100%;border-collapse:collapse;font-size:9px}
+table.yt th{background:#003057;color:#fff;padding:5px 7px;text-align:right;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.yt th:first-child{text-align:left}
+table.yt td{padding:4px 7px;text-align:right;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+table.yt td:first-child{text-align:left;font-weight:700;color:#1e293b}
+table.yt tr:nth-child(even) td{background:#fafbfc}
+table.yt tr.foot td{background:#003057;color:#fff;font-weight:700;padding:5px 7px;border:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pos{color:#1a7f5a;font-weight:700}.neg{color:#c53030;font-weight:700}.pur{color:#4338ca}
+tr.foot .pos{color:#6ee7b7}
+tr.foot .neg{color:#fca5a5}
+
+/* ── CHART CANVAS ── */
+.chart-container{position:relative;width:100%;height:160px}
+
+/* ── DISCLAIMER ── */
+.dis{background:#fef6e7;border-left:3px solid #E5A138;border-radius:0 5px 5px 0;padding:8px 11px;font-size:8.5px;color:#003057;line-height:1.6;margin-top:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dis-title{font-size:9px;font-weight:700;text-transform:uppercase;color:#92400e;margin-bottom:5px}
+.dis-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.dis-sec{background:rgba(229,161,56,.08);border-radius:4px;padding:6px 8px}
+.dis-sec h4{font-size:9px;font-weight:700;color:#003057;margin-bottom:3px}
+.dis-sec p{font-size:8px;line-height:1.5;color:#4a5568}
+.footer-line{display:flex;justify-content:space-between;margin-top:8px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:8px;color:#94a3b8}
+
+/* ── PAGE BREAK ── */
+.pb{page-break-before:always}
+.no-break{page-break-inside:avoid}
+`;
+
+  const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8">
+<title>Familielening Uitlener — ${today}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="assets/chart.umd.min.js"><\/script>
+<style>${css}<\/style>
+<\/head><body>
+
+<!-- ══ PAGINA 1 ══════════════════════════════════ -->
+
+<div class="rh">
+  <div class="rh-left">
+    <h1>Familielening<br>Kosten voor de Uitlener</h1>
+    <div class="sub">Indicatief rapport · renteopbrengsten · Box 3 belasting · alternatief rendement${S.gift.amount>0?' · terugschenking':''}</div>
+  </div>
+  <div class="rh-right">
+    <strong>${today}</strong>
+    Familiehypotheekmanager.nl<br>
+    ${S.loan.term} jaar looptijd · ${typeLabel[S.loan.type]}
+  </div>
+</div>
+<div class="amber-bar"></div>
+<div class="page">
+
+<!-- SAMENVATTING -->
+<div class="sec">
+  <div class="sec-title">📊 Samenvatting</div>
+  <div class="sum-bar">
+    <div class="sb-item"><div class="sb-l">Leningbedrag</div><div class="sb-v">${fmtK(S.loan.amount)}</div></div>
+    <div class="sb-item"><div class="sb-l">Rente ontvangen</div><div class="sb-v pos">${fmtK(totGross)}</div></div>
+    <div class="sb-item"><div class="sb-l">Box 3 belasting</div><div class="sb-v neg">−${fmtK(totB3)}</div></div>
+    <div class="sb-item"><div class="sb-l">Gemist rendement</div><div class="sb-v neg">−${fmtK(totAltNet)}</div></div>
+    <div class="sb-item"><div class="sb-l">${totNet>=0?'✓ Netto voordeel':'△ Netto kosten'}</div><div class="sb-v acc">${totNet>=0?'+':'−'}${fmtK(Math.abs(totNet))}</div></div>
+  </div>
+
+  <div class="status no-break" style="background:${statusBg};border:1.5px solid ${statusColor}40;margin-top:8px">
+    <div class="st-icon">${statusIcon}</div>
+    <div>
+      <div class="st-title" style="color:${statusColor}">${statusText}</div>
+      <div class="st-sub">
+        Leenrente <strong>${fmtN(S.loan.rate)}%</strong> bruto · netto na Box 3: <strong>${fmtN(netLoanRatePct)}%</strong> &nbsp;|&nbsp;
+        Alternatief (${altLabel}) netto: <strong>${fmtN(netAltRatePct)}%</strong> &nbsp;|&nbsp;
+        Break-even leenrente: <strong>${beRate<=20?fmtN(beRate)+'%':'> 20%'}</strong>
+        ${hasGifts?` &nbsp;|&nbsp; Totale schenking: <strong>${fmtK(totGifts)}</strong>`:''}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARAMETERS + MAAND 1 -->
+<div class="sec no-break">
+  <div class="sec-title">⚙️ Parameters &amp; Maand 1</div>
+  <div class="two">
+    <!-- Kolom links: lening + box3 -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="card">
+        <div class="card-lbl">👨‍👩‍👧 Leningparameters</div>
+        <table class="br-table">
+          <tr><td class="lbl">Leningbedrag</td><td><strong>${fmtK(S.loan.amount)}</strong></td></tr>
+          <tr><td class="lbl">Leenrente</td><td>${fmtN(S.loan.rate)}% per jaar</td></tr>
+          <tr><td class="lbl">Looptijd</td><td>${S.loan.term} jaar</td></tr>
+          <tr><td class="lbl">Aflossingstype</td><td>${typeLabel[S.loan.type]}</td></tr>
+          ${S.loan.extra>0?`<tr><td class="lbl">Extra aflossing</td><td>${fmt(S.loan.extra)}/mnd</td></tr>`:''}
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-lbl">🏛️ Box 3 — 2026</div>
+        <table class="br-table">
+          <tr><td class="lbl">Totaal Box 3-vermogen</td><td>${fmtK(S.box3.wealth)}</td></tr>
+          <tr><td class="lbl">Heffingsvrijstelling</td><td>${fmtK(ex)} (${S.box3.partner?'met partner':'alleenstaand'})</td></tr>
+          <tr><td class="lbl">Belastbaar vermogen</td><td>${fmtK(Math.max(0,S.box3.wealth-ex))}</td></tr>
+          <tr><td class="lbl">Belastbaar aandeel</td><td>${Math.round(b3_1.taxFrac*100)}% van de lening</td></tr>
+          <tr><td class="lbl">Rendementsmethode</td><td>${S.box3.method==='actual'?'Werkelijk (tegenbewijs)':'Fictief (6,04%)'}</td></tr>
+          <tr><td class="lbl">Box 3 belasting</td><td class="pur">${fmtK(b3_1.tax)}/jaar · ${fmt(b3m1)}/mnd</td></tr>
+          ${S.box3.method==='actual'&&fictBox3Annual>b3_1.tax?`<tr><td class="lbl">Tegenbewijsvoordeel</td><td class="pos">+${fmtK(fictBox3Annual-b3_1.tax)}/jaar</td></tr>`:''}
+        </table>
+      </div>
+    </div>
+    <!-- Kolom rechts: maand 1 + alternatief + schenking -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="card">
+        <div class="card-lbl">📅 Maandlasten — Maand 1 (uitgesplitst)</div>
+        <table class="br-table">
+          <tr><td class="lbl">Rente ontvangen (bruto)</td><td class="pos">+ ${fmt(m1.interest)}</td></tr>
+          <tr class="sub"><td>↳ Box 3 belasting (mnd)</td><td class="pur">${b3m1>0?'− '+fmt(b3m1):'vrijgesteld'}</td></tr>
+          <tr><td class="lbl">Netto rente ontvangen</td><td class="pos">+ ${fmt(loanNetM1)}</td></tr>
+          <tr><td colspan="2" style="height:4px;border:none"></td></tr>
+          <tr><td class="lbl">Alternatief rendement (${fmtN(S.lender.altRate)}% bruto)</td><td class="neg">− ${fmt(altGrM1)}</td></tr>
+          <tr class="sub"><td>↳ Box 3 op alternatief</td><td class="pos">${altB3M1>0?'+ '+fmt(altB3M1):'vrijgesteld'}</td></tr>
+          <tr><td class="lbl">Netto gemist rendement</td><td class="neg">− ${fmt(altNetM1)}</td></tr>
+          ${S.gift.amount>0?`<tr><td class="lbl">Terugschenking</td><td class="neg">− ${fmt(S.gift.amount)}</td></tr>`:''}
+          <tr class="net"><td>Netto resultaat mnd 1</td><td class="${netM1>=0?'pos':'neg'}">${netM1>=0?'+':''}${fmt(netM1)}</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-lbl">💰 Alternatief &amp; Kerncijfers</div>
+        <table class="br-table">
+          <tr><td class="lbl">Alternatief</td><td>${altLabel}</td></tr>
+          <tr><td class="lbl">Netto leenrente (na Box 3)</td><td class="pos">${fmtN(netLoanRatePct)}%</td></tr>
+          <tr><td class="lbl">Netto alt. rendement (na Box 3)</td><td class="${netLoanRatePct>=netAltRatePct?'pos':'neg'}">${fmtN(netAltRatePct)}%</td></tr>
+          <tr><td class="lbl">Break-even leenrente</td><td>${beRate<=20?fmtN(beRate)+'%':'> 20%'}</td></tr>
+          <tr><td class="lbl">Gem. netto resultaat / jaar</td><td class="${totNet/S.loan.term>=0?'pos':'neg'}">${totNet/S.loan.term>=0?'+':''}${fmtK(totNet/S.loan.term)}/jr</td></tr>
+          ${S.gift.amount>0?`<tr><td class="lbl">Schenking per maand</td><td class="neg">− ${fmt(S.gift.amount)}</td></tr>
+          <tr><td class="lbl">Totale schenking looptijd</td><td class="neg">− ${fmtK(totGifts)}</td></tr>`:''}
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOX 3 STAP-VOOR-STAP -->
+<div class="sec no-break">
+  <div class="sec-title">🏛️ Box 3 Berekening — Stap voor Stap (beginstand)</div>
+  <div class="b3-panel">
+    ${b3_1.taxFrac===0
+      ? `<div class="b3-step"><div class="b3-num" style="background:#1a7f5a">✓</div><div>Totaalvermogen ${fmtK(S.box3.wealth)} valt volledig binnen de heffingsvrijstelling van ${fmtK(ex)}. <strong style="color:#1a7f5a">Geen Box 3 belasting verschuldigd.</strong></div></div>`
+      : `<div class="b3-step"><div class="b3-num">1</div><div>Belastbaar vermogen: <span class="b3-val">${fmtK(S.box3.wealth)}</span> − <span class="b3-val">${fmtK(ex)}</span> (vrijstelling) = <span class="b3-val">${fmtK(b3_1.taxableWealth)}</span></div></div>
+        <div class="b3-step"><div class="b3-num">2</div><div>Belastbaar aandeel lening: <span class="b3-val">${fmtK(b3_1.taxableWealth)}</span> ÷ <span class="b3-val">${fmtK(S.box3.wealth)}</span> = <span class="b3-val">${Math.round(b3_1.taxFrac*100)}%</span> → belastbaar deel lening <span class="b3-val">${fmtK(b3_1.taxableLoan)}</span></div></div>
+        <div class="b3-step"><div class="b3-num">3</div><div>${S.box3.method==='actual'?`Grondslag (werkelijk rendement): rente ${fmtK(annInt1)} × ${Math.round(b3_1.taxFrac*100)}% belastbaar = <span class="b3-val">${fmtK(b3_1.grondslag)}</span>`:`Grondslag (fictief 6,04%): ${fmtK(b3_1.taxableLoan)} × 6,04% = <span class="b3-val">${fmtK(b3_1.grondslag)}</span>`}</div></div>
+        <div class="b3-step"><div class="b3-num">4</div><div>Box 3 belasting: <span class="b3-val">${fmtK(b3_1.grondslag)}</span> × 36% = <span class="b3-val">${fmtK(b3_1.tax)}/jaar</span> = <span class="b3-val">${fmt(b3m1)}/mnd</span>${S.box3.method==='actual'&&fictBox3Annual>b3_1.tax?` &nbsp;·&nbsp; tegenbewijsvoordeel: <span class="b3-val" style="color:#1a7f5a">+${fmtK(fictBox3Annual-b3_1.tax)}/jaar bespaard</span>`:''}</div></div>`
+    }
+  </div>
+</div>
+
+<!-- ══ PAGINA 2 ══════════════════════════════════ -->
+<div class="pb"></div>
+
+<div class="rh">
+  <div class="rh-left">
+    <h1>Familielening<br>Jaar-voor-jaar Overzicht</h1>
+    <div class="sub">Rente · Box 3 belasting · alternatief rendement · netto resultaat per jaar</div>
+  </div>
+  <div class="rh-right">
+    <strong>${today}</strong>
+    ${S.loan.term} jaar looptijd · Familiehypotheekmanager.nl
+  </div>
+</div>
+<div class="amber-bar"></div>
+
+<div class="page">
+
+<!-- GRAFIEK -->
+<div class="sec no-break">
+  <div class="sec-title">📈 Cumulatief Resultaat over de Looptijd</div>
+  <div class="chart-container">
+    <canvas id="print-chart"></canvas>
+  </div>
+  <div style="display:flex;gap:16px;margin-top:5px;font-size:8.5px;color:#64748b">
+    <span>■ <span style="color:rgba(26,127,90,.8)">Jaarlijks voordeel</span></span>
+    <span>■ <span style="color:rgba(197,48,48,.8)">Jaarlijks nadeel</span></span>
+    <span>● <span style="color:#003057">Cumulatief resultaat (lijn)</span></span>
+    <span style="margin-left:auto;color:#94a3b8">Groen boven nul = uitlener verdient meer dan het alternatief</span>
+  </div>
+</div>
+
+<!-- JAAR TABEL -->
+<div class="sec">
+  <div class="sec-title">📅 Jaar-voor-jaar — Volledige Looptijd (${S.loan.term} jaar)</div>
+  <table class="yt">
+    <thead><tr>
+      <th>Jaar</th>
+      <th>Schuld begin</th>
+      <th>Rente ontvangen</th>
+      <th>Box 3 belasting</th>
+      <th>Netto rente</th>
+      <th>Gemist (netto)</th>
+      ${hasGifts?'<th>Schenking</th>':''}
+      <th>Jaarresultaat</th>
+      <th>Cumulatief</th>
+    </tr></thead>
+    <tbody>${yearRows}</tbody>
+    <tfoot>${yearFoot}</tfoot>
+  </table>
+  <p style="font-size:8px;color:#94a3b8;margin-top:5px">* Box 3 belasting daalt elk jaar mee met de aflopende schuld. Cumulatief = opgeteld netto voordeel/nadeel t.o.v. het alternatief.</p>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="dis">
+  <div class="dis-title">⚠ Disclaimer — Familiehypotheekmanager.nl</div>
+  <p>Alle berekeningen in dit rapport zijn uitsluitend <strong>indicatief</strong> en bedoeld ter oriëntatie. Aan de uitkomsten kunnen <strong>geen rechten worden ontleend</strong>.
+  Box 3-wetgeving 2026 is gebaseerd op overbruggingswetgeving; werkelijke tarieven kunnen afwijken. De tegenbewijsregeling vereist opgave van het werkelijke rendement in de aangifte.
+  Schenkingen boven €6.908/jaar (kind) zijn belast met schenkbelasting. Een familielening vereist een schriftelijk contract en jaarlijkse opgave bij de Belastingdienst.</p>
+  <div class="dis-grid">
+    <div class="dis-sec"><h4>Geen financieel advies</h4><p>De uitkomsten zijn geen aanbod, financieel advies of juridisch bindend document. Elke situatie is uniek vanwege de complexe aard van hypotheekwetgeving en fiscale regels.</p></div>
+    <div class="dis-sec"><h4>Raadpleeg een deskundige</h4><p>Laat de uitkomsten altijd verifiëren door een erkend financieel adviseur, fiscalist of notaris voordat u beslissingen neemt met financiële gevolgen.</p></div>
+  </div>
+</div>
+
+<div class="footer-line">
+  <span>Familielening Calculator — Kosten voor de Uitlener &nbsp;·&nbsp; Familiehypotheekmanager.nl</span>
+  <span>${today} &nbsp;·&nbsp; Indicatieve berekening — geen financieel advies</span>
+</div>
+
+</div>
+
+<script>
+window.addEventListener('load', function() {
+  const labels  = ${JSON.stringify(chartLabels)};
+  const annual  = ${JSON.stringify(chartAnnual)};
+  const cumData = ${JSON.stringify(chartCum)};
+  new Chart(document.getElementById('print-chart').getContext('2d'), {
+    data: {
+      labels,
+      datasets: [
+        { type:'bar', label:'Jaarresultaat', data:annual, order:2,
+          backgroundColor:annual.map(v=>v>=0?'rgba(26,127,90,.75)':'rgba(197,48,48,.75)'), borderRadius:2 },
+        { type:'line', label:'Cumulatief', data:cumData, order:1,
+          borderColor:'#003057', backgroundColor:'rgba(0,48,87,.07)',
+          borderWidth:2, pointRadius:2, fill:true, tension:.35 }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      animation:false,
+      plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{
+        x:{grid:{display:false},ticks:{font:{size:8},color:'#94a3b8'}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:8},color:'#94a3b8',
+          callback:v=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0,notation:'compact'}).format(v)}}
+      }
+    }
+  });
+  setTimeout(()=>{window.focus();window.print();},600);
+});
+<\/script>
+</body></html>`;
+
+  const w = window.open('','_blank','width=900,height=1100');
+  w.document.write(html);
+  w.document.close();
+}
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+calc();
+</script>
+</body>
+</html>
