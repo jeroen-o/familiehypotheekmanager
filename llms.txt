@@ -1,6 +1,6 @@
 # Familiehypotheekmanager.nl
 
-> Gratis Nederlandstalige website om een familiehypotheek (lening van familie voor de eigen woning, al dan niet naast een bankhypotheek) indicatief door te rekenen en vast te leggen in modelovereenkomsten. Alle uitkomsten zijn indicatief en geen financieel, fiscaal of juridisch advies. Cijfers gelden voor belastingjaar 2026. Laatst bijgewerkt: 2026-12-19.
+> Gratis Nederlandstalige website om een familiehypotheek (lening van familie voor de eigen woning, al dan niet naast een bankhypotheek) indicatief door te rekenen en vast te leggen in modelovereenkomsten. Alle uitkomsten zijn indicatief en geen financieel, fiscaal of juridisch advies. Leennormen en fiscale cijfers gelden voor 2027; de schenkingsvrijstellingen 2027 en de Box 3-percentages voor banktegoeden en schulden zijn voorlopig. Laatst bijgewerkt: 2026-12-19.
 
 ## Pagina's
 
@@ -13,7 +13,7 @@
 ## Veelgestelde vragen
 
 ### Hoe bereken je een familiehypotheek?
-Je berekent een familiehypotheek door de maandlast van de banklening en van de familielening apart uit te rekenen en bij elkaar op te tellen. Daar trek je het belastingvoordeel van de hypotheekrenteaftrek en een eventuele terugschenking van af. Voorbeeld: een banklening van € 250.000 tegen 4,10% (annuïtair, 30 jaar) kost € 1.208,00 per maand en een familielening van € 50.000 tegen 3,50% (annuïtair, 20 jaar) € 289,98. Bij 35,75% renteaftrek over € 1.000 rente in de eerste maand (€ 357,50) en € 40 terugschenking is de netto maandlast € 1.100,48. De rekentool op deze site doet dit per leningdeel en voor de hele looptijd.
+Je berekent een familiehypotheek door de maandlast van de banklening en van de familielening apart uit te rekenen en bij elkaar op te tellen. Daar trek je het belastingvoordeel van de hypotheekrenteaftrek en een eventuele terugschenking van af. Voorbeeld: een banklening van € 250.000 tegen 4,10% (annuïtair, 30 jaar) kost € 1.208,00 per maand en een familielening van € 50.000 tegen 3,50% (annuïtair, 20 jaar) € 289,98. Bij 35,84% renteaftrek (tarief eerste schijf 2027) over € 1.000 rente in de eerste maand (€ 358,40) en € 40 terugschenking is de netto maandlast € 1.099,58. De rekentool op deze site doet dit per leningdeel en voor de hele looptijd.
 
 ### Hoeveel kan ik lenen met een familiehypotheek volgens de toetsnormen 2027?
 De maximale hypotheek volgt uit je toetsinkomen, de toetsrente en het financieringslastpercentage uit de Tijdelijke regeling hypothecair krediet. Per 1 januari 2027 gelden nieuwe tabellen (Staatscourant 2026, nr. 38415). Voorbeeld: bij een inkomen van € 75.000 en 4,25% rente is het percentage 25,9% en de maximale hypotheek ongeveer € 329.000. Een tweede inkomen telt volledig mee, alleenstaanden met een inkomen boven € 31.000 kunnen € 18.000 extra lenen en de NHG-grens is in 2027 € 500.000. De lasten van een familielening tellen mee bij de toets; hoe precies bepaalt de geldverstrekker. De rekentool op deze site bevat een indicatieve inkomenstoets 2027.
@@ -28,10 +28,10 @@ Je leent een deel bij de bank en een deel bij familie. Beide leningen hebben een
 De rente moet zakelijk zijn, dus vergelijkbaar met wat een onafhankelijke geldverstrekker in dezelfde situatie zou vragen. Een duidelijk te lage rente kan door de Belastingdienst worden gezien als een schenking; een duidelijk te hoge rente ook. Wat in jouw geval zakelijk is hangt onder meer af van looptijd, rentevaste periode en zekerheden. Laat de rente toetsen door een adviseur.
 
 ### Is de rente op een familielening aftrekbaar?
-Dat kan, als de lening een eigenwoningschuld in Box 1 is en aan de fiscale voorwaarden voldoet. De hoofdlijnen: de lening is gebruikt voor aankoop, verbetering of onderhoud van de eigen woning, wordt in maximaal 30 jaar ten minste annuïtair afgelost, ligt schriftelijk vast en je geeft de gegevens van de lening door aan de Belastingdienst. Valt de lening in Box 3, dan is er geen renteaftrek.
+Dat kan, als de lening een eigenwoningschuld in Box 1 is en aan de fiscale voorwaarden voldoet. De hoofdlijnen: de lening is gebruikt voor aankoop, verbetering of onderhoud van de eigen woning, wordt in maximaal 30 jaar ten minste annuïtair afgelost, ligt schriftelijk vast en je geeft de gegevens van de lening door aan de Belastingdienst. In 2027 is de rente aftrekbaar tegen maximaal 38,02%; bij een inkomen in de eerste schijf tegen 35,84%. Valt de lening in Box 3, dan is er geen renteaftrek.
 
 ### Wat is terugschenken en mag dat?
-Bij terugschenken schenkt de ouder (een deel van) de ontvangen rente terug aan het kind, binnen de jaarlijkse schenkingsvrijstelling. De rekentool rekent voor 2026 met een vrijstelling van € 6.908 per jaar van ouder aan kind. Belangrijk: de schenking moet vrijwillig zijn en mag niet vooraf als verplichting aan de rentebetaling zijn gekoppeld, anders loop je het risico dat de renteaftrek wordt geweigerd. Bespreek de opzet met een fiscalist.
+Bij terugschenken schenkt de ouder (een deel van) de ontvangen rente terug aan het kind, binnen de jaarlijkse schenkingsvrijstelling. De rekentool rekent voor 2027 met een vrijstelling van € 7.088 per jaar van ouder aan kind. Dat is een voorlopig bedrag dat nog niet definitief is vastgesteld; in 2026 was het € 6.908. Belangrijk: de schenking moet vrijwillig zijn en mag niet vooraf als verplichting aan de rentebetaling zijn gekoppeld, anders loop je het risico dat de renteaftrek wordt geweigerd. Bespreek de opzet met een fiscalist.
 
 ### Moet een familielening schriftelijk worden vastgelegd?
 Ja, dat is sterk aan te raden en voor renteaftrek in Box 1 in de praktijk noodzakelijk. Leg in ieder geval de hoofdsom, rente, looptijd, aflossingswijze en betaalmomenten vast, en houd je er ook aan. Met de overeenkomstenmaker op deze site stel je een modelovereenkomst op die je kunt afdrukken en laten controleren.
@@ -40,7 +40,7 @@ Ja, dat is sterk aan te raden en voor renteaftrek in Box 1 in de praktijk noodza
 Voor een onderhandse familielening is een notaris niet verplicht. Wil je dat de uitlener een recht van hypotheek op de woning krijgt, dan is een notariële hypotheekakte wel vereist. Ook zonder verplichting is het verstandig de overeenkomst door een notaris of fiscalist te laten nakijken.
 
 ### Wat betekent de familielening fiscaal voor de ouder die uitleent?
-De ouder heeft een vordering op het kind. Die telt in beginsel als bezitting in Box 3; het vermogen van de ouder daalt dus niet door het uitlenen. De belasting wordt berekend over een fictief rendement, niet over de werkelijk ontvangen rente. De tool Kosten voor de uitlener rekent dit indicatief door, inclusief een vergelijking met een alternatief.
+De ouder heeft een vordering op het kind. Die telt in beginsel als bezitting in Box 3; het vermogen van de ouder daalt dus niet door het uitlenen. De belasting wordt berekend over een fictief rendement, niet over de werkelijk ontvangen rente. In 2027 is dat voor overige bezittingen 6,38%, met een heffingsvrij vermogen van € 60.280 per persoon en een tarief van 36%. De tool Kosten voor de uitlener rekent dit indicatief door, inclusief een vergelijking met een alternatief.
 
 ### Kan ik de familielening kwijtschelden of extra aflossen?
 Extra aflossen kan als dat in de overeenkomst is afgesproken; de rekentool laat het effect op de schuldrest zien. Kwijtschelden van rente of aflossing geldt als schenking van de ouder aan het kind. Blijft dat binnen de vrijstelling, dan is er geen schenkbelasting verschuldigd; daarboven wel.

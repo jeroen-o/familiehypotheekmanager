@@ -7,7 +7,7 @@
 <meta name="description" content="Familiehypotheek berekenen? Gratis rekentool: banklening en familielening per leningdeel, renteaftrek, terugschenking en een inkomenstoets met de leennormen 2027. Indicatief.">
 <link rel="canonical" href="https://familiehypotheekmanager.nl/berekenen.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#7a6e43">
+<meta name="theme-color" content="#003057">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -30,37 +30,37 @@
 <script src="assets/chart.umd.min.js"></script>
 <style>
 :root {
-  --navy:#5f5634; --navy-l:#7a6e43;
-  --amber:#bbae7b; --amber-l:#e4dcb8; --amber-p:#f4f1e6;
+  --navy:#003057; --navy-l:#004a85;
+  --amber:#E5A138; --amber-l:#f4bb62; --amber-p:#fef6e7;
   --white:#fff;
-  --g50:#f8f9fa; --g100:#f0f2f5; --g200:#e4dfcc; --g400:#8a8a8a; --g600:#6b6b6b;
+  --g50:#f8f9fa; --g100:#f0f2f5; --g200:#e2e6ea; --g400:#8a9ab0; --g600:#4a5568;
   --green:#1a7f5a; --green-l:#e6f6f0;
   --red:#c53030; --red-l:#fff0f0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-height:100vh}
+body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);min-height:100vh}
 
 /* ── HEADER ── */
 .hdr{background:var(--navy);padding:20px 36px;display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--amber)}
 .hdr-icon{width:42px;height:42px;background:var(--amber);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.hdr h1{font-family:'Lora',serif;font-size:24px;font-weight:700;color:#fff}
+.hdr h1{font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;color:#fff}
 .hdr p{font-size:12px;color:var(--amber-l);margin-top:2px;font-weight:300}
 .hdr-actions{margin-left:auto}
-.btn-print{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:8px;font-family:'Roboto',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-print{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
 .btn-print:hover{background:var(--amber);border-color:var(--amber);color:var(--navy)}
 
 .main{max-width:1160px;margin:0 auto;padding:26px 20px 60px}
 
 /* ── CARDS ── */
-.card{background:#fff;border-radius:16px;border:1px solid var(--g200);overflow:hidden;margin-bottom:20px;box-shadow:0 2px 12px rgba(95,86,52,.06)}
+.card{background:#fff;border-radius:16px;border:1px solid var(--g200);overflow:hidden;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,48,87,.06)}
 .card-hdr{padding:15px 22px;display:flex;align-items:center;gap:12px}
-.card-hdr.bank  {background:linear-gradient(135deg,#34373a,#55585b)}
-.card-hdr.family{background:linear-gradient(135deg,#7a6e43,#a89a62)}
-.card-hdr.gift  {background:linear-gradient(135deg,#5f5634,#8a7d4c)}
-.card-hdr.result{background:linear-gradient(135deg,#34373a,#4a4d50)}
-.card-hdr.chrt  {background:linear-gradient(135deg,#7a6e43,#a89a62)}
-.card-hdr.debt  {background:linear-gradient(135deg,#34373a,#4a4d50)}
-.card-hdr h2{font-family:'Lora',serif;font-size:19px;font-weight:700;color:#fff}
+.card-hdr.bank  {background:linear-gradient(135deg,#003057,#004a85)}
+.card-hdr.family{background:linear-gradient(135deg,#b47a1e,#E5A138)}
+.card-hdr.gift  {background:linear-gradient(135deg,#1a7f5a,#27a97a)}
+.card-hdr.result{background:linear-gradient(135deg,#1e2d40,#2c3e50)}
+.card-hdr.chrt  {background:linear-gradient(135deg,#1a3a5c,#2a5f8f)}
+.card-hdr.debt  {background:linear-gradient(135deg,#1a2a3a,#24404f)}
+.card-hdr h2{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:700;color:#fff}
 .badge{margin-left:auto;font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.65);background:rgba(255,255,255,.13);padding:3px 9px;border-radius:20px;white-space:nowrap}
 .card-body{padding:22px}
 
@@ -81,10 +81,10 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 .btn-remove:hover{background:#fcc}
 .btn-remove:disabled{opacity:.25;cursor:not-allowed}
 
-.btn-add{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border:2px dashed var(--g200);border-radius:10px;background:transparent;font-family:'Roboto',sans-serif;font-size:13px;font-weight:600;color:var(--g400);cursor:pointer;width:100%;justify-content:center;transition:all .2s}
+.btn-add{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border:2px dashed var(--g200);border-radius:10px;background:transparent;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;color:var(--g400);cursor:pointer;width:100%;justify-content:center;transition:all .2s}
 .btn-add:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-p)}
-.btn-add.bank-add:hover{border-color:var(--navy);color:var(--navy);background:#efefed}
-.btn-add.family-add:hover{border-color:#7a6e43;color:#7a6e43;background:#fff9ee}
+.btn-add.bank-add:hover{border-color:var(--navy);color:var(--navy);background:#e8f0fe}
+.btn-add.family-add:hover{border-color:#b47a1e;color:#b47a1e;background:#fff9ee}
 
 /* ── GRID / FIELD ── */
 .g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;align-items:start}
@@ -93,13 +93,13 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 
 .field{display:grid;grid-template-rows:22px 40px 18px;gap:4px}
 .field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--g600);display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}
-.field input,.field select{height:40px;padding:0 12px;border:1.5px solid var(--g200);border-radius:8px;font-family:'Roboto',sans-serif;font-size:14px;color:var(--navy);background:var(--g50);outline:none;width:100%;transition:border-color .2s,box-shadow .2s}
-.field input:focus{border-color:var(--amber);background:#fff;box-shadow:0 0 0 3px rgba(187,174,123,.12)}
+.field input,.field select{height:40px;padding:0 12px;border:1.5px solid var(--g200);border-radius:8px;font-family:'Montserrat',sans-serif;font-size:14px;color:var(--navy);background:var(--g50);outline:none;width:100%;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--amber);background:#fff;box-shadow:0 0 0 3px rgba(229,161,56,.12)}
 .field input[readonly]{background:var(--g100);color:var(--g400);cursor:not-allowed}
 .hint{font-size:11px;color:var(--g400);line-height:18px;align-self:center}
 
 .toggle{display:flex;border:1.5px solid var(--g200);border-radius:8px;overflow:hidden;background:var(--g50);height:40px}
-.toggle button{flex:1;padding:0 5px;border:none;background:transparent;font-family:'Roboto',sans-serif;font-size:11.5px;font-weight:500;color:var(--g600);cursor:pointer;transition:all .18s;border-right:1px solid var(--g200);line-height:1.2}
+.toggle button{flex:1;padding:0 5px;border:none;background:transparent;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:500;color:var(--g600);cursor:pointer;transition:all .18s;border-right:1px solid var(--g200);line-height:1.2}
 .toggle button:last-child{border-right:none}
 .toggle button.an{background:var(--navy);color:#fff;font-weight:600}
 .toggle button.af{background:var(--amber);color:var(--navy);font-weight:700}
@@ -110,7 +110,7 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 .box-pill.b1{background:var(--green-l);color:var(--green)}
 .box-pill.b3{background:#f1f3f5;color:#6b7280}
 
-.info-btn{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--amber);color:var(--navy);font-size:9px;font-weight:900;cursor:pointer;border:none;font-family:'Roboto',sans-serif;flex-shrink:0}
+.info-btn{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--amber);color:var(--navy);font-size:9px;font-weight:900;cursor:pointer;border:none;font-family:'Montserrat',sans-serif;flex-shrink:0}
 .info-btn:hover{background:var(--amber-l)}
 
 /* ── DIVIDER ── */
@@ -133,9 +133,9 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 .rr.ded .rv{color:var(--green)}
 .rc:last-child .rr.ded .rv{color:#6ee7b7}
 .rr.gft .rv{color:var(--amber)}
-.rc:last-child .rr.gft .rv{color:#e4dcb8}
-.rr.ext .rv{color:#8a5a2b}
-.rc:last-child .rr.ext .rv{color:#e4dcb8}
+.rc:last-child .rr.gft .rv{color:#fcd34d}
+.rr.ext .rv{color:#b45309}
+.rc:last-child .rr.ext .rv{color:#fbbf24}
 .rr.sub .rl{padding-left:12px;color:var(--g400);font-size:12px}
 .rr.sub .rv{color:var(--g400);font-size:12px}
 .rr.inactive{opacity:.25}
@@ -153,7 +153,7 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 .si:first-child{padding-left:0}
 .si:last-child{padding-right:0}
 .si .sl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.38);white-space:nowrap}
-.si .sv{font-family:'Lora',serif;font-size:21px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.si .sv{font-family:'Montserrat',sans-serif;font-size:21px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
 .si .sv.acc{color:var(--amber-l);font-size:26px}
 .sdv{width:1px;background:rgba(255,255,255,.1);align-self:stretch;flex-shrink:0}
 
@@ -187,12 +187,12 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 @keyframes mIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:none}}
 .modal-hdr{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
 .modal-ico{width:44px;height:44px;background:var(--amber-p);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.modal h3{font-family:'Lora',serif;font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.modal h3{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
 .modal p{font-size:13.5px;color:var(--g600);line-height:1.7;margin-bottom:10px}
 .msec{background:var(--g50);border-radius:10px;padding:12px 14px;margin-bottom:10px}
 .msec .mt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);margin-bottom:6px}
 .msec p{margin-bottom:0;font-size:13px}
-.modal-close{margin-top:16px;width:100%;padding:11px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-family:'Roboto',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.modal-close{margin-top:16px;width:100%;padding:11px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
 .modal-close:hover{background:var(--navy-l)}
 .hra-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:12px}
 .hra-bl{width:105px;flex-shrink:0;color:var(--g600);font-weight:500}
@@ -204,32 +204,32 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 @media(max-width:640px){ .gift-info-grid { grid-template-columns: 1fr; } }
 .gift-info-block { border-radius: 10px; padding: 13px 15px; border: 1.5px solid; display: flex; flex-direction: column; gap: 6px; }
 .gift-info-block .gib-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
-.gift-info-block .gib-value { font-family: 'Lora', serif; font-size: 26px; font-weight: 700; line-height: 1; }
+.gift-info-block .gib-value { font-family: 'Montserrat',sans-serif; font-size: 26px; font-weight: 700; line-height: 1; }
 .gift-info-block .gib-sub { font-size: 11.5px; line-height: 1.55; }
-.gift-info-block .gib-btn { align-self: flex-start; margin-top: 4px; padding: 5px 12px; border: none; border-radius: 6px; font-family: 'Roboto', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
+.gift-info-block .gib-btn { align-self: flex-start; margin-top: 4px; padding: 5px 12px; border: none; border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
 .gift-info-block .gib-btn:hover { opacity: 0.82; }
 .gift-info-block.green { background: var(--green-l); border-color: #a7f3d0; }
 .gift-info-block.green .gib-title { color: var(--green); }
 .gift-info-block.green .gib-value { color: var(--green); }
 .gift-info-block.green .gib-sub { color: #065f46; }
 .gift-info-block.green .gib-btn { background: var(--green); color: white; }
-.gift-info-block.amber { background: var(--amber-p); border-color: #e4dcb8; }
-.gift-info-block.amber .gib-title { color: #5f5634; }
+.gift-info-block.amber { background: var(--amber-p); border-color: #fcd34d; }
+.gift-info-block.amber .gib-title { color: #92400e; }
 .gift-info-block.amber .gib-value { color: var(--amber); }
-.gift-info-block.amber .gib-sub { color: #5f5634; }
+.gift-info-block.amber .gib-sub { color: #78350f; }
 .gift-info-block.amber .gib-btn { background: var(--amber); color: var(--navy); }
-.rate-tip { background: #f4f1e6; border: 1.5px solid #e4dfcc; border-radius: 10px; padding: 13px 15px; margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px; }
+.rate-tip { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 13px 15px; margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px; }
 .rate-tip .rt-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
 .rate-tip .rt-body { flex: 1; }
-.rate-tip .rt-title { font-size: 12px; font-weight: 700; color: #5f5634; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
-.rate-tip .rt-text { font-size: 13px; color: #6b6b6b; line-height: 1.6; }
-.rate-tip .rt-text a { color: #7a6e43; font-weight: 700; text-decoration: none; border-bottom: 1.5px solid #e4dfcc; transition: border-color 0.2s; }
-.rate-tip .rt-text a:hover { border-color: #7a6e43; }
+.rate-tip .rt-title { font-size: 12px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+.rate-tip .rt-text { font-size: 13px; color: #1e3a8a; line-height: 1.6; }
+.rate-tip .rt-text a { color: #1d4ed8; font-weight: 700; text-decoration: none; border-bottom: 1.5px solid #bfdbfe; transition: border-color 0.2s; }
+.rate-tip .rt-text a:hover { border-color: #1d4ed8; }
 .footer { font-size: 11.5px; color: var(--g400); border-top: 1px solid var(--g200); }
 .footer-top { text-align: center; padding: 14px 20px; background: var(--g50); }
 .footer-disclaimer { background: var(--navy); color: rgba(255,255,255,0.75); padding: 32px 40px; }
-.footer-disclaimer .fd-site { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: var(--amber-l); margin-bottom: 14px; }
-.footer-disclaimer .fd-alert { background: rgba(187,174,123,0.15); border: 1.5px solid rgba(187,174,123,0.35); border-radius: 10px; padding: 14px 18px; margin-bottom: 22px; font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.9); }
+.footer-disclaimer .fd-site { font-family: 'Montserrat',sans-serif; font-size: 22px; font-weight: 700; color: var(--amber-l); margin-bottom: 14px; }
+.footer-disclaimer .fd-alert { background: rgba(229,161,56,0.15); border: 1.5px solid rgba(229,161,56,0.35); border-radius: 10px; padding: 14px 18px; margin-bottom: 22px; font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.9); }
 .footer-disclaimer .fd-alert strong { color: var(--amber-l); }
 .footer-disclaimer .fd-alert ul { margin: 8px 0 0 18px; }
 .footer-disclaimer .fd-alert li { margin-bottom: 5px; }
@@ -239,11 +239,11 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 .footer-disclaimer .fd-sec { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.08); }
 .footer-disclaimer .fd-sec h4 { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 7px; }
 .footer-disclaimer .fd-sec p { font-size: 11.5px; line-height: 1.65; color: rgba(255,255,255,0.65); }
-.footer-copy { text-align: center; padding: 14px; background: #34373a; font-size: 11px; color: rgba(255,255,255,0.3); }
+.footer-copy { text-align: center; padding: 14px; background: #001d38; font-size: 11px; color: rgba(255,255,255,0.3); }
 .type-tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px}
 
 .upflash{animation:flash .35s ease}
-@keyframes flash{0%{background:rgba(187,174,123,.06)}100%{}}
+@keyframes flash{0%{background:rgba(229,161,56,.06)}100%{}}
 
 @media print{body{background:#fff}.hdr-actions,.info-btn{display:none!important}.card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}.main{padding:8px}}
 </style>
@@ -252,8 +252,8 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 </head>
 <body class="fhm-tool">
 <a class="fhm-skip" href="#inhoud">Naar de inhoud</a>
-<div class="fhm-top"><div class="fhm-top-in"><span>Indicatieve berekeningen · geen advies</span><a href="berekenen.html">Familiehypotheek berekenen →</a></div></div>
-<nav class="fhm-nav" aria-label="Hoofdnavigatie"><div class="fhm-nav-in"><a class="fhm-brand" href="./" aria-label="Familiehypotheekmanager.nl — home"><img src="assets/favicon.svg" alt="" width="40" height="40"><span class="fhm-brand-t"><b>Familiehypotheek</b><i>MANAGER.NL</i></span></a><button class="fhm-burger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="fhm-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="fhm-links" id="fhm-links"><a class="fhm-link" href="./">Home</a><a class="fhm-link fhm-active" href="berekenen.html" aria-current="page">Berekenen</a><a class="fhm-link" href="overeenkomsten.html">Overeenkomsten</a><a class="fhm-link" href="kosten-uitlener.html">Kosten uitlener</a><a class="fhm-link" href="faq.html">Veelgestelde vragen</a></div></div></nav>
+<nav class="fhm-nav" aria-label="Hoofdnavigatie"><div class="fhm-nav-in"><a class="fhm-brand" href="./" aria-label="Familiehypotheekmanager.nl — home"><img src="assets/favicon.svg" alt="" width="34" height="34"><span class="fhm-brand-t"><b>Familiehypotheekmanager.nl</b><i>reken &amp; regel</i></span></a><button class="fhm-burger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="fhm-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="fhm-links" id="fhm-links"><a class="fhm-link" href="./">Home</a><a class="fhm-link fhm-active" href="berekenen.html" aria-current="page">Berekenen</a><a class="fhm-link" href="overeenkomsten.html">Overeenkomsten</a><a class="fhm-link" href="kosten-uitlener.html">Kosten uitlener</a><a class="fhm-link" href="faq.html">FAQ</a></div></div></nav>
+<div class="fhm-crumb"><div class="fhm-crumb-in"><a href="./">Home</a><span>›</span><b>Berekenen</b></div></div>
 <div id="inhoud"></div>
 
 <!-- HRA MODAL -->
@@ -348,14 +348,14 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
       <div class="gift-info-block green">
         <div class="gib-title">
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg>
-          Fiscale schenkingsvrijstelling 2026
+          Fiscale schenkingsvrijstelling 2027 (voorlopig)
         </div>
-        <div class="gib-value">€ 575 <span style="font-size:16px;font-weight:500">/mnd</span></div>
+        <div class="gib-value">€ 590 <span style="font-size:16px;font-weight:500">/mnd</span></div>
         <div class="gib-sub">
-          Jaarlijkse vrijstelling: <strong>€ 6.908</strong> (kind) · € 6.908 ÷ 12 = <strong>€ 575,67/mnd</strong><br>
-          Schenkingen binnen deze grens zijn <strong>belastingvrij</strong> — daarboven geldt schenkbelasting.
+          Jaarlijkse vrijstelling: <strong>€ 7.088</strong> (kind) · € 7.088 ÷ 12 = <strong>€ 590,67/mnd</strong><br>
+          Schenkingen binnen deze grens zijn <strong>belastingvrij</strong> — daarboven geldt schenkbelasting. Het bedrag voor 2027 is voorlopig (2026: € 6.908).
         </div>
-        <button class="gib-btn" onclick="applyGift(575, true); calculate()">Stel in op € 575/mnd</button>
+        <button class="gib-btn" onclick="applyGift(590, true); calculate()">Stel in op € 590/mnd</button>
       </div>
 
 
@@ -380,14 +380,14 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
         <label>Schenking per maand (€)</label>
         <div style="position:relative">
           <input type="number" id="gift-amount" value="0" step="50" min="0" style="padding-right:68px">
-          <button id="gift-reset-btn" onclick="resetGift()" style="display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--amber);border:none;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:700;color:var(--navy);cursor:pointer;font-family:'Roboto',sans-serif">↺ reset</button>
+          <button id="gift-reset-btn" onclick="resetGift()" style="display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--amber);border:none;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:700;color:var(--navy);cursor:pointer;font-family:'Montserrat',sans-serif">↺ reset</button>
         </div>
         <span class="hint" id="gift-hint">30% van familierente · automatisch</span>
       </div>
       <div class="field">
         <label>Per jaar (indicatief)</label>
         <input type="number" id="gift-annual" readonly value="0">
-        <span class="hint" id="gift-annual-hint">Vrijstelling 2026: max. €6.908/jr (kind)</span>
+        <span class="hint" id="gift-annual-hint">Vrijstelling 2027 (voorlopig): max. €7.088/jr (kind)</span>
       </div>
       <div class="field">
         <label>Toerekenen aan</label>
@@ -406,7 +406,7 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
   <div class="card-hdr result">
     <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
     <h2>Berekening Maandlasten</h2>
-    <span class="badge" style="background:rgba(187,174,123,.2);color:#bbae7b">Maand 1</span>
+    <span class="badge" style="background:rgba(229,161,56,.2);color:#E5A138">Maand 1</span>
   </div>
   <div class="card-body">
     <div class="result-wrap"><div class="result-grid" id="result-grid"></div></div>
@@ -467,7 +467,7 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
     <div class="debt-grid">
       <div class="debt-col">
         <div class="debt-lbl">
-          <span class="debt-dot" style="background:#5f5634"></span>
+          <span class="debt-dot" style="background:#003057"></span>
           Banklening — schuldrest
           <span class="debt-badge" id="bank-debt-start"></span>
         </div>
@@ -475,7 +475,7 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
       </div>
       <div class="debt-col">
         <div class="debt-lbl">
-          <span class="debt-dot" style="background:#bbae7b"></span>
+          <span class="debt-dot" style="background:#E5A138"></span>
           Familielening — schuldrest
           <span class="debt-badge" id="family-debt-start"></span>
         </div>
@@ -487,7 +487,7 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 </div>
 
 </div><!-- /main -->
-<section class="fhm-seo" aria-labelledby="seo-h"><div class="fhm-seo-in">
+<section class="fhm-seo" id="uitleg" aria-labelledby="seo-h"><div class="fhm-seo-in">
 <h2 id="seo-h">Familiehypotheek berekenen: zo werkt het</h2>
 <p class="fhm-seo-lead"><strong>Een familiehypotheek bereken je door de maandlast van de banklening en van de familielening bij elkaar op te tellen en daar het voordeel van de hypotheekrenteaftrek en een eventuele terugschenking van af te trekken.</strong> De rekentool hierboven doet dat per leningdeel, voor de eerste maand en voor de hele looptijd.</p>
 <div class="fhm-seo-g">
@@ -500,9 +500,9 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 <tr><td>Banklening</td><td>€ 250.000 · 4,10% · annuïtair · 30 jaar</td><td>€ 1.208,00</td></tr>
 <tr><td>Familielening</td><td>€ 50.000 · 3,50% · annuïtair · 20 jaar</td><td>€ 289,98</td></tr>
 <tr><td>Bruto maandlast</td><td>waarvan € 1.000,00 rente</td><td>€ 1.497,98</td></tr>
-<tr><td>Hypotheekrenteaftrek</td><td>35,75% over € 1.000,00 rente (Box 1)</td><td>− € 357,50</td></tr>
+<tr><td>Hypotheekrenteaftrek</td><td>35,84% over € 1.000,00 rente (Box 1)</td><td>− € 358,40</td></tr>
 <tr><td>Terugschenking</td><td>30% van de familierente, afgerond</td><td>− € 40,00</td></tr>
-<tr class="tot"><td>Netto maandlast</td><td></td><td>€ 1.100,48</td></tr>
+<tr class="tot"><td>Netto maandlast</td><td></td><td>€ 1.099,58</td></tr>
 </tbody></table></div>
 <h3>De formule</h3>
 <p>Voor een annuïtaire lening is de maandlast <code>hoofdsom × r ÷ (1 − (1 + r)<sup>−n</sup>)</code>, met <code>r</code> de maandrente (jaarrente ÷ 12) en <code>n</code> het aantal maanden. Bij een lineaire lening los je elke maand <code>hoofdsom ÷ n</code> af en betaal je rente over de resterende schuld. De netto last is de bruto last min <code>rente × belastingtarief</code> voor leningdelen in Box 1.</p>
@@ -513,7 +513,7 @@ body{font-family:'Roboto',sans-serif;background:#f9f9f8;color:var(--navy);min-he
 <li><strong>Banklening:</strong> bedrag, rente, looptijd en aflossingsvorm per leningdeel.</li>
 <li><strong>Familielening:</strong> het bedrag en de zakelijke rente die je met je familie afspreekt.</li>
 <li><strong>Renteaftrek:</strong> Box 1 of Box 3, resterende jaren aftrek (maximaal 30) en het belastingtarief.</li>
-<li><strong>Terugschenking:</strong> het maandbedrag dat je familie terugschenkt; de tool laat zien of het jaarbedrag binnen de vrijstelling van € 6.908 (2026, ouder aan kind) blijft.</li>
+<li><strong>Terugschenking:</strong> het maandbedrag dat je familie terugschenkt; de tool laat zien of het jaarbedrag binnen de vrijstelling van € 7.088 (2027, voorlopig bedrag, ouder aan kind) blijft.</li>
 <li><strong>Resultaat:</strong> netto maandlast per leningdeel en in totaal, het verloop per jaar en de schuldrest.</li>
 </ol>
 <h3>Toetsnormen 2027: hoeveel mag je lenen?</h3>
@@ -576,7 +576,7 @@ const newPart = (overrides={}) => ({
   id: ++idSeq,
   amount: 100000, rate: 4.10, term: 30,
   type: 'annuity', box: 'box1',
-  deductionYears: 30, taxRate: 35.75, extra: 0,
+  deductionYears: 30, taxRate: 35.84, extra: 0,
   ...overrides
 });
 
@@ -588,12 +588,12 @@ const S = {
 
 /* ═══════════════ MODAL ═══════════════ */
 function openModal(){
-  const bruto=1000, t1=bruto*.3575, t2=bruto*.3756;
+  const bruto=1000, t1=bruto*.3584, t2=bruto*.3802;
   document.getElementById('modal-hra-vis').innerHTML=`
     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--g400);margin-bottom:8px">Voorbeeld: €1.000 rente / maand</div>
-    <div class="hra-bar-row"><div class="hra-bl">Bruto rente</div><div class="hra-bt"><div class="hra-bf" style="width:100%;background:#5f5634">€1.000</div></div><div class="hra-bv">€1.000</div></div>
-    <div class="hra-bar-row"><div class="hra-bl">Na 35,75%</div><div class="hra-bt"><div class="hra-bf" style="width:${(bruto-t1)/10}%;background:#1a7f5a">€${Math.round(bruto-t1)}</div></div><div class="hra-bv" style="color:var(--green)">€${Math.round(bruto-t1)}</div></div>
-    <div class="hra-bar-row"><div class="hra-bl">Na 37,56%</div><div class="hra-bt"><div class="hra-bf" style="width:${(bruto-t2)/10}%;background:#27a97a">€${Math.round(bruto-t2)}</div></div><div class="hra-bv" style="color:var(--green)">€${Math.round(bruto-t2)}</div></div>
+    <div class="hra-bar-row"><div class="hra-bl">Bruto rente</div><div class="hra-bt"><div class="hra-bf" style="width:100%;background:#003057">€1.000</div></div><div class="hra-bv">€1.000</div></div>
+    <div class="hra-bar-row"><div class="hra-bl">Na 35,84%</div><div class="hra-bt"><div class="hra-bf" style="width:${(bruto-t1)/10}%;background:#1a7f5a">€${Math.round(bruto-t1)}</div></div><div class="hra-bv" style="color:var(--green)">€${Math.round(bruto-t1)}</div></div>
+    <div class="hra-bar-row"><div class="hra-bl">Na 38,02%</div><div class="hra-bt"><div class="hra-bf" style="width:${(bruto-t2)/10}%;background:#27a97a">€${Math.round(bruto-t2)}</div></div><div class="hra-bv" style="color:var(--green)">€${Math.round(bruto-t2)}</div></div>
   `;
   document.getElementById('hra-modal').classList.add('open');
 }
@@ -631,7 +631,7 @@ function printTool(){
       const fng = Math.max(0, fg.net - gOff);
       const net = Math.max(0, bg.net + fng - gOff2);
       const alt = yr%2===0 ? 'style="background:#fafbfc"' : '';
-      html += `<tr ${alt}><td style="font-weight:600">${yr}</td><td>${fmtK(bg.bruto)}</td><td>${fmtK(fg.bruto)}</td><td style="color:#1a7f5a">−${fmtK(bg.tax+fg.tax)}</td><td style="color:#8a5a2b">${tExtra>0?'+'+fmtK(tExtra):'—'}</td><td style="color:#bbae7b">${gift>0?'−'+fmtK(gift):'—'}</td><td style="font-weight:700;color:#5f5634">${fmtK(net)}</td><td style="color:#8a8a8a">${fmtK(bg.balance+fg.balance)}</td></tr>`;
+      html += `<tr ${alt}><td style="font-weight:600">${yr}</td><td>${fmtK(bg.bruto)}</td><td>${fmtK(fg.bruto)}</td><td style="color:#1a7f5a">−${fmtK(bg.tax+fg.tax)}</td><td style="color:#b45309">${tExtra>0?'+'+fmtK(tExtra):'—'}</td><td style="color:#E5A138">${gift>0?'−'+fmtK(gift):'—'}</td><td style="font-weight:700;color:#003057">${fmtK(net)}</td><td style="color:#8a9ab0">${fmtK(bg.balance+fg.balance)}</td></tr>`;
     }
     return html;
   };
@@ -640,7 +640,7 @@ function printTool(){
   const partDetail = (who) => S[who].map((p,i) => {
     const pm = loanMonthPart(p,1);
     const h  = hraP(p,pm.interest,1);
-    const col = who==='bank' ? ['#5f5634','#55585b','#6b6e70','#85888a','#9a9c9e'][i%5] : ['#8a5a2b','#bbae7b','#c9bd8e','#a89a62','#5f5634'][i%5];
+    const col = who==='bank' ? ['#003057','#1a56db','#2563eb','#0ea5e9','#0891b2'][i%5] : ['#b45309','#E5A138','#f59e0b','#d97706','#92400e'][i%5];
     const totalInterest = (() => {
       // rough total interest over full term (simplified, no extra)
       let sum=0, bal=p.amount, r=p.rate/100/12, n=p.term*12;
@@ -692,7 +692,7 @@ function printTool(){
           <table>
             ${row('Totale rente (indicatief)', fmtK(totalInterest))}
             ${row('Totaal betaald', fmtK(p.amount + totalInterest))}
-            ${p.box==='box1'&&p.deductionYears>0?row('HRA loopt t/m ca.', (2026+p.deductionYears).toString()):''}
+            ${p.box==='box1'&&p.deductionYears>0?row('HRA loopt t/m ca.', (2027+p.deductionYears).toString()):''}
             ${row('Schuld aan einde looptijd', p.type==='interest'?fmtP(p.amount):fmtP(0))}
           </table>
         </div>
@@ -714,13 +714,13 @@ function printTool(){
         </table>
       </div>
       <div class="table-card">
-        <div class="card-lbl">Fiscale vrijstelling 2026</div>
+        <div class="card-lbl">Fiscale vrijstelling 2027 (voorlopig)</div>
         <table>
-          ${row('Vrijstelling (kind)', '€ 6.908 / jaar')}
-          ${row('Vrijstelling per maand', '€ 575 / mnd')}
+          ${row('Vrijstelling (kind)', '€ 7.088 / jaar')}
+          ${row('Vrijstelling per maand', '€ 590 / mnd')}
           ${row('Uw jaarbedrag', fmtP(gift*12))}
-          ${gift*12>6908?row('Status','⚠ Boven vrijstelling','',''): row('Status','✅ Binnen vrijstelling','ded')}
-          ${gift*12<=6908?row('Benut', Math.round(gift*12/6908*100)+'% van vrijstelling'):''}
+          ${gift*12>7088?row('Status','⚠ Boven vrijstelling','',''): row('Status','✅ Binnen vrijstelling','ded')}
+          ${gift*12<=7088?row('Benut', Math.round(gift*12/7088*100)+'% van vrijstelling'):''}
         </table>
       </div>
     </div></div>` : '';
@@ -729,21 +729,21 @@ function printTool(){
   @page { size: A4 portrait; margin: 10mm 12mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; }
-  body { font-family: 'Roboto', sans-serif; color: #1e293b; background: #fff; font-size: 11px; }
+  body { font-family: 'Montserrat', sans-serif; color: #1e293b; background: #fff; font-size: 11px; }
 
   /* ── HEADER ── */
-  .rh { background: #5f5634; color: #fff; padding: 18px 24px 15px; display: flex; justify-content: space-between; align-items: flex-end; }
-  .rh h1 { font-family: 'Lora', serif; font-size: 24px; font-weight: 700; line-height: 1.05; }
+  .rh { background: #003057; color: #fff; padding: 18px 24px 15px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .rh h1 { font-family: 'Montserrat',sans-serif; font-size: 24px; font-weight: 700; line-height: 1.05; }
   .rh .sub { font-size: 9.5px; color: rgba(255,255,255,.45); margin-top: 3px; }
   .rh .meta { text-align: right; font-size: 9.5px; color: rgba(255,255,255,.45); }
-  .rh .meta strong { display: block; font-size: 12px; color: #e4dcb8; font-weight: 700; margin-bottom: 2px; }
-  .ab { height: 3px; background: #bbae7b; }
+  .rh .meta strong { display: block; font-size: 12px; color: #f4bb62; font-weight: 700; margin-bottom: 2px; }
+  .ab { height: 3px; background: #E5A138; }
   .page { width: 100%; padding: 14px 20px 20px; }
 
   /* ── SECTIONS ── */
   .sec { margin: 16px 0; }
-  .st { font-family: 'Lora', serif; font-size: 14px; font-weight: 700; color: #5f5634;
-        border-bottom: 2px solid #bbae7b; padding-bottom: 4px; margin-bottom: 10px; }
+  .st { font-family: 'Montserrat',sans-serif; font-size: 14px; font-weight: 700; color: #003057;
+        border-bottom: 2px solid #E5A138; padding-bottom: 4px; margin-bottom: 10px; }
 
   /* ── TABLES ── */
   table { width: 100%; border-collapse: collapse; }
@@ -754,10 +754,10 @@ function printTool(){
   td:last-child, th:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
   tr.sub td { color: #94a3b8; font-size: 10px; padding-left: 14px; }
   tr.ded td:last-child { color: #1a7f5a; }
-  tr.ext td:last-child { color: #8a5a2b; }
-  tr.gft td:last-child { color: #8a5a2b; }
-  tr.net td { font-weight: 700; font-size: 11.5px; border-top: 1.5px solid #5f5634; padding-top: 6px; }
-  tr.net td:last-child { color: #5f5634; font-size: 13px; }
+  tr.ext td:last-child { color: #b45309; }
+  tr.gft td:last-child { color: #b45309; }
+  tr.net td { font-weight: 700; font-size: 11.5px; border-top: 1.5px solid #003057; padding-top: 6px; }
+  tr.net td:last-child { color: #003057; font-size: 13px; }
 
   /* ── LAYOUT ── */
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -765,17 +765,17 @@ function printTool(){
   .card-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #94a3b8; margin-bottom: 6px; }
 
   /* ── SUMMARY BOX ── */
-  .sb { background: #5f5634; border-radius: 8px; padding: 12px 16px;
+  .sb { background: #003057; border-radius: 8px; padding: 12px 16px;
         display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 10px 0; }
   .sb-i .sb-l { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: rgba(255,255,255,.35); }
-  .sb-i .sb-v { font-family: 'Lora', serif; font-size: 16px; font-weight: 700;
+  .sb-i .sb-v { font-family: 'Montserrat',sans-serif; font-size: 16px; font-weight: 700;
                 color: #fff; margin-top: 2px; line-height: 1; font-variant-numeric: tabular-nums; }
-  .sb-i .sb-v.acc { color: #e4dcb8; font-size: 19px; }
+  .sb-i .sb-v.acc { color: #f4bb62; font-size: 19px; }
 
   /* ── PART CARDS — 2×2 grid instead of 1×4 ── */
   .part-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
                padding: 10px 12px; margin-bottom: 10px; page-break-inside: avoid; }
-  .part-card-title { font-family: 'Lora', serif; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .part-card-title { font-family: 'Montserrat',sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
   .part-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .part-block-inner { background: #f8fafc; border-radius: 5px; padding: 7px 9px; }
   .plbl { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px;
@@ -795,8 +795,8 @@ function printTool(){
   .badge-red   { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 10px; }
 
   /* ── DISCLAIMER / FOOTER ── */
-  .dis { background: #f4f1e6; border-left: 3px solid #bbae7b; border-radius: 0 5px 5px 0;
-         padding: 9px 12px; font-size: 9.5px; color: #5f5634; line-height: 1.65; margin-top: 16px; }
+  .dis { background: #fef6e7; border-left: 3px solid #E5A138; border-radius: 0 5px 5px 0;
+         padding: 9px 12px; font-size: 9.5px; color: #003057; line-height: 1.65; margin-top: 16px; }
   .rf  { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0;
          display: flex; justify-content: space-between; font-size: 9px; color: #94a3b8; }
 
@@ -815,8 +815,8 @@ function printTool(){
     S[who].map((p,i) => {
       if(p.box!=='box1') return `<div class="hra-block"><div class="ht" style="color:#64748b">${who==='bank'?'Bank':'Familie'} deel ${i+1}</div><div class="hv"><span class="badge-red">Box 3</span> Geen HRA-recht</div></div>`;
       const r=p.deductionYears;
-      return `<div class="hra-block"><div class="ht" style="color:${['#5f5634','#55585b','#6b6e70','#85888a','#9a9c9e','#8a5a2b','#bbae7b','#c9bd8e','#a89a62','#5f5634'][(wi*5+i)%10]}">${who==='bank'?'Bank':'Familie'} deel ${i+1}</div>
-      <div class="hv">${r>0?`<span class="badge-green">${r} jaar resterend</span><br>Aftrek t/m ca. ${2026+r}${r<p.term?' <em>(looptijd langer)</em>':''}`:
+      return `<div class="hra-block"><div class="ht" style="color:${['#003057','#1a56db','#2563eb','#0ea5e9','#0891b2','#b45309','#E5A138','#f59e0b','#d97706','#92400e'][(wi*5+i)%10]}">${who==='bank'?'Bank':'Familie'} deel ${i+1}</div>
+      <div class="hv">${r>0?`<span class="badge-green">${r} jaar resterend</span><br>Aftrek t/m ca. ${2027+r}${r<p.term?' <em>(looptijd langer)</em>':''}`:
       '<span class="badge-red">Verlopen</span><br>Geen aftrek meer'}</div></div>`;
     })
   ).join('');
@@ -849,7 +849,7 @@ function printTool(){
       <div class="sb-i"><div class="sb-l">Totale hypotheek</div><div class="sb-v">${fmtK(totalAmount('bank')+totalAmount('family'))}</div></div>
       <div class="sb-i"><div class="sb-l">Bruto / mnd</div><div class="sb-v">${fmtP(tBruto)}</div></div>
       <div class="sb-i"><div class="sb-l">HRA voordeel</div><div class="sb-v" style="color:#6ee7b7">−${fmtP(tTax)}</div></div>
-      ${tExtra>0?`<div class="sb-i"><div class="sb-l">Extra aflossing</div><div class="sb-v" style="color:#e4dcb8">+${fmtP(tExtra)}</div></div>`:'<div class="sb-i"></div>'}
+      ${tExtra>0?`<div class="sb-i"><div class="sb-l">Extra aflossing</div><div class="sb-v" style="color:#fbbf24">+${fmtP(tExtra)}</div></div>`:'<div class="sb-i"></div>'}
       <div class="sb-i"><div class="sb-l">✓ Netto / mnd</div><div class="sb-v acc">${fmtP(tNet)}</div></div>
     </div>
     <div class="two" style="margin-top:14px">
@@ -875,10 +875,10 @@ function printTool(){
         </table>
       </div>
     </div>
-    ${gift>0?`<div class="table-card" style="margin-top:14px;background:#5f5634;border-color:#5f5634">
+    ${gift>0?`<div class="table-card" style="margin-top:14px;background:#003057;border-color:#003057">
       <table>
         <tr><td style="color:rgba(255,255,255,.5);font-size:12px">Gecombineerde netto maandlast (bruto − HRA ${tExtra>0?'+ extra ':''}- schenking)</td>
-        <td style="color:#e4dcb8;font-size:18px;font-family:Lora,serif;font-weight:700">${fmtP(tNet)}</td></tr>
+        <td style="color:#f4bb62;font-size:18px;font-family:Montserrat,sans-serif;font-weight:700">${fmtP(tNet)}</td></tr>
       </table>
     </div>`:''}
   </div>
@@ -925,7 +925,7 @@ function printTool(){
     Aan de uitkomsten van deze berekening kunnen <strong>geen rechten worden ontleend</strong>.
     Hypotheekrenteaftrek (HRA) geldt alleen voor Box 1-leningen voor de aankoop of verbetering van de eigen woning.
     Een familielening vereist een schriftelijk leningscontract en jaarlijkse opgave bij de Belastingdienst.
-    De fiscale schenkingsvrijstelling 2026 bedraagt €6.908 per jaar (kind). Raadpleeg altijd een erkend hypotheek- of
+    De fiscale schenkingsvrijstelling 2027 bedraagt (voorlopig) €7.088 per jaar (kind). Raadpleeg altijd een erkend hypotheek- of
     belastingadviseur voor persoonlijk advies. Tarieven en vrijstellingen kunnen jaarlijks wijzigen.
   </div>
   <div class="rf">
@@ -943,8 +943,8 @@ function printTool(){
 }
 
 /* ═══════════════ PART COLOURS ═══════════════ */
-const BANK_COLS   = ['#5f5634','#55585b','#6b6e70','#85888a','#9a9c9e'];
-const FAMILY_COLS = ['#8a5a2b','#bbae7b','#c9bd8e','#a89a62','#5f5634'];
+const BANK_COLS   = ['#003057','#1a56db','#2563eb','#0ea5e9','#0891b2'];
+const FAMILY_COLS = ['#b45309','#E5A138','#f59e0b','#d97706','#92400e'];
 
 function partColor(who, idx){
   return who==='bank' ? BANK_COLS[idx % BANK_COLS.length] : FAMILY_COLS[idx % FAMILY_COLS.length];
@@ -1003,10 +1003,10 @@ function renderParts(who){
           <div class="field">
             <label>Belastingtarief</label>
             <div class="toggle">
-              <button class="${p.taxRate===35.75?(isBank?'an':'af'):''}" onclick="updatePart('${who}',${p.id},'taxRate',35.75)">35,75%</button>
-              <button class="${p.taxRate===37.56?(isBank?'an':'af'):''}" onclick="updatePart('${who}',${p.id},'taxRate',37.56)">37,56%</button>
+              <button class="${p.taxRate===35.84?(isBank?'an':'af'):''}" onclick="updatePart('${who}',${p.id},'taxRate',35.84)">35,84%</button>
+              <button class="${p.taxRate===38.02?(isBank?'an':'af'):''}" onclick="updatePart('${who}',${p.id},'taxRate',38.02)">38,02%</button>
             </div>
-            <span class="hint">Marginaal IB-tarief</span>
+            <span class="hint">Schijf 1 of max. aftrek 2027</span>
           </div>
           <div class="field">
             <label>Extra aflossing / mnd</label>
@@ -1107,14 +1107,14 @@ function applyGift(val, manual){
   // Annual hint: warn if over exemption limit
   const annHint = document.getElementById('gift-annual-hint');
   if(annHint){
-    const LIMIT = 6908;
+    const LIMIT = 7088;
     if(annual > LIMIT){
-      annHint.innerHTML = `<span style="color:var(--red);font-weight:700">⚠ €${Math.round(annual).toLocaleString('nl-NL')} &gt; vrijstelling €6.908 — schenkbelasting mogelijk</span>`;
+      annHint.innerHTML = `<span style="color:var(--red);font-weight:700">⚠ €${Math.round(annual).toLocaleString('nl-NL')} &gt; vrijstelling €7.088 — schenkbelasting mogelijk</span>`;
     } else if(annual > 0) {
       const pct = Math.round(annual/LIMIT*100);
-      annHint.innerHTML = `Vrijstelling 2026: €6.908/jr &middot; <strong style="color:var(--green)">${pct}% benut</strong>`;
+      annHint.innerHTML = `Vrijstelling 2027 (voorlopig): €7.088/jr &middot; <strong style="color:var(--green)">${pct}% benut</strong>`;
     } else {
-      annHint.textContent = 'Vrijstelling 2026: max. €6.908/jr (kind)';
+      annHint.textContent = 'Vrijstelling 2027 (voorlopig): max. €7.088/jr (kind)';
     }
   }
   const hint = document.getElementById('gift-hint');
@@ -1208,7 +1208,7 @@ function calculate(){
     const net = Math.max(0, pm.total - h);
     const isB = who==='bank';
     const col = partColor(who, i);
-    const tag_type = `<span class="type-tag" style="background:${isB?'#efefed':'#f4f1e6'};color:${isB?'#55585b':'#7a6e43'}">${typeLabel(p.type)}</span>`;
+    const tag_type = `<span class="type-tag" style="background:${isB?'#e8f0fe':'#fff4e0'};color:${isB?'#1a56db':'#b47a1e'}">${typeLabel(p.type)}</span>`;
     const tag_box  = `<span class="box-pill ${p.box==='box1'?'b1':'b3'}">${p.box==='box1'?'Box 1':'Box 3'}</span>`;
     return `<div class="rc">
       <h3 style="color:${col}">${isB?'🏦':'👨‍👩‍👧'} ${who==='bank'?'Bank':'Familie'} deel ${i+1}</h3>
@@ -1231,7 +1231,7 @@ function calculate(){
     const giftShow = isLast && gTgt==='family' && gift>0;
     const net = isLast ? Math.max(0, fNetG - (S.family.slice(0,i).reduce((s,pp)=>{ const m2=loanMonthPart(pp,1); return s+m2.total-hraP(pp,m2.interest,1); },0))) : Math.max(0, pm.total-h);
     const col = partColor('family', i);
-    const tag_type = `<span class="type-tag" style="background:#f4f1e6;color:#7a6e43">${typeLabel(p.type)}</span>`;
+    const tag_type = `<span class="type-tag" style="background:#fff4e0;color:#b47a1e">${typeLabel(p.type)}</span>`;
     const tag_box  = `<span class="box-pill ${p.box==='box1'?'b1':'b3'}">${p.box==='box1'?'Box 1':'Box 3'}</span>`;
     return `<div class="rc">
       <h3 style="color:${col}">👨‍👩‍👧 Familie deel ${i+1}</h3>
@@ -1251,7 +1251,7 @@ function calculate(){
     const h  = hraP(p, pm.interest, 1);
     const net = Math.max(0, pm.total - h);
     const col = partColor('bank', i);
-    const tag_type = `<span class="type-tag" style="background:#efefed;color:#55585b">${typeLabel(p.type)}</span>`;
+    const tag_type = `<span class="type-tag" style="background:#e8f0fe;color:#1a56db">${typeLabel(p.type)}</span>`;
     const tag_box  = `<span class="box-pill ${p.box==='box1'?'b1':'b3'}">${p.box==='box1'?'Box 1':'Box 3'}</span>`;
     return `<div class="rc">
       <h3 style="color:${col}">🏦 Bank deel ${i+1}</h3>
@@ -1287,9 +1287,9 @@ function calculate(){
     <div class="si"><div class="sl">Bruto / mnd</div><div class="sv">${fmt(tBruto)}</div></div>
     <div class="sdv"></div>
     <div class="si"><div class="sl">HRA voordeel</div><div class="sv" style="color:#6ee7b7">−${fmt(tTax)}</div></div>
-    ${tExtra>0?`<div class="sdv"></div><div class="si"><div class="sl">Extra aflossing</div><div class="sv" style="color:#e4dcb8">+${fmt(tExtra)}</div></div>`:''}
+    ${tExtra>0?`<div class="sdv"></div><div class="si"><div class="sl">Extra aflossing</div><div class="sv" style="color:#fbbf24">+${fmt(tExtra)}</div></div>`:''}
     <div class="sdv"></div>
-    <div class="si"><div class="sl">Terugschenking</div><div class="sv" style="color:#e4dcb8">−${fmt(gift)}</div></div>
+    <div class="si"><div class="sl">Terugschenking</div><div class="sv" style="color:#fcd34d">−${fmt(gift)}</div></div>
     <div class="sdv"></div>
     <div class="si"><div class="sl">✓ Netto / mnd</div><div class="sv acc">${fmt(tNet)}</div></div>
   `;
@@ -1303,7 +1303,7 @@ function calculate(){
       yh+=`<div class="yblock" style="border-color:${col}20">
         <div class="yt" style="color:${col}">${who==='bank'?'🏦 Bank':'👨‍👩‍👧 Familie'} deel ${i+1}</div>
         <div class="yn">${r>0
-          ?`<span class="ybadge">${r} jr resterend</span> Aftrek t/m ca. ${2026+r}.${r<p.term?' <em>Looptijd langer dan aftrek.</em>':''}`
+          ?`<span class="ybadge">${r} jr resterend</span> Aftrek t/m ca. ${2027+r}.${r<p.term?' <em>Looptijd langer dan aftrek.</em>':''}`
           :`<span class="ybadge exp">Verlopen</span> Geen HRA meer.`}
         </div>
       </div>`;
@@ -1362,46 +1362,46 @@ function renderCharts(){
   document.getElementById('family-debt-start').textContent = fmtK(totalAmount('family'));
 
   document.getElementById('chart-legend').innerHTML=`
-    <div class="leg-item"><div class="leg-dot" style="background:#5f5634"></div>Banklening netto</div>
-    <div class="leg-item"><div class="leg-dot" style="background:#bbae7b"></div>Familielening netto</div>
-    <div class="leg-item"><div class="leg-dot" style="background:#a8553a;opacity:.8"></div>Totale netto last</div>`;
+    <div class="leg-item"><div class="leg-dot" style="background:#003057"></div>Banklening netto</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#E5A138"></div>Familielening netto</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#7c3aed;opacity:.8"></div>Totale netto last</div>`;
 
   const baseOpts=(labels,titleColor)=>({
     responsive:true,maintainAspectRatio:false,
     interaction:{mode:'index',intersect:false},
-    plugins:{legend:{display:false},tooltip:{backgroundColor:'#34373a',titleColor,bodyColor:'rgba(255,255,255,.85)',padding:11,cornerRadius:10,
+    plugins:{legend:{display:false},tooltip:{backgroundColor:'#1e2d40',titleColor,bodyColor:'rgba(255,255,255,.85)',padding:11,cornerRadius:10,
       callbacks:{label:c=>` ${c.dataset.label}: ${fmtK(c.parsed.y)}`}}},
     scales:{
-      x:{grid:{display:false},ticks:{font:{size:10,family:'Roboto'},color:'#8a8a8a',callback:tickCb(labels)}},
-      y:{grid:{color:'rgba(0,0,0,.04)'},min:0,ticks:{font:{size:10,family:'Roboto'},color:'#8a8a8a',callback:fmtK}}
+      x:{grid:{display:false},ticks:{font:{size:10,family:'Montserrat'},color:'#8a9ab0',callback:tickCb(labels)}},
+      y:{grid:{color:'rgba(0,0,0,.04)'},min:0,ticks:{font:{size:10,family:'Montserrat'},color:'#8a9ab0',callback:fmtK}}
     }
   });
 
   if(chartMain) chartMain.destroy();
   chartMain=new Chart(document.getElementById('the-chart').getContext('2d'),{
     data:{labels,datasets:[
-      {type:'bar',label:'Banklening netto',data:dBank,backgroundColor:'rgba(52,55,58,.82)',borderRadius:3,stack:'s',order:2},
-      {type:'bar',label:'Familielening netto',data:dFamily,backgroundColor:'rgba(187,174,123,.80)',borderRadius:3,stack:'s',order:2},
-      {type:'line',label:'Totale netto last',data:dNet,borderColor:'#a8553a',backgroundColor:'rgba(168,85,58,.05)',borderWidth:2.5,pointRadius:2,pointBackgroundColor:'#a8553a',fill:false,tension:.3,order:1}
+      {type:'bar',label:'Banklening netto',data:dBank,backgroundColor:'rgba(0,48,87,.80)',borderRadius:3,stack:'s',order:2},
+      {type:'bar',label:'Familielening netto',data:dFamily,backgroundColor:'rgba(229,161,56,.80)',borderRadius:3,stack:'s',order:2},
+      {type:'line',label:'Totale netto last',data:dNet,borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,.05)',borderWidth:2.5,pointRadius:2,pointBackgroundColor:'#7c3aed',fill:false,tension:.3,order:1}
     ]},
-    options:{...baseOpts(labels,'#bbae7b'),scales:{
-      x:{stacked:true,grid:{display:false},ticks:{font:{size:10,family:'Roboto'},color:'#8a8a8a',callback:tickCb(labels)}},
-      y:{stacked:true,grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:10,family:'Roboto'},color:'#8a8a8a',callback:fmtK}}
+    options:{...baseOpts(labels,'#E5A138'),scales:{
+      x:{stacked:true,grid:{display:false},ticks:{font:{size:10,family:'Montserrat'},color:'#8a9ab0',callback:tickCb(labels)}},
+      y:{stacked:true,grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:10,family:'Montserrat'},color:'#8a9ab0',callback:fmtK}}
     }}
   });
 
   if(chartBankDebt) chartBankDebt.destroy();
   chartBankDebt=new Chart(document.getElementById('chart-bank-debt').getContext('2d'),{
     type:'line',
-    data:{labels:labelsB,datasets:[{label:'Schuldrest banklening',data:debtB,borderColor:'#5f5634',backgroundColor:'rgba(95,86,52,.08)',borderWidth:2.5,pointRadius:2,fill:true,tension:.2}]},
-    options:baseOpts(labelsB,'#e4dcb8')
+    data:{labels:labelsB,datasets:[{label:'Schuldrest banklening',data:debtB,borderColor:'#003057',backgroundColor:'rgba(0,48,87,.08)',borderWidth:2.5,pointRadius:2,fill:true,tension:.2}]},
+    options:baseOpts(labelsB,'#6eb4ff')
   });
 
   if(chartFamilyDebt) chartFamilyDebt.destroy();
   chartFamilyDebt=new Chart(document.getElementById('chart-family-debt').getContext('2d'),{
     type:'line',
-    data:{labels:labelsF,datasets:[{label:'Schuldrest familielening',data:debtF,borderColor:'#bbae7b',backgroundColor:'rgba(187,174,123,.08)',borderWidth:2.5,pointRadius:2,fill:true,tension:.2}]},
-    options:baseOpts(labelsF,'#bbae7b')
+    data:{labels:labelsF,datasets:[{label:'Schuldrest familielening',data:debtF,borderColor:'#E5A138',backgroundColor:'rgba(229,161,56,.08)',borderWidth:2.5,pointRadius:2,fill:true,tension:.2}]},
+    options:baseOpts(labelsF,'#E5A138')
   });
 }
 
@@ -1423,7 +1423,7 @@ function renderAvgRateBlock(){
     + BANK_RATES.map(b=>b.name+' '+b.rate.toFixed(2).replace('.',',')+'%').join(' &middot; ') + ').<br>'
     + 'De Belastingdienst eist een <strong>zakelijke (marktconforme) rente</strong> bij een familielening. '
     + 'Controleer actuele tarieven via '
-    + '<a href="https://www.hypotheekrente.nl" target="_blank" rel="noopener" style="color:#7a6e43;font-weight:700;border-bottom:1.5px solid #e4dfcc;text-decoration:none">hypotheekrente.nl ↗</a>.';
+    + '<a href="https://www.hypotheekrente.nl" target="_blank" rel="noopener" style="color:#1d4ed8;font-weight:700;border-bottom:1.5px solid #bfdbfe;text-decoration:none">hypotheekrente.nl ↗</a>.';
 }
 
 function applyAvgRate(){
@@ -1447,7 +1447,7 @@ applyGift(calcDefaultGift(), false);
 calculate();
 </script>
 <section class="fhm-share" aria-label="Deel deze pagina"><div class="fhm-share-in"><div class="fhm-share-t">Deel deze pagina<small>Handig voor familie, je adviseur of je netwerk.</small></div><div class="fhm-share-b"><a class="fhm-sb" data-share="whatsapp" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.080-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.830-.200-.480-.400-.420-.560-.420h-.470c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.740 2.650 4.210 3.720.590.250 1.050.400 1.410.520.590.190 1.130.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.100-.220-.160-.470-.290z"/></svg><span>WhatsApp</span></a><a class="fhm-sb" data-share="linkedin" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM3 9.750h4V21H3zM9.500 9.750h3.800v1.550h.06c.530-1 1.830-1.850 3.640-1.850 3.900 0 4.500 2.400 4.500 5.700V21h-4v-5.200c0-1.250-.020-2.850-1.750-2.850s-2 1.350-2 2.750V21h-4z"/></svg><span>LinkedIn</span></a><a class="fhm-sb" data-share="facebook" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-7.500h2.600l.4-3h-3V8.600c0-.870.250-1.460 1.500-1.460h1.600V4.450A21 21 0 0 0 14.270 4.300c-2.300 0-3.870 1.400-3.870 3.980v2.220H7.800v3h2.600V21z"/></svg><span>Facebook</span></a><button class="fhm-sb" type="button" data-share="instagram" aria-label="Delen via Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></button><a class="fhm-sb" data-share="x" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.750 3h3.070l-6.700 7.660L22 21h-6.170l-4.830-6.320L5.470 21H2.400l7.170-8.200L2 3h6.330l4.370 5.780zm-1.080 16.170h1.700L7.400 4.740H5.580z"/></svg><span>X</span></a><a class="fhm-sb" data-share="email" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg><span>E-mail</span></a><button class="fhm-sb fhm-wide" type="button" data-share="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.500a4 4 0 0 0 5.660 0l3-3a4 4 0 0 0-5.660-5.660l-1 1"/><path d="M14 10.500a4 4 0 0 0-5.660 0l-3 3a4 4 0 0 0 5.660 5.660l1-1"/></svg><span>Kopieer link</span></button><button class="fhm-sb fhm-wide" type="button" data-share="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M5 12v6.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V12"/></svg><span>Meer…</span></button></div></div></section>
-<footer class="fhm-foot"><div class="fhm-foot-in"><a href="./">Home</a><a href="berekenen.html">Berekenen</a><a href="overeenkomsten.html">Overeenkomsten</a><a href="kosten-uitlener.html">Kosten uitlener</a><a href="faq.html">Veelgestelde vragen</a><span class="fhm-foot-c">© 2026 Familiehypotheekmanager.nl · Indicatief, geen advies</span></div></footer>
+<footer class="fhm-foot"><div class="fhm-foot-in"><div class="fhm-fgrid"><div><a class="fhm-fmerk" href="./"><img src="assets/favicon.svg" alt="" width="30" height="30">Familiehypotheekmanager.nl</a><p>Gratis rekentools en modelovereenkomsten voor de familiehypotheek. Alles wordt in je eigen browser berekend.</p><p class="fhm-fknop"><a href="berekenen.html">Familiehypotheek berekenen</a><a href="faq.html">Veelgestelde vragen</a></p></div><div class="fhm-fcol"><h3>Tools</h3><a href="berekenen.html">Familiehypotheek berekenen</a><a href="berekenen.html#toets-2027">Inkomenstoets 2027</a><a href="overeenkomsten.html">Overeenkomsten maken</a><a href="kosten-uitlener.html">Kosten voor de uitlener</a></div><div class="fhm-fcol"><h3>Uitleg</h3><a href="./">Wat is een familiehypotheek?</a><a href="berekenen.html#uitleg">Zo werkt de berekening</a><a href="faq.html">Veelgestelde vragen</a></div><div class="fhm-fcol"><h3>Normen 2027</h3><a href="berekenen.html#toets-2027">Leennormen en NHG</a><a href="kosten-uitlener.html">Box 3 voor de uitlener</a><a href="overeenkomsten.html">Schenkingsvrijstellingen</a></div></div><div class="fhm-fdisc"><b>Let op:</b> experimentele (AI-)tools. Uitkomsten zijn indicatief en geen financieel, fiscaal of juridisch advies. Laat berekeningen en overeenkomsten controleren door een erkend adviseur, fiscalist of notaris.<p class="fhm-fcopy">© 2026 Familiehypotheekmanager.nl</p></div></div></footer>
 <script src="assets/normen-2027.js"></script>
 <script src="assets/toets-2027.js"></script>
 <script src="assets/site.js" defer></script>
