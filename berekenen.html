@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Familiehypotheek berekenen: gratis rekentool met toetsnormen 2027 | Familiehypotheekmanager.nl</title>
+<script src="assets/euro.js"></script>
 <meta name="description" content="Familiehypotheek berekenen? Gratis rekentool: banklening en familielening per leningdeel, renteaftrek, terugschenking en een inkomenstoets met de leennormen 2027. Indicatief.">
 <link rel="canonical" href="https://familiehypotheekmanager.nl/berekenen.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -379,14 +380,14 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       <div class="field">
         <label>Schenking per maand (€)</label>
         <div style="position:relative">
-          <input type="number" id="gift-amount" value="0" step="50" min="0" style="padding-right:68px">
+          <input type="text" inputmode="decimal" autocomplete="off" data-euro id="gift-amount" value="0" step="50" min="0" style="padding-right:68px">
           <button id="gift-reset-btn" onclick="resetGift()" style="display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--amber);border:none;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:700;color:var(--navy);cursor:pointer;font-family:'Montserrat',sans-serif">↺ reset</button>
         </div>
         <span class="hint" id="gift-hint">30% van familierente · automatisch</span>
       </div>
       <div class="field">
         <label>Per jaar (indicatief)</label>
-        <input type="number" id="gift-annual" readonly value="0">
+        <input type="text" inputmode="decimal" autocomplete="off" data-euro id="gift-annual" readonly value="0">
         <span class="hint" id="gift-annual-hint">Vrijstelling 2027 (voorlopig): max. €7.088/jr (kind)</span>
       </div>
       <div class="field">
@@ -973,7 +974,7 @@ function renderParts(who){
       </div>
       <div class="part-body">
         <div class="g4">
-          <div class="field"><label>Leningbedrag</label><input type="number" value="${p.amount}" step="1000" min="0" oninput="updatePart('${who}',${p.id},'amount',this.value)"></div>
+          <div class="field"><label>Leningbedrag</label><input type="text" inputmode="decimal" autocomplete="off" data-euro value="${p.amount}" step="1000" min="0" oninput="updatePart('${who}',${p.id},'amount',this.value)"></div>
           <div class="field"><label>Rente (% p.j.)</label><input type="number" value="${p.rate}" step="0.01" min="0" max="20" oninput="updatePart('${who}',${p.id},'rate',this.value)"></div>
           <div class="field"><label>Looptijd (jaren)</label><input type="number" value="${p.term}" step="1" min="1" max="40" oninput="updatePart('${who}',${p.id},'term',this.value)"></div>
           <div class="field">
@@ -1010,7 +1011,7 @@ function renderParts(who){
           </div>
           <div class="field">
             <label>Extra aflossing / mnd</label>
-            <input type="number" value="${p.extra}" step="50" min="0" oninput="updatePart('${who}',${p.id},'extra',this.value)">
+            <input type="text" inputmode="decimal" autocomplete="off" data-euro value="${p.extra}" step="50" min="0" oninput="updatePart('${who}',${p.id},'extra',this.value)">
             <span class="hint">Boetevrij extra aflossen</span>
           </div>
         </div>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Overeenkomst familielening en schenking maken (model) | Familiehypotheekmanager.nl</title>
+<script src="assets/euro.js"></script>
 <meta name="description" content="Maak een modelovereenkomst voor een familielening, eenmalige schenking of periodieke schenking tussen ouder en kind, met clausules en een informatiebijlage. Geen juridisch advies.">
 <link rel="canonical" href="https://familiehypotheekmanager.nl/overeenkomsten.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -493,7 +494,7 @@ body {
       <div class="form-grid">
         <div class="form-group">
           <label>Hoofdsom (€) <span class="required">*</span></label>
-          <input type="number" id="l-bedrag" placeholder="bijv. 75000" min="0">
+          <input type="text" inputmode="decimal" autocomplete="off" data-euro id="l-bedrag" placeholder="bijv. 75.000" min="0">
         </div>
         <div class="form-group">
           <label>Datum van uitkering</label>
@@ -598,11 +599,11 @@ body {
           </div>
           <div class="form-group">
             <label>Waarde onderpand (taxatie, €)</label>
-            <input type="number" id="l-onderpand-waarde" placeholder="bijv. 350000">
+            <input type="text" inputmode="decimal" autocomplete="off" data-euro id="l-onderpand-waarde" placeholder="bijv. 350.000">
           </div>
           <div class="form-group">
             <label>Hypotheeksom (€)</label>
-            <input type="number" id="l-hypotheeksom" placeholder="bijv. 100000">
+            <input type="text" inputmode="decimal" autocomplete="off" data-euro id="l-hypotheeksom" placeholder="bijv. 100.000">
           </div>
         </div>
       </div>
@@ -683,7 +684,7 @@ body {
       <div class="form-grid">
         <div class="form-group">
           <label>Geschonken bedrag (€) <span class="required">*</span></label>
-          <input type="number" id="e-bedrag" placeholder="bijv. 25000" min="0">
+          <input type="text" inputmode="decimal" autocomplete="off" data-euro id="e-bedrag" placeholder="bijv. 25.000" min="0">
         </div>
         <div class="form-group">
           <label>Betaaldatum</label>
@@ -776,7 +777,7 @@ body {
       <div class="form-grid">
         <div class="form-group">
           <label>Jaarlijks bedrag (€) <span class="required">*</span></label>
-          <input type="number" id="p-bedrag" placeholder="bijv. 6000" min="0">
+          <input type="text" inputmode="decimal" autocomplete="off" data-euro id="p-bedrag" placeholder="bijv. 6.000" min="0">
         </div>
         <div class="form-group">
           <label>Ingangsdatum overeenkomst</label>
