@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Overeenkomst familielening en schenking maken (model) | Familiehypotheekmanager.nl</title>
-<script src="assets/euro.js?v=20261219c"></script>
+<script src="assets/euro.js?v=20261219d"></script>
 <meta name="description" content="Maak een modelovereenkomst voor een familielening, eenmalige schenking of periodieke schenking tussen ouder en kind, met clausules en een informatiebijlage. Geen juridisch advies.">
 <link rel="canonical" href="https://familiehypotheekmanager.nl/overeenkomsten.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -357,7 +357,7 @@ body {
   .no-print { display: none !important; }
 }
 </style>
-<link rel="stylesheet" href="assets/site.css?v=20261219c">
+<link rel="stylesheet" href="assets/site.css?v=20261219d">
 </head>
 <body class="fhm-tool">
 <a class="fhm-skip" href="#inhoud">Naar de inhoud</a>
@@ -655,7 +655,7 @@ body {
         <button class="btn btn-cta" id="l-print-btn">📄 Genereer Leningsovereenkomst</button>
       </div>
 
-      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> Dit is een modelovereenkomst met uitsluitend informatief karakter. Voor leningen boven €10.000 of met hypotheekrecht is notarieel advies vereist. De rente dient zakelijk te zijn. Controleer de fiscale classificatie (Box 1 / Box 3) met een belastingadviseur.</div>
+      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> Dit is een modelovereenkomst met uitsluitend informatief karakter. Voor een lening met hypotheekrecht is een notariële akte verplicht; bij een onderhandse lening is controle door een notaris of fiscalist aan te raden. De rente dient zakelijk te zijn. Controleer de fiscale classificatie (Box 1 / Box 3) met een belastingadviseur.</div>
     </div>
 
     <!-- ===== TAB 2: EENMALIGE SCHENKING ===== -->
@@ -730,7 +730,7 @@ body {
       <div class="check-group">
         <div class="check-option" id="co-e-koude">
           <input type="checkbox" id="e-koude" checked>
-          <label for="e-koude">Clausule koude uitsluiting <small>Geschonken bedrag valt buiten elke gemeenschap van goederen (huidig en toekomstig)</small></label>
+          <label for="e-koude">Uitsluitingsclausule <small>Geschonken bedrag valt buiten elke gemeenschap van goederen (huidig en toekomstig)</small></label>
         </div>
         <div class="check-option" id="co-e-inbreng">
           <input type="checkbox" id="e-inbreng">
@@ -767,10 +767,10 @@ body {
     <div class="tab-panel" id="tab-periodiek">
 
       <div class="info-box">
-        <strong>🔁 Periodieke schenking (≥ 5 jaar)</strong> — Een vaste jaarlijkse uitkering voor minimaal 5 jaar, die eindigt bij overlijden van de schenker, is <strong>vrijgesteld van schenkbelasting</strong> op grond van art. 33 sub 12 Successiewet 1956. Maximum vrijstelling: <strong>€ 250.000 totaal</strong> over de gehele looptijd (per 2023). Notariële akte is niet verplicht, maar wél aanbevolen.
+        <strong>🔁 Periodieke schenking</strong> — Voor een periodieke schenking van ouder aan kind bestaat <strong>geen aparte vrijstelling</strong> van schenkbelasting. Wie zich in één overeenkomst verplicht tot meerdere jaarlijkse termijnen, schenkt in beginsel in één keer het recht op al die termijnen. De Belastingdienst waardeert dat recht op de contante waarde volgens wettelijke forfaits; daarop gaat alleen de vrijstelling van dat ene jaar af. Er kan dus direct schenkbelasting verschuldigd zijn, ook als elke termijn onder de jaarlijkse vrijstelling blijft.
       </div>
       <div class="warning-box">
-        <strong>⚠️ Juridisch advies aanbevolen:</strong> De constructie van een periodieke schenking in combinatie met een familielening kent fiscale en juridische nuances, met name in de toepassing van de Successiewet (SW) versus de Wet IB. Laat de overeenkomst altijd controleren door een notaris of fiscalist.
+        <strong>⚠️ Laat dit vooraf toetsen:</strong> Wil je elk jaar de jaarlijkse vrijstelling benutten, dan is een vrijwillige, telkens nieuwe schenking per jaar meestal de eenvoudigere route. Een vooraf vastgelegde koppeling tussen rentebetaling en (terug)schenking kan bovendien de renteaftrek in gevaar brengen. Laat de overeenkomst controleren door een notaris of fiscalist.
       </div>
 
       <div class="section-label">Periodieke schenking</div>
@@ -792,12 +792,12 @@ body {
           <input type="text" id="p-jaarlijkse-datum" placeholder="bijv. 1 januari">
         </div>
         <div class="form-group">
-          <label>Einddatum (min. 5 jaar na ingangsdatum)</label>
+          <label>Einddatum</label>
           <input type="date" id="p-einddatum">
         </div>
         <div class="form-group">
           <label>Looptijd (jaren)</label>
-          <input type="number" id="p-looptijd" placeholder="bijv. 5" min="5">
+          <input type="number" id="p-looptijd" placeholder="bijv. 5" min="1">
         </div>
         <div class="form-group">
           <label>IBAN begiftigde</label>
@@ -827,7 +827,7 @@ body {
       <div class="check-group">
         <div class="check-option" id="co-p-koude">
           <input type="checkbox" id="p-koude" checked>
-          <label for="p-koude">Clausule koude uitsluiting <small>Alle ontvangen bedragen vallen buiten elke gemeenschap van goederen</small></label>
+          <label for="p-koude">Uitsluitingsclausule <small>Alle ontvangen bedragen vallen buiten elke gemeenschap van goederen</small></label>
         </div>
         <div class="check-option" id="co-p-inbreng">
           <input type="checkbox" id="p-inbreng">
@@ -857,7 +857,7 @@ body {
         <button class="btn btn-cta" id="p-print-btn">📄 Genereer Periodieke Schenkingsovereenkomst</button>
       </div>
 
-      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> De vrijstelling periodieke gift vereist een vaste looptijd van minimaal 5 jaar en beëindiging bij overlijden schenker. Maximum vrijstelling: € 250.000 totaal. Bij overlijden vóór verstrijken 5 jaar: reeds betaalde termijnen zijn vrijgesteld. Overleg met notaris aanbevolen.</div>
+      <div class="disclaimer">⚠️ <strong>Disclaimer:</strong> Modelovereenkomst. Er bestaat geen aparte schenkbelastingvrijstelling voor periodieke schenkingen tussen ouder en kind; het recht op de termijnen kan in één keer worden belast tegen de contante waarde. Laat de fiscale gevolgen vooraf berekenen door een notaris of fiscalist.</div>
     </div>
 
     <!-- ===== TAB 4: INFORMATIEBIJLAGE ===== -->
@@ -883,10 +883,10 @@ body {
               <tr><td>Jaarlijkse vrijstelling ouder → kind</td><td class="highlight-td">€ 7.088</td><td>Altijd, elk jaar opnieuw</td></tr>
               <tr><td>Eenmalig verhoogde vrijstelling (vrij)</td><td class="highlight-td">€ 33.991</td><td>Kind 18–40 jaar, eenmalig in leven</td></tr>
               <tr><td>Eenmalig verhoogde vrijstelling (studie)</td><td class="highlight-td">€ 70.804</td><td>Kind 18–40 jr, notarieel, dure studie</td></tr>
-              <tr><td>Periodieke gift (≥ 5 jaar)</td><td class="highlight-td">Vrijgesteld SW*</td><td>Max. € 250.000 totaal, vast bedrag, eindigt bij overlijden</td></tr>
+              <tr><td>Periodieke schenking (meerdere jaren)</td><td class="highlight-td">Geen aparte vrijstelling*</td><td>Recht op de termijnen wordt in beginsel in één keer belast (contante waarde); alleen de vrijstelling van dat jaar gaat eraf</td></tr>
             </tbody>
           </table>
-          <p style="font-size:12px; color:#4A4A4A; margin-top:8px;">* Vrijgesteld op grond van art. 33 sub 12 Successiewet 1956. Raadpleeg een notaris of fiscalist voor de exacte toepassingsvereisten.</p>
+          <p style="font-size:12px; color:#4A4A4A; margin-top:8px;">* De „periodieke gift” met een looptijd van minimaal 5 jaar is een regeling voor de giftenaftrek in de inkomstenbelasting bij giften aan goede doelen, niet voor schenkingen aan kinderen.</p>
 
           <div class="warning-box" style="margin-top:16px;">
             <strong>📋 Samentelregel:</strong> Schenkingen van beide ouders worden samengeteld voor de vrijstelling. Heeft uw partner in hetzelfde kalenderjaar ook geschonken? Dan geldt de vrijstelling gezamenlijk.
@@ -925,7 +925,7 @@ body {
             </tbody>
           </table>
           <div class="warning-box" style="margin-top:16px;">
-            <strong>⚠️ Opgaveformulier IB-overeenkomsten:</strong> Voor Box 1 eigenwoningschuld bij familieleningen moet de geldnemer de leninggegevens doorgeven via het <em>Opgaaf lening eigen woning</em> formulier bij de aangifte IB.
+            <strong>⚠️ Lening doorgeven:</strong> Bij een eigenwoningschuld in Box 1 die bij familie is afgesloten, moet de geldnemer de gegevens van de lening en de geldgever invullen in de aangifte inkomstenbelasting. Zonder die opgave is de rente niet aftrekbaar.
           </div>
         </div>
       </div>
@@ -933,33 +933,32 @@ body {
       <div class="info-section">
         <div class="info-section-header" data-info="periodiek">
           <span>🔁</span><h3>Periodieke Schenking — Spelregels</h3>
-          <span class="badge">SW Vrijgesteld</span>
+          <span class="badge">Let op</span>
         </div>
         <div class="info-section-body" id="info-periodiek">
           <table class="info-table">
             <thead><tr><th>Vereiste</th><th>Uitleg</th></tr></thead>
             <tbody>
-              <tr><td>Minimale looptijd</td><td><strong>5 aaneengesloten jaren</strong></td></tr>
-              <tr><td>Vaste periodieke uitkering</td><td>Elk jaar hetzelfde bedrag (indexatie mogelijk maar riskant)</td></tr>
-              <tr><td>Eindiging bij overlijden</td><td>Overeenkomst <strong>moet</strong> eindigen bij overlijden schenker (wettelijk vereiste)</td></tr>
-              <tr><td>Schriftelijke overeenkomst</td><td>Onderhands mag (notarieel niet verplicht, wel aanbevolen)</td></tr>
-              <tr><td>Wettelijke grondslag (SW)</td><td>Art. 33 sub 12 Successiewet 1956 — vrijstelling schenkbelasting</td></tr>
-              <tr><td>Maximum vrijstelling</td><td><strong>€ 250.000 totaal</strong> per schenker per begiftigde (over gehele looptijd)</td></tr>
-              <tr><td>Overlijden vóór 5 jaar</td><td>Betaalde termijnen: vrijgesteld. Resterende termijnen: schuld nalatenschap in aangifte erfbelasting.</td></tr>
+              <tr><td>Geen aparte vrijstelling</td><td>Voor periodieke schenkingen van ouder aan kind geldt <strong>geen eigen vrijstelling</strong> van schenkbelasting.</td></tr>
+              <tr><td>Belastingmoment</td><td>Het recht op alle termijnen wordt in beginsel in één keer geschonken en belast tegen de contante waarde (wettelijke forfaits).</td></tr>
+              <tr><td>Vrijstelling</td><td>Alleen de vrijstelling van het jaar van schenken gaat van die waarde af.</td></tr>
+              <tr><td>Alternatief</td><td>Elk jaar opnieuw vrijwillig schenken binnen de jaarlijkse vrijstelling, zonder verplichting vooraf.</td></tr>
+              <tr><td>Overlijden schenker</td><td>Leg vast of de verplichting eindigt bij overlijden; anders is het restant een schuld van de nalatenschap.</td></tr>
+              <tr><td>Vorm</td><td>Onderhands kan; laat de fiscale gevolgen vooraf berekenen door een notaris of fiscalist.</td></tr>
             </tbody>
           </table>
           <div class="warning-box" style="margin-top:16px;">
-            <strong>⚠️ Juridisch advies aanbevolen:</strong> De toepassing van de periodieke schenkingsvrijstelling kent fiscale nuances, met name in combinatie met een familielening. Laat overeenkomsten altijd controleren door een notaris of fiscalist.
+            <strong>⚠️ Juridisch advies aanbevolen:</strong> Een periodieke schenking naast een familielening heeft fiscale gevolgen voor schenkbelasting en renteaftrek. Laat overeenkomsten altijd controleren door een notaris of fiscalist.
           </div>
         </div>
       </div>
 
       <div class="info-section">
         <div class="info-section-header" data-info="koude">
-          <span>🔒</span><h3>Clausule Koude Uitsluiting</h3>
+          <span>🔒</span><h3>Uitsluitingsclausule</h3>
         </div>
         <div class="info-section-body" id="info-koude">
-          <p style="margin-bottom:12px;">De <strong>clausule koude uitsluiting</strong> (art. 1:94 lid 2 sub a BW) bepaalt dat het geschonken of nagelaten vermogen buiten elke gemeenschap van goederen valt — ook als het kind later trouwt of een geregistreerd partnerschap aangaat.</p>
+          <p style="margin-bottom:12px;">De <strong>uitsluitingsclausule</strong> (art. 1:94 BW) bepaalt dat het geschonken of nagelaten vermogen buiten elke gemeenschap van goederen valt — ook als het kind later trouwt of een geregistreerd partnerschap aangaat. Bij huwelijken vanaf 1 januari 2018 zonder huwelijkse voorwaarden vallen schenkingen en erfenissen al wettelijk buiten de gemeenschap; de clausule blijft van belang bij oudere huwelijken, bij huwelijkse voorwaarden met een ruimere gemeenschap en als bewijs.</p>
           <table class="info-table">
             <thead><tr><th>Situatie</th><th>Zonder clausule</th><th>Met clausule</th></tr></thead>
             <tbody>
@@ -1025,10 +1024,10 @@ body {
               <tr><td>✅ Schriftelijke overeenkomst opmaken</td><td>Vóór de betaling</td><td>Beide partijen</td></tr>
               <tr><td>✅ Legitimatie vastleggen (BSN, ID-bewijs)</td><td>Bij ondertekening</td><td>Beide partijen</td></tr>
               <tr><td>✅ Aangifte schenkbelasting (indien >vrijstelling)</td><td>Vóór 1 maart volgend jaar</td><td>Begiftigde</td></tr>
-              <tr><td>✅ Opgaaf lening eigen woning (Box 1)</td><td>Bij aangifte IB</td><td>Geldnemer (kind)</td></tr>
+              <tr><td>✅ Familielening opgeven in de aangifte (Box 1)</td><td>Bij aangifte IB</td><td>Geldnemer (kind)</td></tr>
               <tr><td>✅ Notariële hypotheekakte (bij onderpand)</td><td>Vóór uitkering</td><td>Notaris + beide partijen</td></tr>
               <tr><td>✅ Box 3-aangifte (vordering ouder / schenking kind)</td><td>Jaarlijks bij aangifte IB</td><td>Beide partijen</td></tr>
-              <tr><td>✅ Administratief scheiden privévermogen (koude uitsluiting)</td><td>Direct na ontvangst</td><td>Begiftigde</td></tr>
+              <tr><td>✅ Administratief scheiden privévermogen (uitsluitingsclausule)</td><td>Direct na ontvangst</td><td>Begiftigde</td></tr>
             </tbody>
           </table>
         </div>
@@ -1302,7 +1301,7 @@ document.getElementById('e-print-btn').addEventListener('click', () => {
 
   const html = `<div class="pg">
   <div class="rapport-header">
-    <div><div class="badge">SCHENKINGSOVEREENKOMST</div><h1>Eenmalige Schenking</h1><div style="font-size:10pt;color:#4A4A4A;">Met clausule koude uitsluiting — 2027</div></div>
+    <div><div class="badge">SCHENKINGSOVEREENKOMST</div><h1>Eenmalige Schenking</h1><div style="font-size:10pt;color:#4A4A4A;">Modelovereenkomst — 2027</div></div>
     <div class="meta">Opgemaakt te ${pt.plaats}<br>d.d. ${pt.datum}</div>
   </div>
   <h2>Partijen</h2>
@@ -1320,18 +1319,18 @@ document.getElementById('e-print-btn').addEventListener('click', () => {
     <tr><td>Van toepassing zijnde vrijstelling</td><td>${doel==='studie' ? 'Eenmalig verhoogde vrijstelling studie: € 70.804 (kind 18–40 jr, notarieel)' : doel==='woning' ? 'Reguliere vrijstelling eigen woning: jaarlijks € 7.088 of eenmalig verhoogd € 33.991 (kind 18–40 jr) — de voormalige verhoogde eigenwoningvrijstelling (jubelton) is per 1 januari 2024 volledig afgeschaft' : 'Eenmalig verhoogde vrijstelling vrije besteding: € 33.991 (kind 18–40 jr)'}</td></tr>
   </table></div>
   <h2>Artikel 2 — Wilsbekwaamheid &amp; Solvabiliteit</h2>
-  <div class="art" style="font-size:10pt;">De Schenker verklaart: (a) handelingsbekwaam te zijn (art. 1 BW); (b) geheel vrijwillig te handelen, zonder dwang of misbruik van omstandigheden; (c) dat zijn/haar geestelijke en lichamelijke toestand de overeenkomst niet in de weg staat; (d) volledig op de hoogte te zijn van de gevolgen. De Schenker verklaart tevens dat na de schenking zijn/haar opeisbare schulden voldaan kunnen worden (solvabiliteitsverklaring, art. 3:45 BW).</div>
-  ${koude ? `<h2>Artikel 3 — Clausule Koude Uitsluiting</h2>
-  <div class="clausule">De Schenker bepaalt uitdrukkelijk dat het Geschonken Bedrag, alsmede alle vruchten en beleggingen daarvan (zaaksvervanging), buiten iedere gemeenschap van goederen valt. Deze uitsluiting geldt voor bestaande en toekomstige huwelijken of geregistreerde partnerschappen en is van toepassing op het wettelijk stelsel (art. 1:94 lid 2 sub a BW).</div>` : ''}
+  <div class="art" style="font-size:10pt;">De Schenker verklaart: (a) handelingsbekwaam te zijn (art. 3:32 BW); (b) geheel vrijwillig te handelen, zonder dwang of misbruik van omstandigheden; (c) dat zijn/haar geestelijke en lichamelijke toestand de overeenkomst niet in de weg staat; (d) volledig op de hoogte te zijn van de gevolgen. De Schenker verklaart tevens dat na de schenking zijn/haar opeisbare schulden voldaan kunnen worden (solvabiliteitsverklaring, art. 3:45 BW).</div>
+  ${koude ? `<h2>Artikel 3 — Uitsluitingsclausule</h2>
+  <div class="clausule">De Schenker bepaalt uitdrukkelijk dat het Geschonken Bedrag, alsmede alle vruchten en beleggingen daarvan (zaaksvervanging), buiten iedere gemeenschap van goederen valt. Deze uitsluiting geldt voor bestaande en toekomstige huwelijken of geregistreerde partnerschappen en is van toepassing op het wettelijk stelsel (art. 1:94 BW).</div>` : ''}
   <h2>Artikel 4 — Schenkbelasting (Successiewet 1956)</h2>
   <div class="art"><table>
     <tr><td>Jaarlijkse vrijstelling ouder → kind (2027)</td><td>€ 7.088 — altijd van toepassing, elk jaar opnieuw</td></tr>
     <tr><td>Eenmalig verhoogde vrijstelling (2027)</td><td>${doel==='studie' ? '€ 70.804 — dure studie, kind 18–40 jaar, notarieel vereist' : '€ 33.991 — vrije besteding, kind 18–40 jaar, eenmalig in leven'}</td></tr>
-    <tr><td>Gehanteerde vrijstelling voor deze schenking</td><td><strong>${fmt(vrijstelling)}</strong> (op basis van gekozen bestedingsdoel)</td></tr>
+    <tr><td>Gehanteerde vrijstelling voor deze schenking</td><td><strong>${fmt(vrijstelling)}</strong> (op basis van gekozen bestedingsdoel; alleen als het kind 18–40 jaar is en deze vrijstelling niet eerder is gebruikt, anders geldt de jaarlijkse vrijstelling)</td></tr>
     <tr><td>Indicatief belastbaar bedrag</td><td>${belastbaar > 0 ? fmt(belastbaar)+' (boven de vrijstelling)' : fmt(0)+' — volledig binnen de vrijstelling'}</td></tr>
     <tr><td>Indicatieve schenkbelasting</td><td>${belastingBedrag > 0 ? fmt(belastingBedrag)+' (10% t/m €158.669 | 20% daarboven)' : '€ 0 — geen schenkbelasting verschuldigd'}</td></tr>
     <tr><td>Schenkbelasting voor rekening van</td><td>${belasting === 'schenker' ? 'Schenker (wordt aangemerkt als aanvullende schenking)' : 'Begiftigde (standaard)'}</td></tr>
-    <tr><td>Aangifte schenkbelasting uiterlijk</td><td>1 maart ${new Date().getFullYear()+1} via de Belastingdienst (alleen indien belasting verschuldigd)</td></tr>
+    <tr><td>Aangifte schenkbelasting uiterlijk</td><td>1 maart ${new Date().getFullYear()+1} via de Belastingdienst (nodig als belasting verschuldigd is en ook bij een beroep op de eenmalig verhoogde vrijstelling)</td></tr>
     <tr><td>Samentelregel</td><td>Schenkingen van beide ouders worden samengeteld. Eerder geschonken in ${new Date().getFullYear()}? Dan beïnvloedt dit de vrijstelling.</td></tr>
   </table></div>
   ${doel==='woning' ? `<h2>Artikel 5 — Besteding aan eigen woning</h2>
@@ -1342,7 +1341,7 @@ document.getElementById('e-print-btn').addEventListener('click', () => {
   </div>` : ''}
   ${inbreng ? `<h2>Artikel ${doel==='woning'?6:5} — Inbrengverplichting</h2><div class="art" style="font-size:10pt;">De Begiftigde is verplicht het Geschonken Bedrag in te brengen in de nalatenschap van de Schenker conform art. 4:229 BW.</div>` : ''}
   <h2>Artikel ${doel==='woning' && inbreng ? 7 : doel==='woning' || inbreng ? 6 : 5} — Herroeping</h2>
-  <div class="art" style="font-size:10pt;">De schenking is onherroepelijk, behoudens gevallen art. 7:177 BW en indien: (a) de Begiftigde aantoonbaar handelt in strijd met het bestedingsdoel; (b) de Begiftigde zijn/haar onderhoudsverplichting jegens de Schenker niet nakomt; (c) de Begiftigde de Schenker opzettelijk schade berokkent.</div>
+  <div class="art" style="font-size:10pt;">De schenking is onherroepelijk, behoudens de gevallen van art. 7:184 BW en indien: (a) de Begiftigde aantoonbaar handelt in strijd met het bestedingsdoel; (b) de Begiftigde zijn/haar onderhoudsverplichting jegens de Schenker niet nakomt; (c) de Begiftigde de Schenker opzettelijk schade berokkent.</div>
   <h2>Overige bepalingen</h2>
   <div class="art" style="font-size:10pt;">Op deze overeenkomst is Nederlands recht van toepassing. Geschillen worden voorgelegd aan de bevoegde rechter in het arrondissement van de woonplaats van de Schenker. Partiële nietigheid laat de overige bepalingen onverlet. Wijzigingen zijn uitsluitend geldig indien schriftelijk overeengekomen.${bijzonder?'<br><strong>Bijzondere afspraken:</strong> '+bijzonder:''}</div>
   <h2>Ondertekening</h2>
@@ -1373,11 +1372,11 @@ document.getElementById('p-print-btn').addEventListener('click', () => {
 
   const html = `<div class="pg">
   <div class="rapport-header">
-    <div><div class="badge">SCHENKINGSOVEREENKOMST</div><h1>Periodieke Schenking (≥ 5 jaar)</h1><div style="font-size:10pt;color:#4A4A4A;">Vrijgesteld van schenkbelasting — 2027</div></div>
+    <div><div class="badge">SCHENKINGSOVEREENKOMST</div><h1>Periodieke Schenking</h1><div style="font-size:10pt;color:#4A4A4A;">Modelovereenkomst — 2027</div></div>
     <div class="meta">Opgemaakt te ${pt.plaats}<br>d.d. ${pt.datum}</div>
   </div>
   <div style="background:#EBF5FF;border:1px solid #b3d9ff;border-left:4px solid #003057;border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:16px;font-size:10pt;">
-    <strong>Fiscale toelichting (art. 33 sub 12 Successiewet 1956):</strong> Een periodieke schenking is een vaste jaarlijkse uitkering voor minimaal 5 jaar die eindigt bij overlijden van de Schenker. Vrijgesteld van schenkbelasting mits voldaan aan alle wettelijke vereisten. Maximum vrijstelling: <strong>€ 250.000 totaal</strong> per schenker per begiftigde (over de gehele looptijd). <em>Raadpleeg een notaris of fiscalist voor toetsing van de exacte vereisten.</em>
+    <strong>Fiscale toelichting:</strong> Voor een periodieke schenking van ouder aan kind bestaat <strong>geen aparte vrijstelling</strong> van schenkbelasting. Wie zich in één overeenkomst verplicht tot meerdere jaarlijkse termijnen, schenkt in beginsel in één keer het recht op al die termijnen. De Belastingdienst waardeert dat recht op de contante waarde volgens wettelijke forfaits; daarop gaat alleen de vrijstelling van dat ene jaar af. Er kan dus direct schenkbelasting verschuldigd zijn, ook als elke termijn onder de jaarlijkse vrijstelling blijft. <em>Laat de fiscale gevolgen vooraf berekenen door een notaris of fiscalist.</em>
   </div>
   <h2>Partijen</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px;">
@@ -1387,7 +1386,7 @@ document.getElementById('p-print-btn').addEventListener('click', () => {
   <h2>Artikel 1 — Periodieke Schenking</h2>
   <div class="art"><table>
     <tr><td>Jaarlijks bedrag</td><td><strong>${bedrag ? fmt(bedrag) : '____'} per jaar</strong></td></tr>
-    <tr><td>Totaal over gehele looptijd</td><td>${totaal ? fmt(totaal) + (totaal>250000?' ⚠️ overschrijdt max. vrijstelling':' ✅ binnen vrijstelling €250.000') : '____'}</td></tr>
+    <tr><td>Totaal over gehele looptijd</td><td>${totaal ? fmt(totaal) : '____'}</td></tr>
     <tr><td>IBAN begiftigde</td><td>${val('p-iban')||'____'}</td></tr>
     <tr><td>Ten name van</td><td>${val('p-iban-naam')||'____'}</td></tr>
     <tr><td>Datum eerste termijn</td><td>${formatDate(val('p-eerste-termijn'))}</td></tr>
@@ -1400,13 +1399,13 @@ document.getElementById('p-print-btn').addEventListener('click', () => {
     <tr><td>Einddatum</td><td>${formatDate(val('p-einddatum'))}</td></tr>
     <tr><td>Looptijd</td><td>${looptijd} jaar</td></tr>
   </table>
-  <p style="font-size:10pt;margin-top:8px;">De overeenkomst eindigt van rechtswege bij: (a) <strong>overlijden van de Schenker</strong> (wettelijk vereiste); (b) het verstrijken van de overeengekomen looptijd; (c) faillissement of schuldsanering van de Schenker. Bij overlijden vóór verstrijken 5 jaar: reeds betaalde termijnen zijn vrijgesteld; resterende termijnen vormen een schuld van de nalatenschap.</p></div>
+  <p style="font-size:10pt;margin-top:8px;">De overeenkomst eindigt van rechtswege bij: (a) <strong>overlijden van de Schenker</strong>; (b) het verstrijken van de overeengekomen looptijd; (c) faillissement of schuldsanering van de Schenker. Na het overlijden van de Schenker zijn geen verdere termijnen verschuldigd.</p></div>
   <h2>Artikel 3 — Wilsbekwaamheid &amp; Solvabiliteit</h2>
   <div class="art" style="font-size:10pt;">De Schenker verklaart handelingsbekwaam te zijn, vrijwillig te handelen en in staat te zijn de jaarlijkse termijnen te voldoen zonder zijn/haar opeisbare schulden in gevaar te brengen (solvabiliteitsverklaring, art. 3:45 BW).</div>
-  ${koude ? `<h2>Artikel 4 — Clausule Koude Uitsluiting</h2>
-  <div class="clausule">De Schenker bepaalt uitdrukkelijk dat alle periodieke schenkingen, alsmede vruchten en beleggingen daarvan (zaaksvervanging), buiten iedere gemeenschap van goederen van de Begiftigde vallen — voor bestaande en toekomstige huwelijken of partnerschappen (art. 1:94 lid 2 sub a BW).</div>` : ''}
+  ${koude ? `<h2>Artikel 4 — Uitsluitingsclausule</h2>
+  <div class="clausule">De Schenker bepaalt uitdrukkelijk dat alle periodieke schenkingen, alsmede vruchten en beleggingen daarvan (zaaksvervanging), buiten iedere gemeenschap van goederen van de Begiftigde vallen — voor bestaande en toekomstige huwelijken of partnerschappen (art. 1:94 BW).</div>` : ''}
   <h2>Artikel 5 — Fiscale Bepalingen</h2>
-  <div class="art" style="font-size:10pt;">Partijen beogen gebruik te maken van de vrijstelling periodieke gift (art. 33 sub 12 Successiewet 1956). Voldaan aan: vaste periodieke uitkering; looptijd ≥ 5 jaar; beëindiging bij overlijden Schenker; schriftelijke overeenkomst. Maximum vrijstelling: <strong>€ 250.000</strong> per Schenker per Begiftigde over de gehele looptijd. Schenkbelasting (indien verschuldigd) voor rekening van ${belasting === 'schenker' ? 'de Schenker' : 'de Begiftigde'}.</div>
+  <div class="art" style="font-size:10pt;">Partijen zijn ermee bekend dat voor deze periodieke schenking geen aparte vrijstelling van schenkbelasting geldt en dat het recht op de termijnen in beginsel in één keer wordt belast tegen de contante waarde, onder aftrek van de vrijstelling van het jaar van schenken. De Begiftigde doet zo nodig tijdig aangifte schenkbelasting. Schenkbelasting (indien verschuldigd) voor rekening van ${belasting === 'schenker' ? 'de Schenker' : 'de Begiftigde'}.</div>
   <h2>Artikel 6 — Opschorting &amp; Ontbinding</h2>
   <div class="art" style="font-size:10pt;">Schenker kan opschorten bij overmacht of niet-nakoming onderhoudsverplichting door Begiftigde. Ontbinding mogelijk bij opzettelijke schade aan Schenker of faillissement Begiftigde. Ontbinding heeft geen terugwerkende kracht.</div>
   ${inbreng ? `<h2>Artikel 7 — Inbrengverplichting</h2><div class="art" style="font-size:10pt;">De Begiftigde is verplicht de ontvangen periodieke schenkingen in te brengen in de nalatenschap van de Schenker conform art. 4:229 BW.</div>` : ''}
@@ -1419,7 +1418,7 @@ document.getElementById('p-print-btn').addEventListener('click', () => {
     <div class="sign-box"><strong>Schenker (Ouder)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.ouder.naam||'_________________________'}</span></div>
     <div class="sign-box"><strong>Begiftigde (Kind)</strong><div class="sign-line"></div><span style="font-size:9pt;">Naam: ${pt.kind.naam||'_________________________'}</span></div>
   </div>
-  <div class="disclaimer">Modelovereenkomst — geen notarieel verleden akte. Notariële akte niet verplicht maar aanbevolen. Maximum vrijstelling periodieke gift: €250.000 totaal (2023). Looptijdvereiste: minimaal 5 jaar. Beëindiging bij overlijden schenker is wettelijk vereiste. Raadpleeg een notaris of belastingadviseur.</div>
+  <div class="disclaimer">Modelovereenkomst — geen notarieel verleden akte. Notariële akte niet verplicht maar aanbevolen. Er geldt geen aparte schenkbelastingvrijstelling voor periodieke schenkingen tussen ouder en kind; het recht op de termijnen kan in één keer worden belast. Raadpleeg een notaris of belastingadviseur.</div>
   <div class="footer"><span>Schenkingsovereenkomst (periodiek) — ${pt.ouder.naam||'Schenker'} / ${pt.kind.naam||'Begiftigde'}</span><span>${pt.datum}</span></div>
 </div>`;
   openPrint(html);
@@ -1440,9 +1439,9 @@ document.getElementById('info-print-btn').addEventListener('click', () => {
     <tr><td>Jaarlijkse vrijstelling ouder → kind</td><td><strong>€ 7.088</strong></td><td>Altijd, elk jaar opnieuw</td></tr>
     <tr><td>Eenmalig verhoogd (vrije besteding)</td><td><strong>€ 33.991</strong></td><td>Kind 18–40 jaar, eenmalig in leven</td></tr>
     <tr><td>Eenmalig verhoogd (dure studie)</td><td><strong>€ 70.804</strong></td><td>Kind 18–40 jr, notarieel, dure studie</td></tr>
-    <tr><td>Periodieke gift (≥ 5 jaar)</td><td><strong>Vrijgesteld SW*</strong></td><td>Max. € 250.000 totaal, vast bedrag, eindigt bij overlijden</td></tr>
+    <tr><td>Periodieke schenking (meerdere jaren)</td><td><strong>Geen aparte vrijstelling*</strong></td><td>Recht op de termijnen wordt in beginsel in één keer belast (contante waarde); alleen de vrijstelling van dat jaar gaat eraf</td></tr>
   </tbody></table>
-  <p style="font-size:9pt;color:#4A4A4A;margin:6px 0 0;">* Art. 33 sub 12 Successiewet 1956. Raadpleeg een notaris of fiscalist voor exacte toepassingsvereisten.</p>
+  <p style="font-size:9pt;color:#4A4A4A;margin:6px 0 0;">* De „periodieke gift” met een looptijd van minimaal 5 jaar is een regeling voor de giftenaftrek in de inkomstenbelasting bij giften aan goede doelen, niet voor schenkingen aan kinderen.</p>
   <table style="margin-top:12px;"><thead><tr><th>Tarief schenkbelasting (kind, bij overschrijding)</th><th>Tarief</th></tr></thead><tbody>
     <tr><td>€ 0 – € 158.669</td><td><strong>10%</strong></td></tr>
     <tr><td>Boven € 158.669</td><td><strong>20%</strong></td></tr>
@@ -1455,19 +1454,19 @@ document.getElementById('info-print-btn').addEventListener('click', () => {
     <tr><td>Vordering bij ouder (Box 3)</td><td>De ouder heeft een vordering die als <strong>bezitting</strong> telt in Box 3. Het vermogen van de ouder daalt dus <strong>niet</strong> door de lening.</td></tr>
     <tr><td>Terbeschikkingstellingsregeling</td><td>Indien van toepassing: rente-ontvangst belast in Box 1 bij ouder — overleg met fiscalist.</td></tr>
     <tr><td>Kwijtschelding</td><td>Kwijtschelding rente/aflossing = schenking. Vrijstelling van toepassing.</td></tr>
-    <tr><td>Opgaaf lening eigen woning</td><td>Verplicht bij Box 1 — via Belastingdienst bij aangifte IB.</td></tr>
+    <tr><td>Lening opgeven</td><td>Verplicht bij Box 1 — gegevens van lening en geldgever invullen in de aangifte IB.</td></tr>
   </tbody></table>
-  <h2>3. Periodieke Schenking — Spelregels (art. 33 sub 12 SW)</h2>
+  <h2>3. Periodieke Schenking — Spelregels</h2>
   <table><thead><tr><th>Vereiste</th><th>Uitleg</th></tr></thead><tbody>
-    <tr><td>Minimale looptijd</td><td><strong>5 aaneengesloten jaren</strong></td></tr>
-    <tr><td>Vaste uitkering</td><td>Elk jaar hetzelfde bedrag (indexatie is riskant)</td></tr>
-    <tr><td>Eindigt bij overlijden schenker</td><td><strong>Wettelijk vereiste</strong> (art. 33 sub 12 Successiewet 1956)</td></tr>
-    <tr><td>Schriftelijke overeenkomst</td><td>Onderhands mag; notarieel aanbevolen</td></tr>
-    <tr><td>Maximum vrijstelling</td><td><strong>€ 250.000 totaal</strong> per schenker per begiftigde (over gehele looptijd)</td></tr>
-    <tr><td>Overlijden vóór 5 jaar</td><td>Betaald = vrijgesteld. Onbetaald = schuld nalatenschap</td></tr>
+    <tr><td>Geen aparte vrijstelling</td><td>Voor periodieke schenkingen van ouder aan kind geldt <strong>geen eigen vrijstelling</strong> van schenkbelasting.</td></tr>
+    <tr><td>Belastingmoment</td><td>Het recht op alle termijnen wordt in beginsel in één keer geschonken en belast tegen de contante waarde (wettelijke forfaits).</td></tr>
+    <tr><td>Vrijstelling</td><td>Alleen de vrijstelling van het jaar van schenken gaat van die waarde af.</td></tr>
+    <tr><td>Alternatief</td><td>Elk jaar opnieuw vrijwillig schenken binnen de jaarlijkse vrijstelling, zonder verplichting vooraf.</td></tr>
+    <tr><td>Overlijden schenker</td><td>Leg vast of de verplichting eindigt bij overlijden; anders is het restant een schuld van de nalatenschap.</td></tr>
+    <tr><td>Vorm</td><td>Onderhands kan; laat de fiscale gevolgen vooraf berekenen door een notaris of fiscalist.</td></tr>
   </tbody></table>
   <p style="font-size:9pt;color:#E74C3C;margin:6px 0 0;">⚠️ De toepassing in combinatie met een familielening kent fiscale nuances. Laat altijd controleren door een notaris of fiscalist.</p>
-  <h2>4. Clausule Koude Uitsluiting</h2>
+  <h2>4. Uitsluitingsclausule</h2>
   <table><thead><tr><th>Situatie</th><th>Zonder clausule</th><th>Met clausule</th></tr></thead><tbody>
     <tr><td>Huwelijk in gemeenschap</td><td>Schenking valt in gemeenschap</td><td><strong>Privévermogen kind</strong></td></tr>
     <tr><td>Echtscheiding</td><td>Partner deelt in schenking</td><td><strong>Schenking blijft bij kind</strong></td></tr>
@@ -1487,7 +1486,7 @@ document.getElementById('info-print-btn').addEventListener('click', () => {
     <tr><td>✅ Schriftelijke overeenkomst opmaken</td><td>Vóór betaling</td><td>Beide partijen</td></tr>
     <tr><td>✅ Legitimatie vastleggen</td><td>Bij ondertekening</td><td>Beide partijen</td></tr>
     <tr><td>✅ Aangifte schenkbelasting (&gt;vrijstelling)</td><td>Vóór 1 maart volgend jaar</td><td>Begiftigde</td></tr>
-    <tr><td>✅ Opgaaf lening eigen woning (Box 1)</td><td>Bij aangifte IB</td><td>Geldnemer</td></tr>
+    <tr><td>✅ Familielening opgeven in de aangifte (Box 1)</td><td>Bij aangifte IB</td><td>Geldnemer</td></tr>
     <tr><td>✅ Notariële hypotheekakte (bij onderpand)</td><td>Vóór uitkering</td><td>Notaris + partijen</td></tr>
     <tr><td>✅ Box 3-aangifte (vordering/schenking)</td><td>Jaarlijks bij aangifte IB</td><td>Beide partijen</td></tr>
   </tbody></table>
@@ -1504,6 +1503,6 @@ document.querySelectorAll('.check-option input:checked').forEach(r => {
 </script>
 <section class="fhm-share" aria-label="Deel deze pagina"><div class="fhm-share-in"><div class="fhm-share-t">Deel deze pagina<small>Handig voor familie, je adviseur of je netwerk.</small></div><div class="fhm-share-b"><a class="fhm-sb" data-share="whatsapp" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.080-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.830-.200-.480-.400-.420-.560-.420h-.470c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.740 2.650 4.210 3.720.590.250 1.050.400 1.410.520.590.190 1.130.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.100-.220-.160-.470-.290z"/></svg><span>WhatsApp</span></a><a class="fhm-sb" data-share="linkedin" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM3 9.750h4V21H3zM9.500 9.750h3.800v1.550h.06c.530-1 1.830-1.850 3.640-1.850 3.900 0 4.500 2.400 4.500 5.700V21h-4v-5.200c0-1.250-.020-2.850-1.750-2.850s-2 1.350-2 2.750V21h-4z"/></svg><span>LinkedIn</span></a><a class="fhm-sb" data-share="facebook" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-7.500h2.600l.4-3h-3V8.600c0-.870.250-1.460 1.500-1.460h1.600V4.450A21 21 0 0 0 14.270 4.300c-2.300 0-3.870 1.400-3.870 3.980v2.220H7.800v3h2.600V21z"/></svg><span>Facebook</span></a><button class="fhm-sb" type="button" data-share="instagram" aria-label="Delen via Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></button><a class="fhm-sb" data-share="x" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.750 3h3.070l-6.700 7.660L22 21h-6.170l-4.830-6.320L5.470 21H2.400l7.170-8.200L2 3h6.330l4.370 5.780zm-1.080 16.170h1.700L7.400 4.740H5.580z"/></svg><span>X</span></a><a class="fhm-sb" data-share="email" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg><span>E-mail</span></a><button class="fhm-sb fhm-wide" type="button" data-share="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.500a4 4 0 0 0 5.660 0l3-3a4 4 0 0 0-5.660-5.660l-1 1"/><path d="M14 10.500a4 4 0 0 0-5.660 0l-3 3a4 4 0 0 0 5.660 5.660l1-1"/></svg><span>Kopieer link</span></button><button class="fhm-sb fhm-wide" type="button" data-share="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M5 12v6.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V12"/></svg><span>Meer…</span></button></div></div></section>
 <footer class="fhm-foot"><div class="fhm-foot-in"><div class="fhm-fgrid"><div><a class="fhm-fmerk" href="./"><img src="assets/favicon.svg" alt="" width="30" height="30">Familiehypotheekmanager.nl</a><p>Gratis rekentools en modelovereenkomsten voor de familiehypotheek. Alles wordt in je eigen browser berekend.</p><p class="fhm-fknop"><a href="berekenen.html">Familiehypotheek berekenen</a><a href="faq.html">Veelgestelde vragen</a></p></div><div class="fhm-fcol"><h3>Tools</h3><a href="berekenen.html">Familiehypotheek berekenen</a><a href="berekenen.html#toets-2027">Inkomenstoets 2027</a><a href="overeenkomsten.html">Overeenkomsten maken</a><a href="kosten-uitlener.html">Kosten voor de uitlener</a></div><div class="fhm-fcol"><h3>Uitleg</h3><a href="./">Wat is een familiehypotheek?</a><a href="berekenen.html#uitleg">Zo werkt de berekening</a><a href="faq.html">Veelgestelde vragen</a></div><div class="fhm-fcol"><h3>Normen 2027</h3><a href="berekenen.html#toets-2027">Leennormen en NHG</a><a href="kosten-uitlener.html">Box 3 voor de uitlener</a><a href="overeenkomsten.html">Schenkingsvrijstellingen</a></div></div><div class="fhm-fdisc"><b>Let op:</b> experimentele (AI-)tools. Uitkomsten zijn indicatief en geen financieel, fiscaal of juridisch advies. Laat berekeningen en overeenkomsten controleren door een erkend adviseur, fiscalist of notaris.<p class="fhm-fcopy">© 2026 Familiehypotheekmanager.nl</p></div></div></footer>
-<script src="assets/site.js?v=20261219c" defer></script>
+<script src="assets/site.js?v=20261219d" defer></script>
 </body>
 </html>

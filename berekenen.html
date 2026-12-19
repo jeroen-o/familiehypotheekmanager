@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Familiehypotheek berekenen: gratis rekentool met toetsnormen 2027 | Familiehypotheekmanager.nl</title>
-<script src="assets/euro.js?v=20261219c"></script>
+<script src="assets/euro.js?v=20261219d"></script>
 <meta name="description" content="Familiehypotheek berekenen? Gratis rekentool: banklening en familielening per leningdeel, renteaftrek, terugschenking en een inkomenstoets met de leennormen 2027. Indicatief.">
 <link rel="canonical" href="https://familiehypotheekmanager.nl/berekenen.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -249,7 +249,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
 @media print{body{background:#fff}.hdr-actions,.info-btn{display:none!important}.card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}.main{padding:8px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Familiehypotheek berekenen", "description": "Zo bereken je indicatief de netto maandlast van een familiehypotheek: banklening plus familielening, min hypotheekrenteaftrek en terugschenking.", "inLanguage": "nl-NL", "totalTime": "PT5M", "tool": {"@type": "HowToTool", "name": "Rekentool van Familiehypotheekmanager.nl"}, "step": [{"@type": "HowToStep", "position": 1, "name": "Vul de banklening in", "text": "Vul per leningdeel het bedrag, de rente, de looptijd en de aflossingsvorm (annuïtair, lineair of aflossingsvrij) van de banklening in.", "url": "https://familiehypotheekmanager.nl/berekenen.html"}, {"@type": "HowToStep", "position": 2, "name": "Vul de familielening in", "text": "Vul het bedrag, de afgesproken zakelijke rente, de looptijd en de aflossingsvorm van de familielening in."}, {"@type": "HowToStep", "position": 3, "name": "Stel de renteaftrek in", "text": "Kies per leningdeel Box 1 of Box 3, het aantal resterende jaren hypotheekrenteaftrek en het belastingtarief."}, {"@type": "HowToStep", "position": 4, "name": "Vul de terugschenking in", "text": "Vul het bedrag in dat het familielid maandelijks terugschenkt en controleer of het jaarbedrag binnen de schenkingsvrijstelling blijft."}, {"@type": "HowToStep", "position": 5, "name": "Lees de netto maandlast af", "text": "Bekijk de bruto en netto maandlast per leningdeel en in totaal, het verloop over de looptijd en de schuldrest, en druk het rapport af."}]}</script>
-<link rel="stylesheet" href="assets/site.css?v=20261219c">
+<link rel="stylesheet" href="assets/site.css?v=20261219d">
 </head>
 <body class="fhm-tool">
 <a class="fhm-skip" href="#inhoud">Naar de inhoud</a>
@@ -342,7 +342,8 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
     <span class="badge">Familieconstructie</span>
   </div>
   <div class="card-body">
-    <p style="font-size:13px;color:var(--g600);line-height:1.65;margin-bottom:16px">Het familielid schenkt maandelijks een vast bedrag terug. Dit verlaagt uw <em>netto woonlast</em>. Tip: stel hetzelfde bedrag ook als <strong>extra aflossing</strong> in op de familielening.</p>
+    <p style="font-size:13px;color:var(--g600);line-height:1.65;margin-bottom:16px">Reken door wat een schenking van het familielid doet met uw <em>netto woonlast</em>. U kunt hetzelfde bedrag ook als <strong>extra aflossing</strong> op de familielening invullen.</p>
+    <div class="note" style="margin:0 0 16px"><strong>Let op:</strong> een schenking moet vrijwillig zijn en los staan van de rentebetaling. Is vooraf afgesproken dat (een deel van) de rente wordt teruggeschonken, dan kan de Belastingdienst de rente als niet werkelijk betaald aanmerken en vervalt de renteaftrek. Leg een schenking daarom niet vast in of naast de leningsovereenkomst en laat de opzet toetsen door een fiscalist of notaris.</div>
 
     <!-- INFO BLOCKS -->
     <div class="gift-info-grid" style="grid-template-columns:1fr">
@@ -368,7 +369,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       <div class="rt-body">
         <div class="rt-title">Actuele hypotheekrentes raadplegen</div>
         <div class="rt-text">
-          Bekijk de actuele rentes van de 3 grootste banken (ING, Rabobank, ABN AMRO) en neem het gemiddelde als richtlijn voor de familielening.
+          Bekijk de actuele rentes van de 3 grootste banken (ING, Rabobank, ABN AMRO) als vertrekpunt. Een zakelijke rente voor een familielening ligt vaak hoger dan de bankrente, zeker zonder hypotheekrecht of bij een lange rentevaste periode; wijkt de rente te veel af, dan kan de Belastingdienst het verschil als schenking zien.
           Controleer altijd de meest recente tarieven via
           <a href="https://www.hypotheekrente.nl" target="_blank" rel="noopener">hypotheekrente.nl ↗</a>
           en raadpleeg een adviseur voor uw persoonlijke situatie.
@@ -413,7 +414,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
     <div class="result-wrap"><div class="result-grid" id="result-grid"></div></div>
     <div class="sum-bar" id="sum-bar"></div>
     <div class="yblocks" id="yblocks"></div>
-    <div class="note"><strong>Disclaimer:</strong> Alle berekeningen zijn uitsluitend indicatief en bedoeld ter oriëntatie. Aan de uitkomsten van deze berekening kunnen <strong>geen rechten worden ontleend</strong>. HRA geldt alleen voor Box 1-leningen voor de aankoop of verbetering van de eigen woning. Een familielening vereist een schriftelijk leningscontract en jaarlijkse opgave bij de Belastingdienst. Raadpleeg altijd een erkend hypotheek- of belastingadviseur voor persoonlijk advies.</div>
+    <div class="note"><strong>Disclaimer:</strong> Alle berekeningen zijn uitsluitend indicatief en bedoeld ter oriëntatie. Aan de uitkomsten van deze berekening kunnen <strong>geen rechten worden ontleend</strong>. HRA geldt alleen voor Box 1-leningen voor de aankoop of verbetering van de eigen woning. Een familielening vraagt om een schriftelijke overeenkomst met zakelijke voorwaarden; de gegevens van de lening geeft u op in de aangifte inkomstenbelasting. Het eigenwoningforfait en andere eigenwoningposten zijn niet meegerekend, waardoor het werkelijke belastingvoordeel lager uitvalt. Raadpleeg altijd een erkend hypotheek- of belastingadviseur voor persoonlijk advies.</div>
   </div>
 </div>
 
@@ -540,7 +541,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
 
       <div class="fd-alert">
         <strong>⚠ Belangrijke mededeling over onze AI-tools</strong><br>
-        Je maakt gebruik van een experimentele AI-tool voor het berekenen van familiehypotheken. AI kan patronen herkennen, maar begrijpt de specifieke Nederlandse wetgeving niet altijd foutloos.
+        Deze rekentools en modelteksten zijn met hulp van kunstmatige intelligentie (AI) ontwikkeld en niet door een notaris of fiscalist gecontroleerd. De berekening zelf verloopt via vaste formules in je browser; ingevulde gegevens worden niet verzonden of opgeslagen.
         <ul>
           <li><strong>Let op:</strong> De berekening kan onjuistheden bevatten.</li>
           <li><strong>Controle:</strong> Gebruik deze tool alleen om een eerste indruk te krijgen.</li>
@@ -549,7 +550,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       </div>
 
       <div class="fd-title">Disclaimer — Familiehypotheekmanager.nl</div>
-      <p style="font-size:12px;line-height:1.7;color:rgba(255,255,255,0.65);margin-bottom:16px">De informatie en berekeningen op deze website zijn met de grootst mogelijke zorgvuldigheid samengesteld. Wij maken hierbij gebruik van kunstmatige intelligentie (AI) om simulaties en berekeningen uit te voeren.</p>
+      <p style="font-size:12px;line-height:1.7;color:rgba(255,255,255,0.65);margin-bottom:16px">De informatie en berekeningen op deze website zijn met de grootst mogelijke zorgvuldigheid samengesteld. De tools en teksten zijn met hulp van kunstmatige intelligentie (AI) ontwikkeld.</p>
 
       <div class="fd-sections">
         <div class="fd-sec">
@@ -558,7 +559,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
         </div>
         <div class="fd-sec">
           <h4>Fouten en aansprakelijkheid</h4>
-          <p>Omdat de berekeningen door AI worden gegenereerd, kunnen wij de foutloosheid, volledigheid of actualiteit van de resultaten niet garanderen. Familiehypotheekmanager.nl aanvaardt geen enkele aansprakelijkheid voor directe of indirecte schade die ontstaat door het gebruik van de website of de daarop gepresenteerde berekeningen.</p>
+          <p>Omdat de tools en teksten met hulp van AI zijn ontwikkeld, kunnen wij de foutloosheid, volledigheid of actualiteit van de resultaten niet garanderen. Familiehypotheekmanager.nl aanvaardt geen enkele aansprakelijkheid voor directe of indirecte schade die ontstaat door het gebruik van de website of de daarop gepresenteerde berekeningen.</p>
         </div>
         <div class="fd-sec" style="grid-column:1/-1">
           <h4>Raadpleeg een deskundige</h4>
@@ -824,7 +825,7 @@ function printTool(){
 
   const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8">
   <title>Familie Hypotheek Rapport — ${today}</title>
-  <link rel="stylesheet" href="assets/site.css?v=20261219c">
+  <link rel="stylesheet" href="assets/site.css?v=20261219d">
   <style>${css}</style></head><body>
 
   <!-- HEADER -->
@@ -1449,8 +1450,8 @@ calculate();
 </script>
 <section class="fhm-share" aria-label="Deel deze pagina"><div class="fhm-share-in"><div class="fhm-share-t">Deel deze pagina<small>Handig voor familie, je adviseur of je netwerk.</small></div><div class="fhm-share-b"><a class="fhm-sb" data-share="whatsapp" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.080-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.830-.200-.480-.400-.420-.560-.420h-.470c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.740 2.650 4.210 3.720.590.250 1.050.400 1.410.520.590.190 1.130.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.100-.220-.160-.470-.290z"/></svg><span>WhatsApp</span></a><a class="fhm-sb" data-share="linkedin" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM3 9.750h4V21H3zM9.500 9.750h3.800v1.550h.06c.530-1 1.830-1.850 3.640-1.850 3.900 0 4.500 2.400 4.500 5.700V21h-4v-5.200c0-1.250-.020-2.850-1.750-2.850s-2 1.350-2 2.750V21h-4z"/></svg><span>LinkedIn</span></a><a class="fhm-sb" data-share="facebook" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-7.500h2.600l.4-3h-3V8.600c0-.870.250-1.460 1.500-1.460h1.600V4.450A21 21 0 0 0 14.270 4.300c-2.300 0-3.870 1.400-3.870 3.980v2.220H7.800v3h2.600V21z"/></svg><span>Facebook</span></a><button class="fhm-sb" type="button" data-share="instagram" aria-label="Delen via Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></button><a class="fhm-sb" data-share="x" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.750 3h3.070l-6.700 7.660L22 21h-6.170l-4.830-6.320L5.470 21H2.400l7.170-8.200L2 3h6.330l4.370 5.780zm-1.080 16.170h1.700L7.400 4.740H5.580z"/></svg><span>X</span></a><a class="fhm-sb" data-share="email" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg><span>E-mail</span></a><button class="fhm-sb fhm-wide" type="button" data-share="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.500a4 4 0 0 0 5.660 0l3-3a4 4 0 0 0-5.660-5.660l-1 1"/><path d="M14 10.500a4 4 0 0 0-5.660 0l-3 3a4 4 0 0 0 5.660 5.660l1-1"/></svg><span>Kopieer link</span></button><button class="fhm-sb fhm-wide" type="button" data-share="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M5 12v6.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V12"/></svg><span>Meer…</span></button></div></div></section>
 <footer class="fhm-foot"><div class="fhm-foot-in"><div class="fhm-fgrid"><div><a class="fhm-fmerk" href="./"><img src="assets/favicon.svg" alt="" width="30" height="30">Familiehypotheekmanager.nl</a><p>Gratis rekentools en modelovereenkomsten voor de familiehypotheek. Alles wordt in je eigen browser berekend.</p><p class="fhm-fknop"><a href="berekenen.html">Familiehypotheek berekenen</a><a href="faq.html">Veelgestelde vragen</a></p></div><div class="fhm-fcol"><h3>Tools</h3><a href="berekenen.html">Familiehypotheek berekenen</a><a href="berekenen.html#toets-2027">Inkomenstoets 2027</a><a href="overeenkomsten.html">Overeenkomsten maken</a><a href="kosten-uitlener.html">Kosten voor de uitlener</a></div><div class="fhm-fcol"><h3>Uitleg</h3><a href="./">Wat is een familiehypotheek?</a><a href="berekenen.html#uitleg">Zo werkt de berekening</a><a href="faq.html">Veelgestelde vragen</a></div><div class="fhm-fcol"><h3>Normen 2027</h3><a href="berekenen.html#toets-2027">Leennormen en NHG</a><a href="kosten-uitlener.html">Box 3 voor de uitlener</a><a href="overeenkomsten.html">Schenkingsvrijstellingen</a></div></div><div class="fhm-fdisc"><b>Let op:</b> experimentele (AI-)tools. Uitkomsten zijn indicatief en geen financieel, fiscaal of juridisch advies. Laat berekeningen en overeenkomsten controleren door een erkend adviseur, fiscalist of notaris.<p class="fhm-fcopy">© 2026 Familiehypotheekmanager.nl</p></div></div></footer>
-<script src="assets/normen-2027.js?v=20261219c"></script>
-<script src="assets/toets-2027.js?v=20261219c"></script>
-<script src="assets/site.js?v=20261219c" defer></script>
+<script src="assets/normen-2027.js?v=20261219d"></script>
+<script src="assets/toets-2027.js?v=20261219d"></script>
+<script src="assets/site.js?v=20261219d" defer></script>
 </body>
 </html>
