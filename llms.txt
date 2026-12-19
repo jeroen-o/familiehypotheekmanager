@@ -5,7 +5,7 @@
 ## Pagina's
 
 - [Familiehypotheek berekenen en vastleggen — gratis tools](https://familiehypotheekmanager.nl/): Bereken gratis en indicatief de netto maandlast van een familiehypotheek (bank + familielening, renteaftrek, terugschenking) en maak modelovereenkomsten voor lening en schenking.
-- [Familiehypotheek berekenen: gratis rekentool (2026)](https://familiehypotheekmanager.nl/berekenen.html): Familiehypotheek berekenen? Gratis rekentool: banklening en familielening per leningdeel, hypotheekrenteaftrek, terugschenking, extra aflossing, grafieken en afdrukbaar rapport. Indicatief.
+- [Familiehypotheek berekenen: gratis rekentool met toetsnormen 2027](https://familiehypotheekmanager.nl/berekenen.html): Familiehypotheek berekenen? Gratis rekentool: banklening en familielening per leningdeel, renteaftrek, terugschenking en een inkomenstoets met de leennormen 2027. Indicatief.
 - [Overeenkomst familielening en schenking maken (model)](https://familiehypotheekmanager.nl/overeenkomsten.html): Maak een modelovereenkomst voor een familielening, eenmalige schenking of periodieke schenking tussen ouder en kind, met clausules en een informatiebijlage. Geen juridisch advies.
 - [Familielening: kosten en opbrengst voor de uitlener](https://familiehypotheekmanager.nl/kosten-uitlener.html): Reken indicatief door wat een familielening betekent voor de ouder of het familielid dat uitleent: renteopbrengst, Box 3, alternatief rendement en terugschenking.
 - [Veelgestelde vragen over de familiehypotheek](https://familiehypotheekmanager.nl/faq.html): Antwoorden op veelgestelde vragen over de familiehypotheek: rente, hypotheekrenteaftrek, terugschenken, de overeenkomst, Box 3 voor de uitlener en de rol van de notaris.
@@ -14,6 +14,9 @@
 
 ### Hoe bereken je een familiehypotheek?
 Je berekent een familiehypotheek door de maandlast van de banklening en van de familielening apart uit te rekenen en bij elkaar op te tellen. Daar trek je het belastingvoordeel van de hypotheekrenteaftrek en een eventuele terugschenking van af. Voorbeeld: een banklening van € 250.000 tegen 4,10% (annuïtair, 30 jaar) kost € 1.208,00 per maand en een familielening van € 50.000 tegen 3,50% (annuïtair, 20 jaar) € 289,98. Bij 35,75% renteaftrek over € 1.000 rente in de eerste maand (€ 357,50) en € 40 terugschenking is de netto maandlast € 1.100,48. De rekentool op deze site doet dit per leningdeel en voor de hele looptijd.
+
+### Hoeveel kan ik lenen met een familiehypotheek volgens de toetsnormen 2027?
+De maximale hypotheek volgt uit je toetsinkomen, de toetsrente en het financieringslastpercentage uit de Tijdelijke regeling hypothecair krediet. Per 1 januari 2027 gelden nieuwe tabellen (Staatscourant 2026, nr. 38415). Voorbeeld: bij een inkomen van € 75.000 en 4,25% rente is het percentage 25,9% en de maximale hypotheek ongeveer € 329.000. Een tweede inkomen telt volledig mee, alleenstaanden met een inkomen boven € 31.000 kunnen € 18.000 extra lenen en de NHG-grens is in 2027 € 500.000. De lasten van een familielening tellen mee bij de toets; hoe precies bepaalt de geldverstrekker. De rekentool op deze site bevat een indicatieve inkomenstoets 2027.
 
 ### Wat is een familiehypotheek?
 Een familiehypotheek is een lening van een familielid, meestal een ouder, waarmee je (een deel van) je woning financiert. De lening kan naast een gewone bankhypotheek staan of die geheel vervangen. Je betaalt rente en aflossing aan je familie in plaats van aan de bank.

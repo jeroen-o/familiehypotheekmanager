@@ -98,3 +98,25 @@
 .fhm-seo code{white-space:normal}
 .fhm-brand-t{gap:2px}
 @media(max-width:560px){.fhm-seo table{min-width:0;font-size:13px}.fhm-seo td,.fhm-seo th{padding:8px}.fhm-seo td:last-child{white-space:nowrap}}
+
+/* Inkomenstoets 2027 */
+.card-hdr.toets{background:linear-gradient(135deg,#0f4c5c,#1a7f8a)}
+.tz-verdict{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border-radius:12px;padding:16px 18px;border:1.5px solid}
+.tz-verdict.ok{background:#e6f6f0;border-color:#a7f3d0;color:#065f46}
+.tz-verdict.no{background:#fff0f0;border-color:#fcc;color:#c53030}
+.tz-vl{font-size:15px;font-weight:700}
+.tz-vs{font-size:12.5px;margin-top:2px;opacity:.85}
+.tz-vv{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tz-g{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:14px}
+.tz-g.tz-g2{grid-template-columns:1fr;border-top:1px solid #e2e6ea;padding-top:8px}
+.tz-r{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;padding:4px 0;font-size:13px;border-bottom:1px solid #f0f2f5}
+.tz-r span:first-child{color:#4a5568}
+.tz-r span:last-child{font-weight:600;color:#003057;font-variant-numeric:tabular-nums;text-align:right}
+.tz-r.sub span:first-child{padding-left:12px;color:#8a9ab0;font-size:12px}
+.tz-r.sub span:last-child{color:#8a9ab0;font-size:12px}
+.tz-r.tot{border-bottom:none;border-top:1.5px solid #003057;margin-top:4px}
+.tz-r.tot span:first-child{font-weight:700;color:#003057}
+.tz-r.tot span:last-child{font-size:18px;color:#b47a1e}
+.tz-b{font-style:normal;display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px}
+.tz-b.ok{background:#e6f6f0;color:#1a7f5a}.tz-b.warn{background:#fef6e7;color:#92400e}.tz-b.no{background:#fff0f0;color:#c53030}
+@media(max-width:700px){.tz-g{grid-template-columns:1fr}.tz-vv{font-size:22px}}
