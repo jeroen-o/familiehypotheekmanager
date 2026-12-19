@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://familiehypotheekmanager.nl/sitemap.xml

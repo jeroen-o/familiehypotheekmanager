@@ -1,14 +1,20 @@
 # Familiehypotheekmanager.nl
 
-Statische site (geen build-stap, geen backend):
+Statische site (geen build-stap, geen backend), gehost via GitHub Pages op https://familiehypotheekmanager.nl/.
 
 | Bestand | Inhoud |
 |---|---|
 | `index.html` | Homepage |
-| `berekenen.html` | Familie Hypotheek Calculator (bank + familielening) |
+| `berekenen.html` | Familiehypotheek berekenen (bank + familielening) met uitlegblok |
 | `overeenkomsten.html` | Overeenkomstenmaker (lening, eenmalige en periodieke schenking, informatiebijlage) |
 | `kosten-uitlener.html` | Rekentool kosten voor de uitlener |
+| `faq.html` | Veelgestelde vragen (met FAQPage-structured data) |
+| `404.html` | Foutpagina |
+| `home.html`, `overeenkomsten-maken.html`, `kosten-voor-de-uitlener.html` | Doorverwijzingen vanaf de oude Google Sites-adressen |
+| `assets/site.css`, `assets/site.js` | Gedeelde navigatie, deelknoppen, voettekst en mobiele verbeteringen |
+| `assets/favicon.svg`, `assets/logo.svg`, `favicon.ico`, `assets/*.png` | Logo, favicon, app-iconen en deelafbeelding (`og-image.png`) |
 | `assets/chart.umd.min.js` | Chart.js 4.4.0 (lokaal, MIT) |
+| `sitemap.xml`, `robots.txt`, `llms.txt`, `site.webmanifest` | SEO/GEO-bestanden |
 
-Open `index.html` in een browser of host de map als statische site (bijv. GitHub Pages).
+Navigatie, deelbalk, voettekst en de meta-tags staan in elke pagina; pas ze bij een wijziging in alle pagina's aan.
 Alle berekeningen zijn indicatief; zie de disclaimer op de site.

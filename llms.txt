@@ -1,0 +1,53 @@
+# Familiehypotheekmanager.nl
+
+> Gratis Nederlandstalige website om een familiehypotheek (lening van familie voor de eigen woning, al dan niet naast een bankhypotheek) indicatief door te rekenen en vast te leggen in modelovereenkomsten. Alle uitkomsten zijn indicatief en geen financieel, fiscaal of juridisch advies. Cijfers gelden voor belastingjaar 2026. Laatst bijgewerkt: 2026-12-19.
+
+## Pagina's
+
+- [Familiehypotheek berekenen en vastleggen — gratis tools](https://familiehypotheekmanager.nl/): Bereken gratis en indicatief de netto maandlast van een familiehypotheek (bank + familielening, renteaftrek, terugschenking) en maak modelovereenkomsten voor lening en schenking.
+- [Familiehypotheek berekenen: gratis rekentool (2026)](https://familiehypotheekmanager.nl/berekenen.html): Familiehypotheek berekenen? Gratis rekentool: banklening en familielening per leningdeel, hypotheekrenteaftrek, terugschenking, extra aflossing, grafieken en afdrukbaar rapport. Indicatief.
+- [Overeenkomst familielening en schenking maken (model)](https://familiehypotheekmanager.nl/overeenkomsten.html): Maak een modelovereenkomst voor een familielening, eenmalige schenking of periodieke schenking tussen ouder en kind, met clausules en een informatiebijlage. Geen juridisch advies.
+- [Familielening: kosten en opbrengst voor de uitlener](https://familiehypotheekmanager.nl/kosten-uitlener.html): Reken indicatief door wat een familielening betekent voor de ouder of het familielid dat uitleent: renteopbrengst, Box 3, alternatief rendement en terugschenking.
+- [Veelgestelde vragen over de familiehypotheek](https://familiehypotheekmanager.nl/faq.html): Antwoorden op veelgestelde vragen over de familiehypotheek: rente, hypotheekrenteaftrek, terugschenken, de overeenkomst, Box 3 voor de uitlener en de rol van de notaris.
+
+## Veelgestelde vragen
+
+### Hoe bereken je een familiehypotheek?
+Je berekent een familiehypotheek door de maandlast van de banklening en van de familielening apart uit te rekenen en bij elkaar op te tellen. Daar trek je het belastingvoordeel van de hypotheekrenteaftrek en een eventuele terugschenking van af. Voorbeeld: een banklening van € 250.000 tegen 4,10% (annuïtair, 30 jaar) kost € 1.208,00 per maand en een familielening van € 50.000 tegen 3,50% (annuïtair, 20 jaar) € 289,98. Bij 35,75% renteaftrek over € 1.000 rente in de eerste maand (€ 357,50) en € 40 terugschenking is de netto maandlast € 1.100,48. De rekentool op deze site doet dit per leningdeel en voor de hele looptijd.
+
+### Wat is een familiehypotheek?
+Een familiehypotheek is een lening van een familielid, meestal een ouder, waarmee je (een deel van) je woning financiert. De lening kan naast een gewone bankhypotheek staan of die geheel vervangen. Je betaalt rente en aflossing aan je familie in plaats van aan de bank.
+
+### Hoe werkt een familiehypotheek in combinatie met een banklening?
+Je leent een deel bij de bank en een deel bij familie. Beide leningen hebben een eigen rente, looptijd en aflossingsvorm. De bank weegt de lasten van de familielening mee bij de beoordeling van je aanvraag, dus meld de familielening altijd bij de geldverstrekker of je adviseur. Met de rekentool op deze site zie je de bruto en netto maandlast per leningdeel en in totaal.
+
+### Welke rente moet ik afspreken bij een familielening?
+De rente moet zakelijk zijn, dus vergelijkbaar met wat een onafhankelijke geldverstrekker in dezelfde situatie zou vragen. Een duidelijk te lage rente kan door de Belastingdienst worden gezien als een schenking; een duidelijk te hoge rente ook. Wat in jouw geval zakelijk is hangt onder meer af van looptijd, rentevaste periode en zekerheden. Laat de rente toetsen door een adviseur.
+
+### Is de rente op een familielening aftrekbaar?
+Dat kan, als de lening een eigenwoningschuld in Box 1 is en aan de fiscale voorwaarden voldoet. De hoofdlijnen: de lening is gebruikt voor aankoop, verbetering of onderhoud van de eigen woning, wordt in maximaal 30 jaar ten minste annuïtair afgelost, ligt schriftelijk vast en je geeft de gegevens van de lening door aan de Belastingdienst. Valt de lening in Box 3, dan is er geen renteaftrek.
+
+### Wat is terugschenken en mag dat?
+Bij terugschenken schenkt de ouder (een deel van) de ontvangen rente terug aan het kind, binnen de jaarlijkse schenkingsvrijstelling. De rekentool rekent voor 2026 met een vrijstelling van € 6.908 per jaar van ouder aan kind. Belangrijk: de schenking moet vrijwillig zijn en mag niet vooraf als verplichting aan de rentebetaling zijn gekoppeld, anders loop je het risico dat de renteaftrek wordt geweigerd. Bespreek de opzet met een fiscalist.
+
+### Moet een familielening schriftelijk worden vastgelegd?
+Ja, dat is sterk aan te raden en voor renteaftrek in Box 1 in de praktijk noodzakelijk. Leg in ieder geval de hoofdsom, rente, looptijd, aflossingswijze en betaalmomenten vast, en houd je er ook aan. Met de overeenkomstenmaker op deze site stel je een modelovereenkomst op die je kunt afdrukken en laten controleren.
+
+### Heb ik een notaris nodig voor een familiehypotheek?
+Voor een onderhandse familielening is een notaris niet verplicht. Wil je dat de uitlener een recht van hypotheek op de woning krijgt, dan is een notariële hypotheekakte wel vereist. Ook zonder verplichting is het verstandig de overeenkomst door een notaris of fiscalist te laten nakijken.
+
+### Wat betekent de familielening fiscaal voor de ouder die uitleent?
+De ouder heeft een vordering op het kind. Die telt in beginsel als bezitting in Box 3; het vermogen van de ouder daalt dus niet door het uitlenen. De belasting wordt berekend over een fictief rendement, niet over de werkelijk ontvangen rente. De tool Kosten voor de uitlener rekent dit indicatief door, inclusief een vergelijking met een alternatief.
+
+### Kan ik de familielening kwijtschelden of extra aflossen?
+Extra aflossen kan als dat in de overeenkomst is afgesproken; de rekentool laat het effect op de schuldrest zien. Kwijtschelden van rente of aflossing geldt als schenking van de ouder aan het kind. Blijft dat binnen de vrijstelling, dan is er geen schenkbelasting verschuldigd; daarboven wel.
+
+### Zijn de berekeningen op deze site een advies?
+Nee. Alle uitkomsten en documenten zijn indicatief en bedoeld als eerste indruk. De tools zijn met hulp van AI gemaakt en kunnen onjuistheden bevatten. Er kunnen geen rechten aan worden ontleend. Laat de uitkomsten altijd controleren door een erkend financieel adviseur, fiscalist of notaris voordat je een besluit neemt.
+
+### Worden mijn gegevens opgeslagen?
+Nee. De berekeningen en overeenkomsten worden volledig in je eigen browser gemaakt. Wat je invult wordt niet naar een server gestuurd en niet bewaard; na het sluiten of verversen van de pagina is de invoer weg.
+
+### Wat kost het gebruik van Familiehypotheekmanager.nl?
+Niets. De rekentools en de overeenkomstenmaker zijn gratis en zonder account te gebruiken.
+

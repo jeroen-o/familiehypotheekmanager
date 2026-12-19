@@ -1,0 +1,100 @@
+/* Gedeelde navigatie, deelbalk en voettekst — Familiehypotheekmanager.nl */
+.fhm-nav,.fhm-share,.fhm-foot{font-family:'DM Sans','Segoe UI',system-ui,Arial,sans-serif;box-sizing:border-box}
+.fhm-nav *,.fhm-share *,.fhm-foot *{box-sizing:border-box}
+.fhm-skip{position:absolute;left:-9999px}
+.fhm-skip:focus{left:12px;top:12px;z-index:2000;background:#fff;color:#003057;padding:8px 14px;border-radius:8px;font:600 14px 'DM Sans',Arial,sans-serif}
+
+.fhm-nav{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #e2e6ea}
+.fhm-nav-in{max-width:1160px;margin:0 auto;padding:0 20px;min-height:60px;display:flex;align-items:center;gap:8px}
+.fhm-brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;color:#003057;min-height:44px}
+.fhm-brand img{width:36px;height:36px;display:block}
+.fhm-brand-t{display:flex;flex-direction:column;line-height:1.05}
+.fhm-brand-t b{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:700;letter-spacing:.1px}
+.fhm-brand-t i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:2.2px;color:#b47a1e}
+.fhm-links{display:flex;align-items:center;gap:2px}
+.fhm-link{color:#4a5568;text-decoration:none;font-size:14px;font-weight:600;padding:10px 13px;border-radius:9px;white-space:nowrap;transition:background .2s,color .2s}
+.fhm-link:hover{background:#f0f2f5;color:#003057}
+.fhm-link.fhm-active{color:#003057;background:#fef6e7;box-shadow:inset 0 -2px 0 #E5A138}
+.fhm-link.fhm-cta{background:#003057;color:#fff;margin-left:6px}
+.fhm-link.fhm-cta:hover{background:#004a85;color:#fff}
+.fhm-burger{display:none;width:44px;height:44px;border:1px solid #e2e6ea;background:#fff;border-radius:10px;cursor:pointer;align-items:center;justify-content:center;color:#003057}
+.fhm-burger svg{width:22px;height:22px}
+@media(max-width:880px){
+  .fhm-burger{display:flex}
+  .fhm-links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #e2e6ea;box-shadow:0 14px 30px rgba(0,48,87,.14);flex-direction:column;align-items:stretch;padding:8px 14px 14px;gap:2px}
+  .fhm-nav.fhm-open .fhm-links{display:flex}
+  .fhm-link{font-size:16px;padding:13px 12px}
+  .fhm-link.fhm-cta{margin:6px 0 0;text-align:center}
+}
+
+.fhm-share{background:#fff;border-top:1px solid #e2e6ea;padding:26px 20px}
+.fhm-share-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap}
+.fhm-share-t{font-size:15px;font-weight:700;color:#003057;margin-right:auto}
+.fhm-share-t small{display:block;font-size:12.5px;font-weight:400;color:#4a5568}
+.fhm-share-b{display:flex;gap:8px;flex-wrap:wrap}
+.fhm-sb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #e2e6ea;background:#f8f9fa;color:#003057;font:600 13.5px 'DM Sans','Segoe UI',Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.fhm-sb:hover{background:#fef6e7;border-color:#E5A138;transform:translateY(-1px)}
+.fhm-sb svg{width:18px;height:18px;flex-shrink:0}
+.fhm-sb[hidden]{display:none}
+.fhm-sb.fhm-ok{background:#e6f6f0;border-color:#1a7f5a;color:#1a7f5a}
+@media(max-width:560px){.fhm-sb span{display:none}.fhm-sb{width:48px;padding:0;justify-content:center}.fhm-sb.fhm-wide{width:auto;padding:0 14px}.fhm-sb.fhm-wide span{display:inline}}
+
+.fhm-foot{background:#001d38;color:rgba(255,255,255,.6);padding:22px 20px;font-size:12.5px}
+.fhm-foot-in{max-width:1160px;margin:0 auto;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+.fhm-foot a{color:rgba(255,255,255,.8);text-decoration:none;padding:6px 0}
+.fhm-foot a:hover{color:#f4bb62}
+.fhm-foot-c{margin-left:auto}
+@media(max-width:560px){.fhm-foot-c{margin-left:0;width:100%}}
+
+/* Mobiele verbeteringen voor de rekentools */
+@media(max-width:700px){
+  .hdr{padding:16px 16px!important;flex-wrap:wrap}
+  .hdr h1{font-size:20px!important}
+  .hdr-actions{margin-left:0!important;width:100%}
+  .btn-print{width:100%;justify-content:center;min-height:44px}
+  .main{padding:16px 12px 40px!important}
+  .card-hdr{padding:13px 16px!important;flex-wrap:wrap}
+  .card-body{padding:16px!important}
+  .part-hdr{flex-wrap:wrap}
+  .part-hdr .part-summary{order:5;width:100%;padding-left:34px}
+  .field input,.field select{font-size:16px!important}
+  .toggle button{font-size:12.5px!important}
+  .sum-bar{flex-direction:column;gap:12px!important}
+  .sum-bar .si{padding:0!important}
+  .sum-bar .sdv{display:none}
+  .footer-disclaimer{padding:26px 18px!important}
+  .form-group input,.form-group select,.form-group textarea{font-size:16px!important}
+  .container{padding:16px 12px 40px!important}
+  .tab-panel{padding:20px 16px 24px!important}
+  .info-table{display:block;overflow-x:auto}
+}
+@media print{.fhm-nav,.fhm-share,.fhm-foot,.fhm-skip{display:none!important}}
+
+/* Uitlegblok op de rekenpagina */
+.fhm-seo{background:#fff;border-top:1px solid #e2e6ea;padding:44px 20px;font-family:'DM Sans','Segoe UI',system-ui,Arial,sans-serif;color:#003057;line-height:1.6}
+.fhm-seo-in{max-width:1120px;margin:0 auto}
+.fhm-seo h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(26px,4vw,34px);font-weight:700;margin-bottom:10px;line-height:1.15}
+.fhm-seo h3{font-size:16px;font-weight:700;margin:22px 0 8px}
+.fhm-seo p,.fhm-seo li{font-size:15px;color:#4a5568}
+.fhm-seo strong{color:#003057}
+.fhm-seo-lead{max-width:80ch}
+.fhm-seo-g{display:grid;grid-template-columns:1.150fr 1fr;gap:10px 44px}
+.fhm-seo ol,.fhm-seo ul{padding-left:20px;display:grid;gap:6px}
+.fhm-seo code{background:#f0f2f5;border-radius:5px;padding:1px 6px;font-size:13.500px;color:#003057;white-space:nowrap}
+.fhm-seo-tw{overflow-x:auto;border:1px solid #e2e6ea;border-radius:12px}
+.fhm-seo table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+.fhm-seo caption{caption-side:bottom;font-size:12px;color:#8a9ab0;padding:8px 12px;text-align:left}
+.fhm-seo th{background:#003057;color:#fff;text-align:left;padding:9px 12px;font-size:12.500px}
+.fhm-seo td{padding:9px 12px;border-top:1px solid #e2e6ea;color:#4a5568;font-variant-numeric:tabular-nums}
+.fhm-seo td:last-child,.fhm-seo th:last-child{text-align:right;white-space:nowrap;font-weight:600;color:#003057}
+.fhm-seo th:last-child{color:#fff}
+.fhm-seo tr.tot td{background:#fef6e7;font-weight:700;color:#003057}
+.fhm-seo-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.fhm-seo-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #e2e6ea;border-radius:10px;color:#003057;text-decoration:none;font-weight:600;font-size:14px}
+.fhm-seo-links a:hover{border-color:#E5A138;background:#fef6e7}
+@media(max-width:860px){.fhm-seo-g{grid-template-columns:1fr}.fhm-seo{padding:32px 16px}}
+@media print{.fhm-seo{display:none!important}}
+.fhm-seo-g>div{min-width:0}
+.fhm-seo code{white-space:normal}
+.fhm-brand-t{gap:2px}
+@media(max-width:560px){.fhm-seo table{min-width:0;font-size:13px}.fhm-seo td,.fhm-seo th{padding:8px}.fhm-seo td:last-child{white-space:nowrap}}
