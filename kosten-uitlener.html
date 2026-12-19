@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Familielening: kosten en opbrengst voor de uitlener | Familiehypotheekmanager.nl</title>
-<script src="assets/euro.js?v=20261219d"></script>
+<script src="assets/euro.js?v=20261219e"></script>
 <meta name="description" content="Reken indicatief door wat een familielening betekent voor de ouder of het familielid dat uitleent: renteopbrengst, Box 3, alternatief rendement en terugschenking.">
 <link rel="canonical" href="https://familiehypotheekmanager.nl/kosten-uitlener.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -33,8 +33,8 @@
 :root {
   --navy:#003057; --navy-l:#004a85;
   --amber:#E5A138; --amber-l:#f4bb62; --amber-p:#fef6e7;
-  --g50:#f8f9fa; --g100:#f0f2f5; --g200:#e2e6ea; --g400:#8a9ab0; --g600:#4a5568;
-  --green:#1a7f5a; --green-l:#e6f6f0;
+  --g50:#f8f9fa; --g100:#f0f2f5; --g200:#e2e6ea; --g400:#5d6b7d; --g600:#4a5568;
+  --green:#146c4c; --green-l:#e6f6f0;
   --red:#c53030; --red-l:#fff0f0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -218,18 +218,18 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
 
 @media print{body{background:#fff}.hdr-actions{display:none!important}.card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}.main{padding:8px}}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=20261219d">
+<link rel="stylesheet" href="assets/site.css?v=20261219e">
 </head>
 <body class="fhm-tool">
 <a class="fhm-skip" href="#inhoud">Naar de inhoud</a>
 <nav class="fhm-nav" aria-label="Hoofdnavigatie"><div class="fhm-nav-in"><a class="fhm-brand" href="./" aria-label="Familiehypotheekmanager.nl — home"><img src="assets/favicon.svg" alt="" width="34" height="34"><span class="fhm-brand-t"><b>Familiehypotheekmanager.nl</b><i>reken &amp; regel</i></span></a><button class="fhm-burger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="fhm-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="fhm-links" id="fhm-links"><a class="fhm-link" href="./">Home</a><a class="fhm-link" href="berekenen.html">Berekenen</a><a class="fhm-link" href="overeenkomsten.html">Overeenkomsten</a><a class="fhm-link fhm-active" href="kosten-uitlener.html" aria-current="page">Kosten uitlener</a><a class="fhm-link" href="faq.html">FAQ</a></div></div></nav>
-<div class="fhm-crumb"><div class="fhm-crumb-in"><a href="./">Home</a><span>›</span><b>Kosten uitlener</b></div></div>
-<div id="inhoud"></div>
+<nav class="fhm-crumb" aria-label="Kruimelpad"><div class="fhm-crumb-in"><a href="./">Home</a><span>›</span><b>Kosten uitlener</b></div></nav>
+<main id="inhoud">
 
 <div class="hdr">
   <div class="hdr-icon">💰</div>
   <div>
-    <h1>Familielening — Kosten voor de Uitlener</h1>
+    <h1>Familielening — kosten voor de uitlener</h1>
     <p>Renteopbrengsten · Box 3 (heffingsvrij vermogen + fictief rendement 2027) · Alternatief · Terugschenking</p>
   </div>
   <div class="hdr-actions">
@@ -258,7 +258,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       </div>
       <div class="field">
         <label>Rente (% p.j.)</label>
-        <input type="number" id="l-rate" value="3.50" step="0.01" min="0" max="20" oninput="calc()">
+        <input type="text" inputmode="decimal" data-dec id="l-rate" value="3.50" oninput="calc()">
         <span class="hint">Gevraagde rente</span>
       </div>
       <div class="field">
@@ -286,7 +286,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
 <div class="card">
   <div class="card-hdr box3">
     <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-    <h2>Box 3 — Belasting voor de Uitlener</h2>
+    <h2>Box 3 — belasting voor de uitlener</h2>
     <span class="badge">2027 · fictief rendement 6,38%</span>
   </div>
   <div class="card-body">
@@ -347,7 +347,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
     <div class="g2">
       <div class="field">
         <label>Alternatief rendement (% p.j., bruto)</label>
-        <input type="number" id="alt-rate" value="4.0" step="0.1" min="0" max="15" oninput="calc()">
+        <input type="text" inputmode="decimal" data-dec id="alt-rate" value="4.0" oninput="calc()">
         <span class="hint" id="alt-hint">Wat zou je anders verdienen?</span>
       </div>
       <div class="field">
@@ -361,7 +361,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       <div class="preset-tile" id="pre-sav" onclick="selectPreset('sav')">
         <div class="pt-label">🏦 Spaarrekening</div>
         <div class="pt-input-wrap">
-          <input class="pt-input" id="rate-sav" type="number" value="1.5" step="0.1" min="0" max="20"
+          <input class="pt-input" id="rate-sav" type="text" inputmode="decimal" data-dec aria-label="Rendement spaarrekening (% per jaar)" value="1.5"
             onclick="event.stopPropagation()"
             oninput="onPresetRateInput('sav',this.value)">
           <span class="pt-pct">%</span>
@@ -370,7 +370,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       <div class="preset-tile" id="pre-obl" onclick="selectPreset('obl')">
         <div class="pt-label">📋 Obligaties</div>
         <div class="pt-input-wrap">
-          <input class="pt-input" id="rate-obl" type="number" value="2.5" step="0.1" min="0" max="20"
+          <input class="pt-input" id="rate-obl" type="text" inputmode="decimal" data-dec aria-label="Rendement obligaties (% per jaar)" value="2.5"
             onclick="event.stopPropagation()"
             oninput="onPresetRateInput('obl',this.value)">
           <span class="pt-pct">%</span>
@@ -379,7 +379,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       <div class="preset-tile active" id="pre-hip" onclick="selectPreset('hip')">
         <div class="pt-label">🏠 Gem. bankhyp.</div>
         <div class="pt-input-wrap">
-          <input class="pt-input" id="rate-hip" type="number" value="4.0" step="0.1" min="0" max="20"
+          <input class="pt-input" id="rate-hip" type="text" inputmode="decimal" data-dec aria-label="Rendement gemiddelde bankhypotheek (% per jaar)" value="4.0"
             onclick="event.stopPropagation()"
             oninput="onPresetRateInput('hip',this.value)">
           <span class="pt-pct">%</span>
@@ -388,7 +388,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
       <div class="preset-tile" id="pre-inv" onclick="selectPreset('inv')">
         <div class="pt-label">📈 Aandelen / ETF</div>
         <div class="pt-input-wrap">
-          <input class="pt-input" id="rate-inv" type="number" value="6.0" step="0.1" min="0" max="20"
+          <input class="pt-input" id="rate-inv" type="text" inputmode="decimal" data-dec aria-label="Rendement aandelen / ETF (% per jaar)" value="6.0"
             onclick="event.stopPropagation()"
             oninput="onPresetRateInput('inv',this.value)">
           <span class="pt-pct">%</span>
@@ -439,7 +439,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
 <div class="card">
   <div class="card-hdr result">
     <svg width="17" height="17" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-    <h2>Resultaat voor de Uitlener</h2>
+    <h2>Resultaat voor de uitlener</h2>
     <span class="badge">Maand 1 &amp; volledige looptijd</span>
   </div>
   <div class="card-body">
@@ -458,7 +458,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
     <span class="badge">Volledige looptijd</span>
   </div>
   <div class="card-body">
-    <div class="year-scroll"><table class="year-table" id="year-table"></table></div>
+    <div class="year-scroll" tabindex="0" role="region" aria-label="Jaaroverzicht, horizontaal scrollbaar"><table class="year-table" id="year-table"></table></div>
     <p style="font-size:11.5px;color:var(--g400);margin-top:10px;text-align:center">
       Box 3 belasting daalt elk jaar mee met de aflopende schuld.
       Cumulatief = opgeteld netto voordeel / nadeel t.o.v. het alternatief.
@@ -493,7 +493,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
 </div>
 
 <div class="footer">
-  <div class="footer-top">© 2026 · Familielening Calculator — Kosten voor de Uitlener · Indicatieve berekeningen — geen financieel advies</div>
+  <div class="footer-top">© 2026 · Familielening Calculator — Kosten voor de uitlener · Indicatieve berekeningen — geen financieel advies</div>
   <div class="footer-disclaimer">
     <div style="max-width:1000px;margin:0 auto">
       <div class="fd-site">Familiehypotheekmanager.nl</div>
@@ -522,7 +522,7 @@ body{font-family:'Montserrat',sans-serif;background:#eef1f5;color:var(--navy);mi
         </div>
         <div class="fd-sec" style="grid-column:1/-1">
           <h4>Raadpleeg een deskundige</h4>
-          <p>Wij adviseren gebruikers nadrukkelijk om de uitkomsten van de AI-berekeningen altijd te laten verifiëren door een erkend financieel adviseur, fiscalist of notaris voordat er beslissingen worden genomen met financiële gevolgen.</p>
+          <p>Wij adviseren gebruikers nadrukkelijk om de uitkomsten van de berekeningen altijd te laten verifiëren door een erkend financieel adviseur, fiscalist of notaris voordat er beslissingen worden genomen met financiële gevolgen.</p>
         </div>
       </div>
     </div>
@@ -1038,8 +1038,8 @@ function renderChart(yearData) {
         }
       },
       scales:{
-        x:{grid:{display:false},ticks:{font:{size:10,family:'Montserrat'},color:'#8a9ab0'}},
-        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:10,family:'Montserrat'},color:'#8a9ab0',
+        x:{grid:{display:false},ticks:{font:{size:10,family:'Montserrat'},color:'#5d6b7d'}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:10,family:'Montserrat'},color:'#5d6b7d',
           callback:v=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v)}}
       }
     }
@@ -1237,7 +1237,7 @@ tr.foot .neg{color:#fca5a5}
 
   const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8">
 <title>Familielening Uitlener — ${today}</title>
-<link rel="stylesheet" href="assets/site.css?v=20261219d">
+<link rel="stylesheet" href="assets/site.css?v=20261219e">
 <script src="assets/chart.umd.min.js"><\/script>
 <style>${css}<\/style>
 <\/head><body>
@@ -1246,7 +1246,7 @@ tr.foot .neg{color:#fca5a5}
 
 <div class="rh">
   <div class="rh-left">
-    <h1>Familielening<br>Kosten voor de Uitlener</h1>
+    <h1>Familielening<br>Kosten voor de uitlener</h1>
     <div class="sub">Indicatief rapport · renteopbrengsten · Box 3 belasting · alternatief rendement${S.gift.amount>0?' · terugschenking':''}</div>
   </div>
   <div class="rh-right">
@@ -1423,7 +1423,7 @@ tr.foot .neg{color:#fca5a5}
 </div>
 
 <div class="footer-line">
-  <span>Familielening Calculator — Kosten voor de Uitlener &nbsp;·&nbsp; Familiehypotheekmanager.nl</span>
+  <span>Familielening Calculator — Kosten voor de uitlener &nbsp;·&nbsp; Familiehypotheekmanager.nl</span>
   <span>${today} &nbsp;·&nbsp; Indicatieve berekening — geen financieel advies</span>
 </div>
 
@@ -1472,7 +1472,8 @@ window.addEventListener('load', function() {
 calc();
 </script>
 <section class="fhm-share" aria-label="Deel deze pagina"><div class="fhm-share-in"><div class="fhm-share-t">Deel deze pagina<small>Handig voor familie, je adviseur of je netwerk.</small></div><div class="fhm-share-b"><a class="fhm-sb" data-share="whatsapp" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.080-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.830-.200-.480-.400-.420-.560-.420h-.470c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.740 2.650 4.210 3.720.590.250 1.050.400 1.410.520.590.190 1.130.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.100-.220-.160-.470-.290z"/></svg><span>WhatsApp</span></a><a class="fhm-sb" data-share="linkedin" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM3 9.750h4V21H3zM9.500 9.750h3.800v1.550h.06c.530-1 1.830-1.850 3.640-1.850 3.900 0 4.500 2.400 4.500 5.700V21h-4v-5.200c0-1.250-.020-2.850-1.750-2.850s-2 1.350-2 2.750V21h-4z"/></svg><span>LinkedIn</span></a><a class="fhm-sb" data-share="facebook" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-7.500h2.600l.4-3h-3V8.600c0-.870.250-1.460 1.500-1.460h1.600V4.450A21 21 0 0 0 14.270 4.300c-2.300 0-3.870 1.400-3.870 3.980v2.220H7.800v3h2.600V21z"/></svg><span>Facebook</span></a><button class="fhm-sb" type="button" data-share="instagram" aria-label="Delen via Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></button><a class="fhm-sb" data-share="x" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.750 3h3.070l-6.700 7.660L22 21h-6.170l-4.830-6.320L5.470 21H2.400l7.170-8.200L2 3h6.330l4.370 5.780zm-1.080 16.170h1.700L7.400 4.740H5.580z"/></svg><span>X</span></a><a class="fhm-sb" data-share="email" href="#" target="_blank" rel="noopener nofollow" aria-label="Delen via E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/></svg><span>E-mail</span></a><button class="fhm-sb fhm-wide" type="button" data-share="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.500a4 4 0 0 0 5.660 0l3-3a4 4 0 0 0-5.660-5.660l-1 1"/><path d="M14 10.500a4 4 0 0 0-5.660 0l-3 3a4 4 0 0 0 5.660 5.660l1-1"/></svg><span>Kopieer link</span></button><button class="fhm-sb fhm-wide" type="button" data-share="native" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M5 12v6.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V12"/></svg><span>Meer…</span></button></div></div></section>
+</main>
 <footer class="fhm-foot"><div class="fhm-foot-in"><div class="fhm-fgrid"><div><a class="fhm-fmerk" href="./"><img src="assets/favicon.svg" alt="" width="30" height="30">Familiehypotheekmanager.nl</a><p>Gratis rekentools en modelovereenkomsten voor de familiehypotheek. Alles wordt in je eigen browser berekend.</p><p class="fhm-fknop"><a href="berekenen.html">Familiehypotheek berekenen</a><a href="faq.html">Veelgestelde vragen</a></p></div><div class="fhm-fcol"><h3>Tools</h3><a href="berekenen.html">Familiehypotheek berekenen</a><a href="berekenen.html#toets-2027">Inkomenstoets 2027</a><a href="overeenkomsten.html">Overeenkomsten maken</a><a href="kosten-uitlener.html">Kosten voor de uitlener</a></div><div class="fhm-fcol"><h3>Uitleg</h3><a href="./">Wat is een familiehypotheek?</a><a href="berekenen.html#uitleg">Zo werkt de berekening</a><a href="faq.html">Veelgestelde vragen</a></div><div class="fhm-fcol"><h3>Normen 2027</h3><a href="berekenen.html#toets-2027">Leennormen en NHG</a><a href="kosten-uitlener.html">Box 3 voor de uitlener</a><a href="overeenkomsten.html">Schenkingsvrijstellingen</a></div></div><div class="fhm-fdisc"><b>Let op:</b> experimentele (AI-)tools. Uitkomsten zijn indicatief en geen financieel, fiscaal of juridisch advies. Laat berekeningen en overeenkomsten controleren door een erkend adviseur, fiscalist of notaris.<p class="fhm-fcopy">© 2026 Familiehypotheekmanager.nl</p></div></div></footer>
-<script src="assets/site.js?v=20261219d" defer></script>
+<script src="assets/site.js?v=20261219e" defer></script>
 </body>
 </html>

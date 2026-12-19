@@ -46,3 +46,33 @@
     n.addEventListener('click',function(){navigator.share({title:title,text:text,url:url}).catch(function(){});});
   }
 })();
+/* Labels koppelen aan hun invoerveld (toegankelijkheid), ook na opnieuw tekenen van de rekentool */
+(function(){
+  var n=0, C='input:not([type=hidden]):not([type=button]):not([type=submit]),select,textarea';
+  function tekst(l){return (l.textContent||'').replace(/\s+/g,' ').replace(/[*ⓘ]/g,'').trim();}
+  function koppel(root){
+    var ls=(root.querySelectorAll?root.querySelectorAll('label:not([for])'):[]);
+    for(var i=0;i<ls.length;i++){
+      var l=ls[i]; if(l.querySelector(C))continue;
+      var el=l.nextElementSibling, c=null;
+      while(el&&!c){ if(el.matches(C))c=el; else if(el.tagName==='LABEL')break; else c=el.querySelector(C)&&el.querySelector(C).closest('label')?null:el.querySelector(C); el=el.nextElementSibling; }
+      if(!c||c.labels&&c.labels.length||c.getAttribute('aria-label'))continue;
+      if(!c.id)c.id='fhm-v'+(++n);
+      l.htmlFor=c.id;
+    }
+    var vs=root.querySelectorAll?root.querySelectorAll(C):[];
+    for(var j=0;j<vs.length;j++){
+      var v=vs[j]; if(v.labels&&v.labels.length||v.getAttribute('aria-label')||v.getAttribute('aria-labelledby'))continue;
+      var f=v.closest('.field,.form-group'), lb=f&&f.querySelector('label');
+      var t=lb?tekst(lb):(v.getAttribute('placeholder')||v.getAttribute('title')||'');
+      if(t)v.setAttribute('aria-label',t);
+    }
+  }
+  function start(){
+    koppel(document);
+    var t=null;
+    new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){koppel(document);},30);})
+      .observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

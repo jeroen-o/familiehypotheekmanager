@@ -40,3 +40,34 @@
     .observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',function(){scan(document.documentElement);});
 })();
+
+/* Decimale invoer met komma (3,5). input[data-dec]: tonen met komma, rekencode leest input.value als getal met punt. */
+(function(){
+  var desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+  function raw(s){s=String(s==null?'':s).replace(/\./g,',').replace(/[^\d,-]/g,'');var i=s.indexOf(',');if(i<0)return s;return s.slice(0,i)+'.'+s.slice(i+1).replace(/,/g,'');}
+  function toon(v){if(v===''||v==null)return '';return String(v).replace('.',',');}
+  function maak(el){
+    if(el.__dec)return;el.__dec=true;
+    var start=desc.get.call(el);
+    Object.defineProperty(el,'value',{configurable:true,
+      get:function(){return raw(desc.get.call(el));},
+      set:function(v){if(document.activeElement===el&&Number(raw(desc.get.call(el)))===Number(v))return;desc.set.call(el,toon(v));}});
+    if(start!=='')desc.set.call(el,toon(start));
+    if(el.placeholder)el.placeholder=el.placeholder.replace(/(\d)\.(\d)/g,'$1,$2');
+    el.addEventListener('input',function(){
+      var t=desc.get.call(el),n=t.replace(/\./g,',').replace(/[^\d,]/g,'');
+      var i=n.indexOf(',');if(i>=0)n=n.slice(0,i+1)+n.slice(i+1).replace(/,/g,'');
+      if(n===t)return;var pos=el.selectionStart;desc.set.call(el,n);
+      try{el.setSelectionRange(pos,pos);}catch(e){}
+    },true);
+  }
+  function scan(root){
+    if(root.nodeType!==1)return;
+    if(root.matches&&root.matches('input[data-dec]'))maak(root);
+    var l=root.querySelectorAll?root.querySelectorAll('input[data-dec]'):[];
+    for(var i=0;i<l.length;i++)maak(l[i]);
+  }
+  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)scan(ms[i].addedNodes[j]);})
+    .observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',function(){scan(document.documentElement);});
+})();

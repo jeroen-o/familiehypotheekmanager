@@ -165,3 +165,17 @@ body.fhm-tool{background:var(--soft);color:var(--navy);font-family:var(--ff);ove
 @media print{.fhm-nav,.fhm-crumb,.fhm-share,.fhm-foot,.fhm-skip,.fhm-seo{display:none!important}}
 .fhm-tool .container{padding-top:0!important}
 .fhm-tool .header-badge{white-space:nowrap}
+
+/* Contrast (WCAG 2.2 AA) en huisstijl-correcties — 2026-12 */
+.fhm-fcopy{color:rgba(255,255,255,.75)!important}
+.fhm-tool .rr.inactive{opacity:1}
+.fhm-tool .rr.inactive .rl,.fhm-tool .rr.inactive .rv{color:#6b7684!important}
+.fhm-tool .rc:last-child .rr.inactive .rl,.fhm-tool .rc:last-child .rr.inactive .rv{color:#a9bccc!important}
+.fhm-tool .rc:not(:last-child) .rr.net .rv,.fhm-tool .rc:not(:last-child) .rr.gft .rv{color:#9a5a00}
+.fhm-tool .rc:last-child h3,.fhm-tool .rc:last-child .rc-tags span{color:#c4d0da!important}
+.fhm-tool .si .sl{color:#b8c7d4}
+.fhm-tool .type-tag{color:#8a5600!important}
+.fhm-tool .box-pill.b1{background:#e8eef5;color:#003057}
+.fhm-tool .box-pill.b3{background:#f1f3f5;color:#4a5568}
+.fhm-tool .btn-remove:disabled{visibility:hidden}
+.fhm-tool .rc:last-child .rr.sub .rl,.fhm-tool .rc:last-child .rr.sub .rv{color:#c4d0da}
